@@ -10,9 +10,7 @@ public class CreateInventCells : MonoBehaviour
 
     void Start()
     {
-        _SOMappingFunction.SettingVGridDictionary(GridString.BUL,4);
-        _SOMappingFunction.SettingVGridDictionary(GridString.BDL,6);
-        var _cellMap=_SOMappingFunction.GridStringDictionary;
+        var _cellMap = DataHub.Instance.ReturnGridInventory();
         foreach(var entry in _cellMap)
         {
             SetInventory(entry.Key, entry.Value);

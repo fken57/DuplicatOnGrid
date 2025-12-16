@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class DataHub : MonoBehaviour
@@ -24,5 +25,9 @@ public class DataHub : MonoBehaviour
 
         // ここで puzzleData が null だと、次の .rows で NullReferenceException になります
         return puzzleData.GetAllGrid(); 
+    }
+
+    public Dictionary<GridString, int> ReturnGridInventory(){
+        return puzzleData.GetInventoryAsDict();
     }
 }

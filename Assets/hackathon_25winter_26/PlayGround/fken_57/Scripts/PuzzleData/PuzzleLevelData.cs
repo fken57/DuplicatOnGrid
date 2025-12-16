@@ -1,4 +1,6 @@
+using System.Collections.Generic;
 using UnityEngine;
+using System.Linq;
 
 [CreateAssetMenu(fileName = "NewLevel", menuName = "Puzzle/Level Data")]
 public class PuzzleLevelData : ScriptableObject
@@ -10,6 +12,17 @@ public class PuzzleLevelData : ScriptableObject
     // 行の配列 (縦方向)
     public GridRow[] rows = new GridRow[9]; // デフォルトで9確保
 
+    public List<GridCountPair> inventoryData = new List<GridCountPair>();
+
+    [System.Serializable]
+    public class GridCountPair
+    {
+        public GridString type;
+        public int count;
+    }
+
+    public List<OperationType> OperationData = new List<OperationType>();
+    public List<Brackets> Brackets = new List<Brackets>();
     // ■ アクセス用関数
     public GridString GetOneGrid(int x, int y)
     {
@@ -22,6 +35,7 @@ public class PuzzleLevelData : ScriptableObject
         }
         return GridString.NAN;
     }
+
 
     public GridRow[] GetAllGrid()
     {
@@ -47,12 +61,60 @@ public class PuzzleLevelData : ScriptableObject
         }
         Debug.Log("9x9の枠を生成しました");
     }
-}
 
+
+    public int GetInventoryCount(GridString type)
+    {
+        // リストの中から type が一致するものを探す
+        foreach (var data in inventoryData)
+        {
+            if (data.type == type) return data.count;
+        }
+        return 0; // 見つからなければ0個
+    }
+
+    /// <summary>
+    /// データ全体を Dictionary として取得したい場合
+    /// </summary>
+    public Dictionary<GridString, int> GetInventoryAsDict()
+    {
+        // 重複キーがあるとエラーになるので、GroupByなどで対策するか、運用で気をつける
+        // ここでは簡易的に ToDictionary を使用
+        Dictionary<GridString, int> dict = new Dictionary<GridString, int>();
+        
+        foreach(var data in inventoryData)
+        {
+            if (!dict.ContainsKey(data.type))
+            {
+                dict.Add(data.type, data.count);
+            }
+        }
+        return dict;
+    }
+
+    public List<OperationType> GetOperationString()
+    {
+        return OperationData;
+    }
+
+    public List<Brackets> GetBrackets()
+    {
+        return Brackets;
+    }
+}
 // 行クラス (インスペクター表示用)
 [System.Serializable]
 public class GridRow
 {
     // 列の配列
     public GridString[] columns = new GridString[9];
+}
+
+[System.Serializable]
+public class Brackets//1-indexed閉区間
+{
+    public int bracketsBegin;
+
+    public int bracketsEnd;
+    public int bracketsRepeatCount;
 }
