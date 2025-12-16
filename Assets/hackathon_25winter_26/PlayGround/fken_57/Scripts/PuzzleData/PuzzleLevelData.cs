@@ -23,6 +23,9 @@ public class PuzzleLevelData : ScriptableObject
 
     public List<OperationType> OperationData = new List<OperationType>();
     public List<Brackets> Brackets = new List<Brackets>();
+    public GoalConditions _goalCondition= new GoalConditions();
+
+
     // ■ アクセス用関数
     public GridString GetOneGrid(int x, int y)
     {
@@ -100,6 +103,11 @@ public class PuzzleLevelData : ScriptableObject
     public List<Brackets> GetBrackets()
     {
         return Brackets;
+    }
+
+    public GoalConditions GetGoalConditions()
+    {
+        return _goalCondition;
     }
 }
 // 行クラス (インスペクター表示用)

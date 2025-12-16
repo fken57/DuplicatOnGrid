@@ -1,11 +1,11 @@
 using System.Collections.Generic;
+using System.Threading;
 using UnityEditor;
 using UnityEngine;
 
 public class CreateInventCells : MonoBehaviour
 {
-    [SerializeField] GameObject _inventoryCellSlot;
-    [SerializeField] SOMappingFunction _SOMappingFunction;
+    [SerializeField] InventCellModel _inventoryCellModel;
     [SerializeField] Transform _parentTransform;
 
     void Start()
@@ -18,10 +18,8 @@ public class CreateInventCells : MonoBehaviour
     }
     void SetInventory(GridString gridString,int cellTypeCount)
     {
-        var _gameObject=Instantiate(_inventoryCellSlot,_parentTransform);
-        var _gameObjectModel = _gameObject.GetComponent<InventCellModel>();
-        _gameObjectModel.SetGridString(gridString);
-        _gameObjectModel.SetCurrentCount(cellTypeCount);
+        var _cellModel=Instantiate(_inventoryCellModel,_parentTransform);
+        _cellModel.AllSetup(gridString,cellTypeCount);
     }
     
 }

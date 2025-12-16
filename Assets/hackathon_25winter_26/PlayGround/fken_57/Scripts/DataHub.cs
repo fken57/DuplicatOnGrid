@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 using System;
-using UnityEngine.Video; // Array.Copyを使うために必要
+using UnityEngine.Video;
+using Unity.VisualScripting.Dependencies.NCalc; // Array.Copyを使うために必要
 
 public class DataHub : MonoBehaviour
 {
@@ -35,21 +36,16 @@ public class DataHub : MonoBehaviour
 
         // 1. 元データを取得
         GridRow[] sourceRows = puzzleData.GetAllGrid();
-
-        // 2. 新しい配列の箱を用意する（これで参照が切れます）
         _gridRow = new GridRow[sourceRows.Length];
 
         // 3. 中身を1行ずつコピーする
         for (int i = 0; i < sourceRows.Length; i++)
         {
-            // 行（GridRow）自体もクラスなので、new して作り直す必要がある
             _gridRow[i] = new GridRow();
 
-            // その行の中にある列（columns）の配列も new して作り直す
             int colLength = sourceRows[i].columns.Length;
             _gridRow[i].columns = new GridString[colLength];
 
-            // 値をコピーする (Enumは値型なので、これで値だけコピーされる)
             Array.Copy(sourceRows[i].columns, _gridRow[i].columns, colLength);
         }
         
@@ -88,5 +84,47 @@ public class DataHub : MonoBehaviour
     public List<OperationType> ReturnOperation()
     {
         return puzzleData.GetOperationString();
+    }
+    
+    public List<KeyValuePair<OperationType, int>> ConvertOperationRow()
+    {
+        // データの取得
+        List<Brackets> _bracketsList = ReturnBrackets();
+        List<OperationType> _operationList = ReturnOperation();
+
+        // 結果格納用リスト
+        var resultList = new List<KeyValuePair<OperationType, int>>();
+
+        // OperationListを基準にループ（iは0始まり）
+        for (int i = 0; i < _operationList.Count; i++)
+        {
+            // 1-indexedの区間に合わせるため、現在のステップ数を +1 する
+            int currentStep = i + 1;
+
+            // 1. このステップで【開始】するブラケットがあれば、LeftBrackets を追加
+            foreach (var bracket in _bracketsList)
+            {
+                if (bracket.bracketsBegin == currentStep)
+                {
+                    // LeftBracketsの値は 0 固定（仕様に合わせて変更可）
+                    resultList.Add(new KeyValuePair<OperationType, int>(OperationType.LeftBrackets, 0));
+                }
+            }
+
+            // 2. 本来の操作 (Operation) を追加
+            resultList.Add(new KeyValuePair<OperationType, int>(_operationList[i], 0));
+
+            // 3. このステップで【終了】するブラケットがあれば、RightBrackets を追加
+            foreach (var bracket in _bracketsList)
+            {
+                if (bracket.bracketsEnd == currentStep)
+                {
+                    // RightBracketsの値に bracketsRepeatCount を設定
+                    resultList.Add(new KeyValuePair<OperationType, int>(OperationType.RightBrackets, bracket.bracketsRepeatCount));
+                }
+            }
+        }
+
+        return resultList;
     }
 }

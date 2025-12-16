@@ -10,4 +10,6 @@ public enum OperationType
     Dinf,
     Linf,
     Rinf,
+    LeftBrackets,
+    RightBrackets,
 }
