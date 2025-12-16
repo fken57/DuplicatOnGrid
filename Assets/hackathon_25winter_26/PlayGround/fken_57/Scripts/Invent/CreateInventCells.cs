@@ -10,19 +10,19 @@ public class CreateInventCells : MonoBehaviour
 
     void Start()
     {
-        _SOMappingFunction.SettingVCellDictionary(CellType.BLeftUp,4);
-        _SOMappingFunction.SettingVCellDictionary(CellType.BLeftRight,6);
-        var _cellMap=_SOMappingFunction.CellTypeDictionary;
+        _SOMappingFunction.SettingVGridDictionary(GridString.BUL,4);
+        _SOMappingFunction.SettingVGridDictionary(GridString.BDL,6);
+        var _cellMap=_SOMappingFunction.GridStringDictionary;
         foreach(var entry in _cellMap)
         {
             SetInventory(entry.Key, entry.Value);
         }
     }
-    void SetInventory(CellType cellType,int cellTypeCount)
+    void SetInventory(GridString gridString,int cellTypeCount)
     {
         var _gameObject=Instantiate(_inventoryCellSlot,_parentTransform);
         var _gameObjectModel = _gameObject.GetComponent<InventCellModel>();
-        _gameObjectModel.SetCellType(cellType);
+        _gameObjectModel.SetGridString(gridString);
         _gameObjectModel.SetCurrentCount(cellTypeCount);
     }
     

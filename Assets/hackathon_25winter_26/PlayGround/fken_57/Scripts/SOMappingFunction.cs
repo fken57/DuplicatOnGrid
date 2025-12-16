@@ -4,16 +4,16 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "SOMappingFunction", menuName = "Scriptable Objects/SOMappingFunction")]
 public class SOMappingFunction : ScriptableObject
 {
-    Dictionary<CellType,int> _dictionary = new Dictionary<CellType, int>();
-    public Dictionary<CellType,int> CellTypeDictionary => _dictionary;
+    Dictionary<GridString,int> _dictionary = new Dictionary<GridString, int>();
+    public Dictionary<GridString,int> GridStringDictionary => _dictionary;
 
-    public void InstantiateCellDictionary()
+    public void InstantiateGridDictionary()
     {
-        _dictionary = new Dictionary<CellType, int>();
+        _dictionary = new Dictionary<GridString, int>();
     }
 
-    public void SettingVCellDictionary(CellType _cellType,int _count)
+    public void SettingVGridDictionary(GridString _gridString,int _count)
     {
-        _dictionary.Add(_cellType,_count);
+        _dictionary.Add(_gridString,_count);
     }
 }

@@ -11,7 +11,7 @@ public class PuzzleLevelData : ScriptableObject
     public GridRow[] rows = new GridRow[9]; // デフォルトで9確保
 
     // ■ アクセス用関数
-    public GridString GetGrid(int x, int y)
+    public GridString GetOneGrid(int x, int y)
     {
         if (y >= 0 && y < rows.Length && rows[y] != null)
         {
@@ -21,6 +21,11 @@ public class PuzzleLevelData : ScriptableObject
             }
         }
         return GridString.NAN;
+    }
+
+    public GridRow[] GetAllGrid()
+    {
+        return rows;
     }
 
     // ■ 右クリック > "Reset to 9x9" で枠を作る便利機能

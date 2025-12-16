@@ -274,8 +274,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _count:
     value: 0
-  _cellType:
+  _gridString:
     value: 0
+  _button: {fileID: 8755742696547958168}
+  _inventCellView: {fileID: 705769771442659465}
 --- !u!114 &705769771442659465
 MonoBehaviour:
   m_ObjectHideFlags: 0

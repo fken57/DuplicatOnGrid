@@ -1,10 +1,20 @@
 using R3;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class InventCellModel : MonoBehaviour
 {
     [SerializeField] private SerializableReactiveProperty<int> _count;
-    [SerializeField] private SerializableReactiveProperty<CellType> _cellType;
+    [SerializeField] private SerializableReactiveProperty<GridString> _gridString;
+    [SerializeField] Button _button;
+    [SerializeField] InventCellView _inventCellView;
+
+    public GridString gridString => _gridString.Value;
+    void Start()
+    {
+        _inventCellView.SetUP(this);
+    }
     // 外部（ボタンなど）から呼べるように public にします
 
     public void DecreaseCount()
@@ -14,9 +24,7 @@ public class InventCellModel : MonoBehaviour
         if (_count.Value > 0)
 
         {
-
             _count.Value--;
-
         }
 
     }
@@ -45,23 +53,23 @@ public class InventCellModel : MonoBehaviour
 
 
 
-    public CellType GetCellType()
+    public GridString GetGridString()
 
     {
 
-        return _cellType.Value;
+        return _gridString.Value;
 
     }
 
 
 
-    public void SetCellType(CellType inputCellType)
+    public void SetGridString(GridString _inputGrid)
 
     {
 
-        _cellType.Value=inputCellType;
+        _gridString.Value=_inputGrid;
 
     }
     public ReadOnlyReactiveProperty<int> CountRp => _count;
-    public ReadOnlyReactiveProperty<CellType> CellTypeRp => _cellType;
+    public ReadOnlyReactiveProperty<GridString> GridStringRp => _gridString;
 }

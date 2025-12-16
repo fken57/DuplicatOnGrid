@@ -20,7 +20,6 @@ public class InventCellView : MonoBehaviour
     // ★ 引数で Model を受け取るようにします
     public void SetUP(InventCellModel model)
     {
-        // 以前の購読があれば破棄（オブジェクトプーリングなどで再利用する場合に重要）
         _disposables.Clear();
 
         // 1. 個数の監視 -> テキスト更新
@@ -34,7 +33,7 @@ public class InventCellView : MonoBehaviour
             .AddTo(_disposables); // Viewが消えたら購読終了
 
         // 2. 種類の監視 -> 画像更新
-        model.CellTypeRp
+        model.GridStringRp
             .Subscribe(type =>
             {
                 // Enumを整数に変換して、リストから画像を取得する簡易ロジック
@@ -56,7 +55,7 @@ public class InventCellView : MonoBehaviour
             .Subscribe(_ =>
             {
                 // クリックされたらModelのメソッドを呼ぶ
-                model.DecreaseCount();
+                OperationManager.Instance.SetFirstClickedString(model.gridString,model);
                 Debug.Log("ボタンが押されて数が減りました");
             })
             .AddTo(_disposables);
