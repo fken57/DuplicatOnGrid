@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
-using System; // Array.Copyを使うために必要
+using System;
+using UnityEngine.Video; // Array.Copyを使うために必要
 
 public class DataHub : MonoBehaviour
 {
@@ -77,5 +78,15 @@ public class DataHub : MonoBehaviour
         {
              _gridRow[y].columns[x] = newType;
         }
+    }
+
+    public List<Brackets> ReturnBrackets()
+    {
+        return puzzleData.GetBrackets();
+    }
+
+    public List<OperationType> ReturnOperation()
+    {
+        return puzzleData.GetOperationString();
     }
 }
