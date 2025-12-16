@@ -40,3 +40,8 @@ MonoBehaviour:
   - bracketsBegin: 1
     bracketsEnd: 4
     bracketsRepeatCount: 5
+  _goalCondition:
+    goalConditions: 0
+    goalThreshold: 0
+    isAllGoalRequired: 0
+    goalCountThreshold: 0
