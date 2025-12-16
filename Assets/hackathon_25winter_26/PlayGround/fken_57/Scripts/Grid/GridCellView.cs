@@ -45,6 +45,10 @@ public class GridCellView : MonoBehaviour
                     var _inventModel = OperationManager.Instance.inventCellModel;
                     _inventModel.DecreaseCount();
                     OperationManager.Instance.InitFirstClickedString();
+                    var x=model.X;
+                    var y=model.Y;
+                    var _type=model.GetGridString();
+                    DataHub.Instance.SetGridType(x,y,_type);
                   }
               })
               .AddTo(_disposables);
