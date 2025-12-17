@@ -12,6 +12,11 @@ public class OperationCellModel : MonoBehaviour
 
     public OperationType operationType => _operationType.Value;
     public int Count => _count.Value;
+
+    void Start()
+    {
+        _operationCellView.SetUP(this);
+    }
     public void DecreaseCount()
 
     {

@@ -268,8 +268,8 @@ MonoBehaviour:
   m_StartAxis: 0
   m_CellSize: {x: 50, y: 50}
   m_Spacing: {x: 0, y: 0}
-  m_Constraint: 0
-  m_ConstraintCount: 2
+  m_Constraint: 2
+  m_ConstraintCount: 9
 --- !u!114 &130900518
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -282,8 +282,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 215213a1c2756464b9b013f8e5e23e12, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _cellPrefab: {fileID: 251018498429849232, guid: 00c090c7bb4e7e248b824efa85f14912, type: 3}
-  _gridContainer: {fileID: 130900516}
+  _gridCellPrefab: {fileID: 5088914248487408167, guid: 00c090c7bb4e7e248b824efa85f14912, type: 3}
+  _parentTransform: {fileID: 130900516}
 --- !u!1 &398104596
 GameObject:
   m_ObjectHideFlags: 0
@@ -1971,7 +1971,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 605079667}
   m_HandleRect: {fileID: 605079666}
   m_Direction: 0
-  m_Value: 0
+  m_Value: 1
   m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
