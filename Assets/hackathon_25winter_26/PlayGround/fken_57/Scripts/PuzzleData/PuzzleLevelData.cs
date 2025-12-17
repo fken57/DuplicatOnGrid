@@ -25,6 +25,14 @@ public class PuzzleLevelData : ScriptableObject
     public List<Brackets> Brackets = new List<Brackets>();
     public GoalConditions _goalCondition= new GoalConditions();
 
+    public List<ForDoorButtonData> _DoorButtonData = new List<ForDoorButtonData>();
+
+    public List<ForInventionButtonData> _InventionButtonData = new List<ForInventionButtonData>();
+
+    public List<DoorData> _DoorData = new List<DoorData>();
+
+    public List<WarpHoleData> _WarpHoleData = new List<WarpHoleData>();
+
 
     // ■ アクセス用関数
     public GridString GetOneGrid(int x, int y)

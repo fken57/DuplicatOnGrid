@@ -2,66 +2,136 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using R3;
-using System.Collections.Generic; // 画像リスト用
+using System.Collections.Generic;
 
 public class InventCellView : MonoBehaviour
 {
     [Header("UI部品")]
-    [SerializeField] TextMeshProUGUI _amountText;
-    [SerializeField] Image _inventoryImage;
+    [SerializeField] TextMeshProUGUI _amountText;    // 個数 (x5)
+    [SerializeField] TextMeshProUGUI _thresholdText; // 重み (W:10)
+    [SerializeField] TextMeshProUGUI _idText;        // ID (ID:1)
+    
+    [SerializeField] Image _inventoryImage; // メイン画像
+    [SerializeField] Image _ConditionImage; // 条件画像
+    [SerializeField] Image _IdImage;        // ID画像 (★追加)
     [SerializeField] Button _button;
 
     [Header("設定")]
-    [SerializeField] private List<Sprite> _typeSprites; 
+    [SerializeField] private List<Sprite> _typeSprites;      // GridString用
+    [SerializeField] private List<Sprite> _conditionSprites; // Conditions用
+    [SerializeField] private List<Sprite> _iDSprites;        // ID用 (★追加)
 
-    // 購読解除用（再利用される可能性がある場合は必要）
     private readonly CompositeDisposable _disposables = new();
 
-    // ★ 引数で Model を受け取るようにします
     public void SetUP(InventCellModel model)
     {
         _disposables.Clear();
 
-        // 1. 個数の監視 -> テキスト更新
+        // 1. 個数 (Count) の監視
+        // 個数が0になったらボタン無効化＆全アイコン非表示にする
         model.CountRp
             .Subscribe(count =>
             {
-                _amountText.text = count > 0 ? $"x{count}" : "";
-            
-                _button.interactable = count > 0;
+                bool hasItem = count > 0;
+                _amountText.text = hasItem ? $"x{count}" : "";
+                _button.interactable = hasItem;
+                
+                // アイテムがないときはアイコン類も隠す（見た目をスッキリさせる）
+                if (!hasItem)
+                {
+                    SetImageEnabled(_inventoryImage, false);
+                    SetImageEnabled(_ConditionImage, false);
+                    SetImageEnabled(_IdImage, false);
+                }
+                // ※アイテムがある場合の表示復帰は各Subscribeで行う
             })
-            .AddTo(_disposables); // Viewが消えたら購読終了
+            .AddTo(_disposables);
 
-        // 2. 種類の監視 -> 画像更新
+        // 2. メイン画像 (GridString)
         model.GridStringRp
             .Subscribe(type =>
             {
-                // Enumを整数に変換して、リストから画像を取得する簡易ロジック
-                int index = (int)type;
-                if (index >= 0 && index < _typeSprites.Count)
+                // 個数があるときだけ更新・表示
+                if (model.CountRp.CurrentValue > 0)
                 {
-                    _inventoryImage.sprite = _typeSprites[index];
-                    _inventoryImage.enabled = true;
-                }
-                else
-                {
-                    // 対応する画像がない（Noneなど）場合は非表示
-                    _inventoryImage.enabled = false;
+                    UpdateImage(_inventoryImage, _typeSprites, (int)type);
                 }
             })
             .AddTo(_disposables);
 
+        // 3. 重み (Threshold)
+        model.ThresholdRp
+            .Subscribe(weight =>
+            {
+                _thresholdText.text = weight >= 0 ? $"W:{weight}" : "";
+            })
+            .AddTo(_disposables);
+        
+        // 4. ID (Text & Image)
+        // IDの値が変わったら、テキストとアイコンの両方を更新する
+        model.IdRp
+            .Subscribe(id =>
+            {
+                _idText.text = id >= 0 ? $"ID:{id}" : "";
+
+                if (model.CountRp.CurrentValue > 0)
+                {
+                    // IDが 1以上なら画像を表示 (0はNone扱いとする場合)
+                    // リストのindexとIDが一致するかは要確認 (ID=1 が Element 0 なら id-1 を渡す)
+                    // ここでは ID=1 が Element 1 にあると仮定
+                    UpdateImage(_IdImage, _iDSprites, id);
+                }
+            })
+            .AddTo(_disposables);
+
+        // 5. 条件 (Condition)
+        model.ConditionRp
+            .Subscribe(cond =>
+            {
+                if (model.CountRp.CurrentValue > 0)
+                {
+                    UpdateImage(_ConditionImage, _conditionSprites, (int)cond);
+                }
+            })
+            .AddTo(_disposables);
+
+        // 6. ボタンクリック
         _button.onClick.AsObservable()
             .Subscribe(_ =>
             {
-                // クリックされたらModelのメソッドを呼ぶ
-                OperationManager.Instance.SetFirstClickedString(model.gridString,model);
-                Debug.Log("ボタンが押されて数が減りました");
+                var currentType = model.GridStringRp.CurrentValue;
+                Debug.Log($"Item Clicked: {currentType}");
+                OperationManager.Instance.SetFirstClickedString(currentType, model);
             })
             .AddTo(_disposables);
     }
 
-    // オブジェクトが破棄される時に購読を確実に止める
+    // --- ヘルパーメソッド（コード重複を防ぐ） ---
+
+    /// <summary>
+    /// 指定されたリストからスプライトを取得してImageにセットする。
+    /// インデックス外やnullの場合は非表示にする。
+    /// </summary>
+    private void UpdateImage(Image targetImage, List<Sprite> sprites, int index)
+    {
+        if (targetImage == null) return;
+
+        if (sprites != null && index >= 0 && index < sprites.Count && sprites[index] != null)
+        {
+            targetImage.sprite = sprites[index];
+            targetImage.enabled = true;
+        }
+        else
+        {
+            targetImage.enabled = false;
+        }
+    }
+
+    private void SetImageEnabled(Image image, bool isEnabled)
+    {
+        if (image != null) image.enabled = isEnabled;
+    }
+
     void OnDestroy()
     {
         _disposables.Dispose();

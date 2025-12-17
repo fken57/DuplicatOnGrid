@@ -1,95 +1,96 @@
 using UnityEngine;
 using UnityEngine.UI;
+using System.Collections.Generic;
+using System.Linq; // FirstOrDefaultを使うために必要
 
-public class GridGenerator : MonoBehaviour
+public class CreateGridCells : MonoBehaviour
 {
-    [Header("設定")]
-    [SerializeField] private GameObject _cellPrefab;   // GridCellModelがついたプレハブ
-    [SerializeField] private Transform _gridContainer; // GridLayoutGroupがついている親オブジェクト
-    
-    [Header("テスト用データ")]
-    private GridRow[] _testLevelData;
-
-    private const int GRID_SIZE = 9;
+    [SerializeField] GridCellModel _gridCellPrefab;
+    [SerializeField] Transform _parentTransform;
 
     void Start()
     {
-        // 1. まずデータを取得する
-        GetPuzzleGrid();
-
-        if (_testLevelData != null)
-        {
-            Debug.Log($"2. データ取得成功！ サイズ: {_testLevelData.Length}");
-            Generate(_testLevelData);
-        }
-        else
-        {
-            // ★ ここが出ているなら、DataHubから null が返ってきています
-            Debug.LogError("2. 失敗：_testLevelData が null です！ DataHubにデータがセットされていますか？");
-        }
+        GenerateGrid();
     }
 
-    public void Generate(GridRow[] levelData)
+    public void GenerateGrid()
     {
-        // 1. リセット
-        foreach (Transform child in _gridContainer)
+        // 1. お掃除
+        foreach (Transform child in _parentTransform)
         {
             Destroy(child.gameObject);
         }
 
-        // 2. レイアウト設定
-        var layoutGroup = _gridContainer.GetComponent<GridLayoutGroup>();
-        if (layoutGroup != null)
-        {
-            layoutGroup.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
-            layoutGroup.constraintCount = GRID_SIZE;
-        }
+        if (DataHub.Instance == null) return;
+
+        // 2. データの取得
+        GridRow[] rows = DataHub.Instance.ReturnGridString();
+        
+        // 詳細データリストも取得しておく
+        var doorBtns = DataHub.Instance.GetDoorButtons();
+        var invBtns = DataHub.Instance.GetInventionButtons();
+        var doors = DataHub.Instance.GetDoors();
+        var warps = DataHub.Instance.GetWarpHoles();
+
+        int height = rows.Length;
+        int width = (height > 0) ? rows[0].columns.Length : 0;
 
         // 3. 生成ループ
-        for (int y = 0; y < GRID_SIZE; y++)
+        for (int y = 0; y < height; y++)
         {
-            // 【修正】levelData はすでに「行の配列」なので、直接インデックスでアクセスします
-            // × levelData.rows[y]  -->  ○ levelData[y]
-            GridRow currentRow = (levelData != null && y < levelData.Length) ? levelData[y] : null;
-
-            for (int x = 0; x < GRID_SIZE; x++)
+            for (int x = 0; x < width; x++)
             {
-                GridString type = GridString.None;
+                // 基本の型
+                GridString type = rows[y].columns[x];
+                Vector2Int pos = new Vector2Int(x+1, y+1);
 
-                // 列データがあれば中身を取得
-                // ※GridRowの中身が List か Array かによって .Count か .Length か変わります
-                // ここでは List<GridString> columns だと仮定して Count にしています
-                // もし columns が配列なら .Length にしてください
-                if (currentRow != null && currentRow.columns != null && x < currentRow.columns.Length)
-                {
-                    type = currentRow.columns[x];
-                }
+                // ★詳細データがあるか検索してキーを作る
+                InventoryKey key = FindDetailKey(type, pos, doorBtns, invBtns, doors, warps);
 
-                // --- 生成処理 ---
-                GameObject cellObj = Instantiate(_cellPrefab, _gridContainer);
-                cellObj.name = $"Cell_{x}_{y}";
-
-                var model = cellObj.GetComponent<GridCellModel>();
-                if (model != null)
-                {
-                    model.Setup(type, x, y);
-                }
+                // 生成
+                var cell = Instantiate(_gridCellPrefab, _parentTransform);
+                cell.name = $"Cell_{x}_{y}";
+                
+                // セットアップ (座標とキーを渡す)
+                cell.Setup(key, x, y);
             }
         }
     }
 
-
-
-   public void GetPuzzleGrid()
+    // 座標と型から詳細データを探してキーを作る関数
+    private InventoryKey FindDetailKey(
+        GridString type, 
+        Vector2Int pos,
+        List<ForDoorButtonData> doorBtns,
+        List<ForInventionButtonData> invBtns,
+        List<DoorData> doors,
+        List<WarpHoleData> warps)
     {
-        // DataHub.Instance が null かどうかを先にチェック
-        if (DataHub.Instance == null)
+        // 型に応じて検索
+        switch (type)
         {
-            Debug.LogError("【重要】シーンに DataHub がないか、初期化が間に合っていません！");
-            return;
+            case GridString.DAS: // ドアスイッチ
+                var dBtn = doorBtns.FirstOrDefault(d => d.DoorButtonLocation == pos);
+                if (dBtn != null) return dBtn.GetKey();
+                break;
+
+            case GridString.INV: // 反転ボタン
+                var iBtn = invBtns.FirstOrDefault(i => i.InventionButtonLocation == pos);
+                if (iBtn != null) return iBtn.GetKey();
+                break;
+
+            case GridString.DDD: // ドア
+                var door = doors.FirstOrDefault(d => d.DoorLocation == pos);
+                if (door != null) return door.GetKey();
+                break;
+
+            case GridString.WWW: // ワープ
+                var warp = warps.FirstOrDefault(w => w.WarpHoleLocation == pos);
+                if (warp != null) return warp.GetKey();
+                break;
         }
 
-        // ここまで来れば Instance はあるはず
-        _testLevelData = DataHub.Instance.ReturnGridString();
+        // 詳細データがなければ基本キーを返す
+        return new InventoryKey(type);
     }
 }

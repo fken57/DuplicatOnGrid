@@ -1,7 +1,7 @@
-using System.Collections.Generic;
-using System.Threading;
-using UnityEditor;
 using UnityEngine;
+using System;
+using System.Collections;
+using System.Collections.Generic;
 
 public class CreateInventCells : MonoBehaviour
 {
@@ -10,16 +10,23 @@ public class CreateInventCells : MonoBehaviour
 
     void Start()
     {
-        var _cellMap = DataHub.Instance.ReturnGridInventory();
-        foreach(var entry in _cellMap)
+        // ★変更: 詳細な情報（ID, 重みなど）を含む辞書を取得
+        Dictionary<InventoryKey, int> _detailedMap = DataHub.Instance.GetDetailedInventoryCounts();
+        
+        foreach(var entry in _detailedMap)
         {
+            // entry.Key は InventoryKey 構造体
+            // entry.Value は 個数 (int)
             SetInventory(entry.Key, entry.Value);
         }
     }
-    void SetInventory(GridString gridString,int cellTypeCount)
+
+    // ★変更: 引数を GridString から InventoryKey に変更
+    void SetInventory(InventoryKey key, int cellTypeCount)
     {
-        var _cellModel=Instantiate(_inventoryCellModel,_parentTransform);
-        _cellModel.AllSetup(gridString,cellTypeCount);
+        var _cellModel = Instantiate(_inventoryCellModel, _parentTransform);
+        
+        // ★InventCellModel 側にも修正が必要です（後述）
+        _cellModel.AllSetup(key, cellTypeCount);
     }
-    
 }

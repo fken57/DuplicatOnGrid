@@ -10,8 +10,9 @@ public enum GridString
     BRD,
     BRL,
     BDL,
+    INV,//逆スイッチ
+    DAS,//ドアスイッチ
     DDD,//ドア
-    SSS,//スイッチ
     WWW,//ワープ
     PPP,//プレイヤー
     None
