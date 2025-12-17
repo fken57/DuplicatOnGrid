@@ -1,0 +1,507 @@
+fileFormatVersion: 2
+guid: 5351f4d8019a0cb45ad129cdd3a749ad
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6980906722730521010
+    second: number_plate_0
+  - first:
+      213: 6679653713556235509
+    second: number_plate_1
+  - first:
+      213: -1615835126493918947
+    second: number_plate_2
+  - first:
+      213: -964592776680451125
+    second: number_plate_3
+  - first:
+      213: -6469381554036128479
+    second: number_plate_4
+  - first:
+      213: -173473120229196084
+    second: number_plate_5
+  - first:
+      213: 188392258696615370
+    second: number_plate_6
+  - first:
+      213: 7148433500705061405
+    second: number_plate_7
+  - first:
+      213: -8939594931095415523
+    second: number_plate_8
+  - first:
+      213: 2830896759833542976
+    second: number_plate_9
+  - first:
+      213: 5152213335289649696
+    second: number_plate_10
+  - first:
+      213: -5921566360966194001
+    second: number_plate_11
+  - first:
+      213: -410140373865790
+    second: number_plate_12
+  - first:
+      213: -5922530335259655576
+    second: number_plate_13
+  - first:
+      213: 3163143026418587718
+    second: number_plate_14
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: number_plate_0
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 1344
+        width: 41
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4ec2857256de1f90800000000000000
+      internalID: -6980906722730521010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: number_plate_1
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 1344
+        width: 116
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f4632389a5e2bc50800000000000000
+      internalID: 6679653713556235509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: number_plate_2
+      rect:
+        serializedVersion: 2
+        x: 508
+        y: 1344
+        width: 266
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d194bb573866399e0800000000000000
+      internalID: -1615835126493918947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: number_plate_3
+      rect:
+        serializedVersion: 2
+        x: 805
+        y: 843
+        width: 569
+        height: 567
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc3dd01faf31d92f0800000000000000
+      internalID: -964592776680451125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: number_plate_4
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 1117
+        width: 66
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 125463bb0c32836a0800000000000000
+      internalID: -6469381554036128479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: number_plate_5
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 192
+        width: 1079
+        height: 1116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccef8a2cd13b79df0800000000000000
+      internalID: -173473120229196084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: number_plate_6
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 943
+        width: 66
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac59b0ad2cd4d9200800000000000000
+      internalID: 188392258696615370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: number_plate_7
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 668
+        width: 66
+        height: 241
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1af6061566543360800000000000000
+      internalID: 7148433500705061405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: number_plate_8
+      rect:
+        serializedVersion: 2
+        x: 1311
+        y: 593
+        width: 66
+        height: 241
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d15dc2036cd20f380800000000000000
+      internalID: -8939594931095415523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: number_plate_9
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 92
+        width: 569
+        height: 567
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 041cea5ba9d594720800000000000000
+      internalID: 2830896759833542976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: number_plate_10
+      rect:
+        serializedVersion: 2
+        x: 1311
+        y: 443
+        width: 66
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02a58f81bb6508740800000000000000
+      internalID: 5152213335289649696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: number_plate_11
+      rect:
+        serializedVersion: 2
+        x: 1308
+        y: 344
+        width: 66
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fac15bcb4ce52dda0800000000000000
+      internalID: -5921566360966194001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: number_plate_12
+      rect:
+        serializedVersion: 2
+        x: 692
+        y: 92
+        width: 266
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ca25b0cafa8efff0800000000000000
+      internalID: -410140373865790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: number_plate_13
+      rect:
+        serializedVersion: 2
+        x: 992
+        y: 92
+        width: 116
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8628f5bf902fecda0800000000000000
+      internalID: -5922530335259655576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: number_plate_14
+      rect:
+        serializedVersion: 2
+        x: 1167
+        y: 92
+        width: 41
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6481f6fc2ddb5eb20800000000000000
+      internalID: 3163143026418587718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      number_plate_0: -6980906722730521010
+      number_plate_1: 6679653713556235509
+      number_plate_10: 5152213335289649696
+      number_plate_11: -5921566360966194001
+      number_plate_12: -410140373865790
+      number_plate_13: -5922530335259655576
+      number_plate_14: 3163143026418587718
+      number_plate_2: -1615835126493918947
+      number_plate_3: -964592776680451125
+      number_plate_4: -6469381554036128479
+      number_plate_5: -173473120229196084
+      number_plate_6: 188392258696615370
+      number_plate_7: 7148433500705061405
+      number_plate_8: -8939594931095415523
+      number_plate_9: 2830896759833542976
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
