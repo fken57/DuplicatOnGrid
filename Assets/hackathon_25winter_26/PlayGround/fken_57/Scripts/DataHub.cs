@@ -5,6 +5,7 @@ using UnityEngine.Video;
 using Unity.VisualScripting.Dependencies.NCalc; // Array.Copyを使うために必要
 using System.Linq;
 using System.Text;
+using Unity.VisualScripting;
 
 public class DataHub : MonoBehaviour
 {
@@ -15,6 +16,10 @@ public class DataHub : MonoBehaviour
     private List<ForInventionButtonData> _runtimeInventionButtons;
     private List<DoorData> _runtimeDoors;
     private List<WarpHoleData> _runtimeWarpHoles;
+    private GoalConditions _runtimeGoalConditions;
+    private AuthorIcon _runtimeAuthorIcon = AuthorIcon.None;
+
+    private string _stageTitle;
     
     // ここはあくまで「ゲーム中にいじる用」の一時データとします
     private GridRow[] _gridRow;
@@ -57,6 +62,23 @@ public class DataHub : MonoBehaviour
         }
         
         Debug.Log("グリッドデータのディープコピーが完了しました（元データは安全です）");
+    }
+
+    private void InitializeGoalConditions()
+    {
+        if (puzzleData == null) return;
+
+        // 元データをコピー
+        _runtimeGoalConditions = puzzleData.GetGoalConditions();
+    }
+
+    public GoalConditions GetGoalConditions()
+    {
+        if (_runtimeGoalConditions == null)
+        {
+            InitializeGoalConditions();
+        }
+        return _runtimeGoalConditions;
     }
 
     private void InitializeRuntimeData()
@@ -196,6 +218,24 @@ public class DataHub : MonoBehaviour
     {
         if (_runtimeWarpHoles == null) InitializeRuntimeData();
         return _runtimeWarpHoles;
+    }
+
+    public AuthorIcon GetAuthorIcon()
+    {
+        if( _runtimeAuthorIcon == AuthorIcon.None)
+        {
+            _runtimeAuthorIcon = puzzleData.authorName;
+        }
+        return _runtimeAuthorIcon;
+    }
+
+    public string GetStageTitle()
+    {
+        if (string.IsNullOrEmpty(_stageTitle))
+        {
+            _stageTitle = puzzleData.levelName;
+        }
+        return _stageTitle;
     }
 
     public Dictionary<InventoryKey, int> GetDetailedInventoryCounts()

@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Level1
   m_EditorClassIdentifier: 
   levelName: Stage 1
+  authorName: 1
   rows:
   - columns: 09000000090000000b000000010000000100000001000000010000000100000001000000
   - columns: 010000000100000001000000010000000100000001000000010000000100000001000000
@@ -41,7 +42,7 @@ MonoBehaviour:
     bracketsEnd: 4
     bracketsRepeatCount: 5
   _goalCondition:
-    goalConditions: 0
+    goalConditions: 6
     goalThreshold: 0
     isAllGoalRequired: 0
     goalCountThreshold: 0
