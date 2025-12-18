@@ -66,5 +66,5 @@
     "explorer.fileNesting.patterns": {
         "*.sln": "*.csproj"
     },
-    "dotnet.defaultSolution": "hackathon_25winter_26.sln"
+    "dotnet.defaultSolution": "hackathon-25winter-26.slnx"
 }

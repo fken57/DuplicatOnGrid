@@ -21,7 +21,7 @@ public class CreateButton : MonoBehaviour
             var tmp = Instantiate(prefab, gameObject.transform);
             tmp.transform.localPosition = spawnPosition;
 
-            Button script = tmp.GetComponent<Button>();
+            StageButtonID script = tmp.GetComponent<StageButtonID>();
             if (script != null)
             {
                 script.id = i;
