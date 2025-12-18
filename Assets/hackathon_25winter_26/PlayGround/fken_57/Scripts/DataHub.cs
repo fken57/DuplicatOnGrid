@@ -263,7 +263,10 @@ public class DataHub : MonoBehaviour
     }
 public void RegisterItem(int x, int y, GridString type, int id, int weight, Conditions cond)
     {
+
+
         Vector2Int pos = new Vector2Int(x, y);
+        Vector2Int inventoryPos = new Vector2Int(-1, -1); // インベントリ用の位置
 
         // 1. 【重要】まずその座標にある「古いデータ」を全てのリストから削除して掃除する
         // これをしないと、同じ場所に別のアイテムを置いたときに前のデータが残ってバグります
@@ -271,7 +274,32 @@ public void RegisterItem(int x, int y, GridString type, int id, int weight, Cond
         GetInventionButtons().RemoveAll(i => i.InventionButtonLocation == pos); // ★ここもLocationに修正
         GetDoors().RemoveAll(d => d.DoorLocation == pos);
         GetWarpHoles().RemoveAll(w => w.WarpHoleLocation == pos);
+    switch (type)
+    {
+        case GridString.DAS:
+            var dItem = _runtimeDoorButtons.Find(d => 
+                d.DoorButtonLocation == inventoryPos && d.DoorButtonId == id && d.WeightThreshold == weight && d.ButtonCondition == cond);
+            if (dItem != null) _runtimeDoorButtons.Remove(dItem);
+            break;
 
+        case GridString.INV:
+            var iItem = _runtimeInventionButtons.Find(i => 
+                i.InventionButtonLocation == inventoryPos && i.WeightThreshold == weight && i.ButtonCondition == cond);
+            if (iItem != null) _runtimeInventionButtons.Remove(iItem);
+            break;
+
+        case GridString.DDD:
+            var doorItem = _runtimeDoors.Find(d => 
+                d.DoorLocation == inventoryPos && d.DoorButtonId == id);
+            if (doorItem != null) _runtimeDoors.Remove(doorItem);
+            break;
+
+        case GridString.WWW:
+            var warpItem = _runtimeWarpHoles.Find(w => 
+                w.WarpHoleLocation == inventoryPos && w.WarpHoleId == id);
+            if (warpItem != null) _runtimeWarpHoles.Remove(warpItem);
+            break;
+    }
         // 2. 盤面の文字データを更新
         SetGridType(x, y, type);
 

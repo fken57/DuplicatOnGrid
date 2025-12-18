@@ -42,7 +42,7 @@ public class CreateGridCells : MonoBehaviour
             {
                 // 基本の型
                 GridString type = rows[y].columns[x];
-                Vector2Int pos = new Vector2Int(x+1, y+1);
+                Vector2Int pos = new Vector2Int(x, y);
 
                 // ★詳細データがあるか検索してキーを作る
                 InventoryKey key = FindDetailKey(type, pos, doorBtns, invBtns, doors, warps);
