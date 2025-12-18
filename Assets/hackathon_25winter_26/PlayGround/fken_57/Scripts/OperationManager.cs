@@ -1,4 +1,5 @@
 using NUnit.Framework.Constraints;
+using R3;
 using UnityEngine;
 
 public class OperationManager : MonoBehaviour
@@ -11,17 +12,17 @@ public class OperationManager : MonoBehaviour
         if (Instance == null) Instance = this;
         else Destroy(gameObject);
     }
-    [SerializeField] GridString _firstClickedString;
-    public GridString FirstClickedString => _firstClickedString;
+    [SerializeField] SerializableReactiveProperty<GridString> _firstClickedString;
+    public ReadOnlyReactiveProperty<GridString> FirstClickedStringRb => _firstClickedString;
     public void SetFirstClickedString(GridString _clickedString,InventCellModel _inputCellModel)
     {
-        _firstClickedString=_clickedString;
+        _firstClickedString.Value=_clickedString;
         _inventCellModel = _inputCellModel;
     }
 
     public void InitFirstClickedString()
     {
-        _firstClickedString = GridString.None;
+        _firstClickedString.Value = GridString.None;
         _inventCellModel = null;
     }
 }

@@ -2316,6 +2316,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1649758100}
   - component: {fileID: 1649758099}
+  - component: {fileID: 1649758101}
   m_Layer: 0
   m_Name: OperationManager
   m_TagString: Untagged
@@ -2335,7 +2336,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7db84b39122b3e947ace0495e2f9d9bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _firstClickedString: 0
+  _firstClickedString:
+    value: 0
 --- !u!4 &1649758100
 Transform:
   m_ObjectHideFlags: 0
@@ -2351,6 +2353,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1649758101
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1649758098}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2e5e094030e0da45967c6b5022eacba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1770096101
 GameObject:
   m_ObjectHideFlags: 0

@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 3980056998846891727}
   - component: {fileID: 5088914248487408167}
   - component: {fileID: 3602354014383246270}
+  - component: {fileID: 3254178865001714693}
   m_Layer: 5
   m_Name: GridCell
   m_TagString: Untagged
@@ -179,6 +180,19 @@ MonoBehaviour:
   - {fileID: 131826800106491795, guid: 20aba85f6eb131a4a87e05da73974844, type: 3}
   - {fileID: -2016941586393158055, guid: 7732210347475b7499c52b9689a2feb5, type: 3}
   _conditionSprites: []
+  _forbiddenArea: {fileID: 3254178865001714693}
+--- !u!114 &3254178865001714693
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 251018498429849232}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2e5e094030e0da45967c6b5022eacba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &6628902636887302323
 GameObject:
   m_ObjectHideFlags: 0
