@@ -5,8 +5,8 @@ using UnityEngine;
 public class OperationManager : MonoBehaviour
 {
     public static OperationManager Instance;
-    private InventCellModel _inventCellModel;
-    public InventCellModel inventCellModel=> _inventCellModel;
+    private SerializableReactiveProperty<InventCellModel> _inventCellModel = new();
+    public ReadOnlyReactiveProperty<InventCellModel> InventCellModelRb => _inventCellModel;
     void Awake()
     {
         if (Instance == null) Instance = this;
@@ -17,12 +17,12 @@ public class OperationManager : MonoBehaviour
     public void SetFirstClickedString(GridString _clickedString,InventCellModel _inputCellModel)
     {
         _firstClickedString.Value=_clickedString;
-        _inventCellModel = _inputCellModel;
+        _inventCellModel.Value = _inputCellModel;
     }
 
     public void InitFirstClickedString()
     {
         _firstClickedString.Value = GridString.None;
-        _inventCellModel = null;
+        _inventCellModel.Value = null;
     }
 }

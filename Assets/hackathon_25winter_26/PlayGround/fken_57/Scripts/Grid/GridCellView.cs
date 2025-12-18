@@ -97,7 +97,7 @@ public class GridCellView : MonoBehaviour
                 // 何かを持っているなら置く
                 if (opMgr.FirstClickedStringRb.CurrentValue != GridString.None && opMgr.FirstClickedStringRb.CurrentValue != GridString.NAN)
                 {
-                    var srcModel = opMgr.inventCellModel;
+                    var srcModel = opMgr.InventCellModelRb.CurrentValue;
                     if (srcModel != null && _forbiddenArea.IsPutableOnEmptyCell(new Vector2Int(model.X, model.Y)))// 禁止エリアチェック
                     {
                         // データを引き継いでセット
