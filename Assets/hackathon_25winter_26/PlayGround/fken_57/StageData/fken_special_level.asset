@@ -10,16 +10,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1549e85a9ca3a1e4c9993342309e169f, type: 3}
-  m_Name: Level1
+  m_Name: fken_special_level
   m_EditorClassIdentifier: 
-  levelName: Stage 1
+  levelName: Gomikasu
   authorName: 1
   rows:
   - columns: 09000000090000000b000000010000000100000001000000010000000100000001000000
   - columns: 010000000100000001000000010000000100000001000000010000000100000001000000
   - columns: 010000000100000001000000010000000100000001000000010000000100000001000000
   - columns: 010000000100000001000000010000000100000001000000010000000100000001000000
-  - columns: 090000000100000001000000010000000100000001000000010000000100000007000000
+  - columns: 0d0000000100000001000000010000000100000001000000010000000100000007000000
   - columns: 010000000100000001000000010000000100000001000000010000000100000001000000
   - columns: 010000000100000001000000010000000100000001000000010000000100000001000000
   - columns: 010000000100000001000000010000000100000001000000010000000100000001000000
@@ -33,24 +33,21 @@ MonoBehaviour:
     count: 6
   - type: 2
     count: 7
-  OperationData: 0200000000000000060000000700000005000000
+  OperationData: 0100000002000000060000000700000001000000
   Brackets:
   - bracketsBegin: 1
     bracketsEnd: 2
     bracketsRepeatCount: 3
-  - bracketsBegin: 1
-    bracketsEnd: 4
-    bracketsRepeatCount: 5
   _goalCondition:
-    goalConditions: 6
+    goalConditions: 0
     goalThreshold: 0
     isAllGoalRequired: 0
     goalCountThreshold: 0
   _DoorButtonData:
-  - DoorButtonLocation: {x: 1, y: 5}
+  - DoorButtonLocation: {x: 0, y: 4}
     DoorButtonId: 1
-    WeightThreshold: 100
-    ButtonCondition: 4
+    WeightThreshold: 1000
+    ButtonCondition: 3
   _InventionButtonData:
   - InventionButtonLocation: {x: -1, y: -1}
     IsEternal: 0
