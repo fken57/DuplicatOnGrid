@@ -6,5 +6,4 @@ using R3;
 public class StageButtonID : MonoBehaviour
 {
     [SerializeField] ReadOnlyReactiveProperty<int> stageButtonID;
-    
 }
