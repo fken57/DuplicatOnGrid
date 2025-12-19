@@ -21,6 +21,7 @@ public class CameraPan : MonoBehaviour
     private Vector3 lastMousePosition;
     private Camera cam;
 
+    public bool camerastop = false;
 
     void Start()
     {
@@ -36,7 +37,8 @@ public class CameraPan : MonoBehaviour
         // サイズを制限範囲内に収める
         cam.orthographicSize = Mathf.Clamp(cam.orthographicSize, minZoom, maxZoom);
 
-
+        //もしスライダー操作中なら、カメラを動かさない
+        if (camerastop){return;}
         // マウスの右クリック（0:左, 1:右, 2:中）を押した瞬間
         if (Input.GetMouseButtonDown(0))
         {
