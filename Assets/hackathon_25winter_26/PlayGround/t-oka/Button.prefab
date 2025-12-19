@@ -29,7 +29,7 @@ RectTransform:
   m_GameObject: {fileID: 26702052039009257}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.5, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3665559974293153921}
@@ -68,7 +68,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: -1835735106039173430, guid: a6ad069b068ecf4408e9293988e332d9, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
