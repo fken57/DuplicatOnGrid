@@ -107,6 +107,8 @@ public class GridCellView : MonoBehaviour
                             srcModel.ThresholdRp.CurrentValue,
                             srcModel.ConditionRp.CurrentValue
                         );
+                        // ★追加: 操作履歴にプッシュ
+                        PushToKey(model.X,model.Y);
 
                         // インベントリを減らす
                         srcModel.DecreaseCount();
@@ -128,6 +130,11 @@ public class GridCellView : MonoBehaviour
                 }
             })
             .AddTo(_disposables);
+    }
+
+        public void PushToKey(int X,int Y)
+    {
+        GridInventoryStack.Instance.PushGridInventory(new Vector2Int(X, Y));
     }
 
     void OnDestroy()

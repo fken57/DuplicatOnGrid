@@ -5,7 +5,7 @@ public class GridInventoryStack : MonoBehaviour
 {
     public static GridInventoryStack Instance;
 
-    private LinkedList<RuntimeGridInventory> _gridInventoryStack = new();
+    private LinkedList<Vector2Int> _gridInventoryStack = new();
     [SerializeField] int _maxStackSize = 20;
 
     void Awake()
@@ -14,7 +14,7 @@ public class GridInventoryStack : MonoBehaviour
         else Destroy(gameObject);
     }
 
-    public void PushGridInventory(RuntimeGridInventory gridInventory)
+    public void PushGridInventory(Vector2Int gridInventory)
     {
         if (_gridInventoryStack.Count >= _maxStackSize)
         {
@@ -23,11 +23,11 @@ public class GridInventoryStack : MonoBehaviour
         _gridInventoryStack.AddLast(gridInventory);
     }
 
-    public RuntimeGridInventory PopGridInventory()
+    public Vector2Int PopGridInventory()
     {
         if (_gridInventoryStack.Count == 0)
         {
-            return null;
+            return new Vector2Int(-1, -1);
         }
         var topInventory = _gridInventoryStack.Last.Value;
         _gridInventoryStack.RemoveLast();
@@ -43,13 +43,4 @@ public class GridInventoryStack : MonoBehaviour
     {
         _gridInventoryStack.Clear();
     }
-}
-
-[System.Serializable]
-public class RuntimeGridInventory
-{
-    public GridRow[] gridRows;
-    public Dictionary<InventoryKey,int> InventoryDict;
-    public GridString currentPlacingGridString;
-    public InventCellModel currentPlacingInventCellModel;
 }

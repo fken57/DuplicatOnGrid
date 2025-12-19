@@ -15,13 +15,6 @@ public class PuzzleLevelData : ScriptableObject
 
     public List<GridCountPair> inventoryData = new List<GridCountPair>();
 
-    [System.Serializable]
-    public class GridCountPair
-    {
-        public GridString type;
-        public int count;
-    }
-
     public List<OperationType> OperationData = new List<OperationType>();
     public List<Brackets> Brackets = new List<Brackets>();
     public GoalConditions _goalCondition= new GoalConditions();
@@ -135,3 +128,10 @@ public class Brackets//1-indexed閉区間
     public int bracketsEnd;
     public int bracketsRepeatCount;
 }
+
+    [System.Serializable]
+    public class GridCountPair
+    {
+        public GridString type;
+        public int count;
+    }

@@ -8,11 +8,16 @@ public class CreateInventCells : MonoBehaviour
     [SerializeField] InventCellModel _inventoryCellModel;
     [SerializeField] Transform _parentTransform;
 
-    void Start()
+    public void Start()
     {
         // ★変更: 詳細な情報（ID, 重みなど）を含む辞書を取得
         Dictionary<InventoryKey, int> _detailedMap = DataHub.Instance.GetDetailedInventoryCounts();
-        
+        foreach (Transform child in _parentTransform)
+        {
+            // すでに削除予約が入っているものを除外して即座に消去
+            Destroy(child.gameObject);
+        }
+
         foreach(var entry in _detailedMap)
         {
             // entry.Key は InventoryKey 構造体

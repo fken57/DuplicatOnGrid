@@ -1904,6 +1904,7 @@ GameObject:
   - component: {fileID: 1441016865}
   - component: {fileID: 1441016864}
   - component: {fileID: 1441016863}
+  - component: {fileID: 1441016866}
   m_Layer: 5
   m_Name: RepeatButton
   m_TagString: Untagged
@@ -2013,6 +2014,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1441016861}
   m_CullTransparentMesh: 1
+--- !u!114 &1441016866
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1441016861}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd59def661a1f6b489976e35cbccb21e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _button: {fileID: 1441016863}
+  _gridGenerator: {fileID: 130900518}
+  _inventGenerator: {fileID: 1327501264}
 --- !u!1 &1455959588
 GameObject:
   m_ObjectHideFlags: 0
@@ -2317,6 +2333,7 @@ GameObject:
   - component: {fileID: 1649758100}
   - component: {fileID: 1649758099}
   - component: {fileID: 1649758101}
+  - component: {fileID: 1649758102}
   m_Layer: 0
   m_Name: OperationManager
   m_TagString: Untagged
@@ -2365,6 +2382,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f2e5e094030e0da45967c6b5022eacba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1649758102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1649758098}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6745b823c722c804584e0e6bd1d9e5e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _maxStackSize: 20
 --- !u!1 &1770096101
 GameObject:
   m_ObjectHideFlags: 0
@@ -2522,7 +2552,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 605079667}
   m_HandleRect: {fileID: 605079666}
   m_Direction: 0
-  m_Value: 1
+  m_Value: 0
   m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
