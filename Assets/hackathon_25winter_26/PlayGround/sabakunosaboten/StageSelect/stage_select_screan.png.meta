@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: dca9ec877cd4ec644a1970c0b2cadc9c
+guid: 9a33ba021bb056747a1909051e687fcb
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -6446632953911234948
-    second: Jupiter_fake_0
+      213: -760721912095170699
+    second: stage_select_screan_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,23 +100,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Jupiter_fake_0
+      name: stage_select_screan_0
       rect:
         serializedVersion: 2
-        x: 54
-        y: 107
-        width: 1388
-        height: 1222
+        x: 63
+        y: 63
+        width: 1374
+        height: 1374
       alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 619, y: 0, z: 689, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c7e2bc0fb75f886a0800000000000000
-      internalID: -6446632953911234948
+      spriteID: 57f16b0937f5175f0800000000000000
+      internalID: -760721912095170699
       vertices: []
       indices: 
       edges: []
@@ -125,7 +125,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 80db41c77027dba469fe8df2d57f915c
     internalID: 0
     vertices: []
     indices: 
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Jupiter_fake_0: -6446632953911234948
+      stage_select_screan_0: -760721912095170699
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
