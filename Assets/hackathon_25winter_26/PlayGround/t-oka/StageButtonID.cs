@@ -3,7 +3,5 @@ using System.Collections.Generic;
 using UnityEngine;
 using R3;
 
-public class StageButtonID : MonoBehaviour
-{
-    [SerializeField] 
+public class StageButtonID : MonoBehaviour{
 }
