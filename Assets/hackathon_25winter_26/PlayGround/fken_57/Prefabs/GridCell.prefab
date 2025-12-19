@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 3980056998846891727}
   - component: {fileID: 5088914248487408167}
   - component: {fileID: 3602354014383246270}
+  - component: {fileID: 3254178865001714693}
   m_Layer: 5
   m_Name: GridCell
   m_TagString: Untagged
@@ -137,6 +138,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _gridString:
     value: 12
+  _id:
+    value: -1
+  _threshold:
+    value: -1
+  _condition:
+    value: 0
   _gridCellView: {fileID: 3602354014383246270}
 --- !u!114 &3602354014383246270
 MonoBehaviour:
@@ -152,8 +159,40 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _inventoryImage: {fileID: 970536086989094760}
   _button: {fileID: 3980056998846891727}
+  _infoText: {fileID: 0}
+  _conditionImage: {fileID: 0}
   _typeSprites:
+  - {fileID: 2868539044483428322, guid: d9f1616f2bb9f2d41877b15e597c5ec8, type: 3}
   - {fileID: -2278566297644842510, guid: 3ba4cf85cbf39974594576274f825e5d, type: 3}
+  - {fileID: 4931298152339813535, guid: 61623af470762374b86a59e9c4b8c517, type: 3}
+  - {fileID: 3292164275038782877, guid: 0bfd208fbe7afc44481fb0874b5f5d6d, type: 3}
+  - {fileID: 4931298152339813535, guid: 61623af470762374b86a59e9c4b8c517, type: 3}
+  - {fileID: 4931298152339813535, guid: 61623af470762374b86a59e9c4b8c517, type: 3}
+  - {fileID: 3292164275038782877, guid: 0bfd208fbe7afc44481fb0874b5f5d6d, type: 3}
+  - {fileID: 4931298152339813535, guid: 61623af470762374b86a59e9c4b8c517, type: 3}
+  - {fileID: 3292164275038782877, guid: 0bfd208fbe7afc44481fb0874b5f5d6d, type: 3}
+  - {fileID: 3292164275038782877, guid: 0bfd208fbe7afc44481fb0874b5f5d6d, type: 3}
+  - {fileID: 3292164275038782877, guid: 0bfd208fbe7afc44481fb0874b5f5d6d, type: 3}
+  - {fileID: 3292164275038782877, guid: 0bfd208fbe7afc44481fb0874b5f5d6d, type: 3}
+  - {fileID: 4481166893143591850, guid: a792645a56896b84db8eff15ab03583f, type: 3}
+  - {fileID: 4481166893143591850, guid: a792645a56896b84db8eff15ab03583f, type: 3}
+  - {fileID: 4006551286565287207, guid: e91187abe924e4444860010782e0f00a, type: 3}
+  - {fileID: 131826800106491795, guid: 20aba85f6eb131a4a87e05da73974844, type: 3}
+  - {fileID: -2016941586393158055, guid: 7732210347475b7499c52b9689a2feb5, type: 3}
+  _conditionSprites: []
+  _forbiddenArea: {fileID: 3254178865001714693}
+--- !u!114 &3254178865001714693
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 251018498429849232}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2e5e094030e0da45967c6b5022eacba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &6628902636887302323
 GameObject:
   m_ObjectHideFlags: 0

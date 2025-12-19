@@ -7,19 +7,13 @@ public class PuzzleLevelData : ScriptableObject
 {
     [Header("ステージ設定")]
     public string levelName = "Stage 1";
+    public AuthorIcon authorName;
 
     [Header("9x9 盤面データ")]
     // 行の配列 (縦方向)
     public GridRow[] rows = new GridRow[9]; // デフォルトで9確保
 
     public List<GridCountPair> inventoryData = new List<GridCountPair>();
-
-    [System.Serializable]
-    public class GridCountPair
-    {
-        public GridString type;
-        public int count;
-    }
 
     public List<OperationType> OperationData = new List<OperationType>();
     public List<Brackets> Brackets = new List<Brackets>();
@@ -134,3 +128,10 @@ public class Brackets//1-indexed閉区間
     public int bracketsEnd;
     public int bracketsRepeatCount;
 }
+
+    [System.Serializable]
+    public class GridCountPair
+    {
+        public GridString type;
+        public int count;
+    }

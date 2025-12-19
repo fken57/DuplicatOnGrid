@@ -2,7 +2,6 @@ using UnityEngine;
 
 public enum Conditions
 {
-    None,
     LessThan,
     LessAndEqual,
     MoreThan,
@@ -10,4 +9,5 @@ public enum Conditions
     Inf,
     Equal,
     Summit,
+    None,
 }

@@ -5,31 +5,38 @@ using UnityEngine.Video;
 using Unity.VisualScripting.Dependencies.NCalc; // Array.Copyを使うために必要
 using System.Linq;
 using System.Text;
+using Unity.VisualScripting;
 
 public class DataHub : MonoBehaviour
 {
     public static DataHub Instance;
 
-    [SerializeField] private PuzzleLevelData puzzleData; 
+    [SerializeField] private PuzzleLevelData puzzleData;
+    private Dictionary<InventoryKey,int> _runtimeInventory = new Dictionary<InventoryKey,int>();
     private List<ForDoorButtonData> _runtimeDoorButtons;
     private List<ForInventionButtonData> _runtimeInventionButtons;
     private List<DoorData> _runtimeDoors;
     private List<WarpHoleData> _runtimeWarpHoles;
+    private List<GridCountPair> _runtimeGridCountPairs;
+    private GoalConditions _runtimeGoalConditions;
+    private AuthorIcon _runtimeAuthorIcon = AuthorIcon.None;
+
+    private string _stageTitle;
     
     // ここはあくまで「ゲーム中にいじる用」の一時データとします
     private GridRow[] _gridRow;
 
     void Awake()
     {
-        if (Instance == null) Instance = this;
+        if (Instance == null)
+        {
+            Instance = this;
+            // Start ではなく Awake で最低限のリスト初期化を済ませる
+            InitializeRuntimeGrid();
+            InitializeRuntimeData();
+            InitGridCountPairs();
+        }
         else Destroy(gameObject);
-    }
-
-    void Start()
-    {
-        // ★修正: そのまま代入せず、コピーを作成する関数を呼ぶ
-        InitializeRuntimeGrid();
-        InitializeRuntimeData();
     }
 
     // ★重要: 元データを汚さないためのコピー処理
@@ -57,6 +64,37 @@ public class DataHub : MonoBehaviour
         }
         
         Debug.Log("グリッドデータのディープコピーが完了しました（元データは安全です）");
+    }
+    private void InitGridCountPairs()
+    {
+        if (puzzleData == null) return;
+
+        // 元データをコピー
+        _runtimeGridCountPairs = new List<GridCountPair>();
+        foreach (var item in puzzleData.inventoryData)
+        {
+            _runtimeGridCountPairs.Add(new GridCountPair
+            {
+                type = item.type,
+                count = item.count
+            });
+        }
+    }
+    private void InitializeGoalConditions()
+    {
+        if (puzzleData == null) return;
+
+        // 元データをコピー
+        _runtimeGoalConditions = puzzleData.GetGoalConditions();
+    }
+
+    public GoalConditions GetGoalConditions()
+    {
+        if (_runtimeGoalConditions == null)
+        {
+            InitializeGoalConditions();
+        }
+        return _runtimeGoalConditions;
     }
 
     private void InitializeRuntimeData()
@@ -173,7 +211,6 @@ public class DataHub : MonoBehaviour
 
         return resultList;
     }
-
     public List<ForDoorButtonData> GetDoorButtons()
     {
         if (_runtimeDoorButtons == null) InitializeRuntimeData();
@@ -198,13 +235,31 @@ public class DataHub : MonoBehaviour
         return _runtimeWarpHoles;
     }
 
+    public AuthorIcon GetAuthorIcon()
+    {
+        if( _runtimeAuthorIcon == AuthorIcon.None)
+        {
+            _runtimeAuthorIcon = puzzleData.authorName;
+        }
+        return _runtimeAuthorIcon;
+    }
+
+    public string GetStageTitle()
+    {
+        if (string.IsNullOrEmpty(_stageTitle))
+        {
+            _stageTitle = puzzleData.levelName;
+        }
+        return _stageTitle;
+    }
+
     public Dictionary<InventoryKey, int> GetDetailedInventoryCounts()
     {
         var dict = new Dictionary<InventoryKey, int>();
         if (puzzleData == null) return dict;
 
         // 1. 基本インベントリ (IDなし、単純なアイテム)
-        foreach (var item in puzzleData.inventoryData)
+        foreach (var item in _runtimeGridCountPairs)
         {
             var key = new InventoryKey(item.type); 
             AddCount(dict, key, item.count);
@@ -261,9 +316,12 @@ public class DataHub : MonoBehaviour
             dict.Add(key, countToAdd);
         }
     }
-public void RegisterItem(int x, int y, GridString type, int id, int weight, Conditions cond)
+    public void RegisterItem(int x, int y, GridString type, int id, int weight, Conditions cond)//詳細なアイテムについて移動ロジックを担当する
     {
+
+
         Vector2Int pos = new Vector2Int(x, y);
+        Vector2Int inventoryPos = new Vector2Int(-1, -1); // インベントリ用の位置
 
         // 1. 【重要】まずその座標にある「古いデータ」を全てのリストから削除して掃除する
         // これをしないと、同じ場所に別のアイテムを置いたときに前のデータが残ってバグります
@@ -271,7 +329,39 @@ public void RegisterItem(int x, int y, GridString type, int id, int weight, Cond
         GetInventionButtons().RemoveAll(i => i.InventionButtonLocation == pos); // ★ここもLocationに修正
         GetDoors().RemoveAll(d => d.DoorLocation == pos);
         GetWarpHoles().RemoveAll(w => w.WarpHoleLocation == pos);
+    switch (type)
+    {
+        case GridString.DAS:
+            var dItem = _runtimeDoorButtons.Find(d => 
+                d.DoorButtonLocation == inventoryPos && d.DoorButtonId == id && d.WeightThreshold == weight && d.ButtonCondition == cond);
+            if (dItem != null) _runtimeDoorButtons.Remove(dItem);
+            break;
 
+        case GridString.INV:
+            var iItem = _runtimeInventionButtons.Find(i => 
+                i.InventionButtonLocation == inventoryPos && i.WeightThreshold == weight && i.ButtonCondition == cond);
+            if (iItem != null) _runtimeInventionButtons.Remove(iItem);
+            break;
+
+        case GridString.DDD:
+            var doorItem = _runtimeDoors.Find(d => 
+                d.DoorLocation == inventoryPos && d.DoorButtonId == id);
+            if (doorItem != null) _runtimeDoors.Remove(doorItem);
+            break;
+
+        case GridString.WWW:
+            var warpItem = _runtimeWarpHoles.Find(w => 
+                w.WarpHoleLocation == inventoryPos && w.WarpHoleId == id);
+            if (warpItem != null) _runtimeWarpHoles.Remove(warpItem);
+            break;
+        default:
+            var pair = _runtimeGridCountPairs.Find(p => p.type == type);
+            if (pair != null)
+            {
+                pair.count--;
+            }
+            break;     
+    }
         // 2. 盤面の文字データを更新
         SetGridType(x, y, type);
 
@@ -321,6 +411,82 @@ public void RegisterItem(int x, int y, GridString type, int id, int weight, Cond
         }
         
         Debug.Log($"DataHub: 座標({x},{y}) に {type} (ID:{id}, W:{weight}) を上書き登録しました");
+    }
+
+    public void RegisterItemInverse(Vector2Int pos)
+    {
+        // 1. 指定された座標(pos)から現在のアイテム型を取得
+        GridString type = ReturnGridString()[pos.y].columns[pos.x];
+        
+        // 詳細情報のバックアップ用変数
+        int id = -1;
+        int weight =-1;
+        Conditions cond = Conditions.None;
+
+        // 2. 【アイテムを座標から取得】
+        // 削除する前に、その座標にある実体から ID や重みなどの情報を抜き出す
+        switch (type)
+        {
+            case GridString.DAS:
+                var dBtn = GetDoorButtons().Find(d => d.DoorButtonLocation == pos);
+                if (dBtn != null) { id = dBtn.DoorButtonId; weight = dBtn.WeightThreshold; cond = dBtn.ButtonCondition; }
+                break;
+            case GridString.INV:
+                var iBtn = GetInventionButtons().Find(i => i.InventionButtonLocation == pos);
+                if (iBtn != null) { weight = iBtn.WeightThreshold; cond = iBtn.ButtonCondition; }
+                break;
+            case GridString.DDD:
+                var door = GetDoors().Find(d => d.DoorLocation == pos);
+                if (door != null) { id = door.DoorButtonId; }
+                break;
+            case GridString.WWW:
+                var warp = GetWarpHoles().Find(w => w.WarpHoleLocation == pos);
+                if (warp != null) { id = warp.WarpHoleId; }
+                break;
+            default:
+                var _simpleType = ReturnGridString()[pos.y].columns[pos.x];
+                break;
+        }
+
+        // 3. 【gridの更新】
+        // 盤面の文字データを NAN (空) に戻し、その座標に紐付く詳細データをリストから削除する
+        SetGridType(pos.x, pos.y, GridString.NAN);
+        GetDoorButtons().RemoveAll(d => d.DoorButtonLocation == pos);
+        GetInventionButtons().RemoveAll(i => i.InventionButtonLocation == pos);
+        GetDoors().RemoveAll(d => d.DoorLocation == pos);
+        GetWarpHoles().RemoveAll(w => w.WarpHoleLocation == pos);
+
+        // 4. 【インベントリに追加】
+        // RegisterItem の後半部分と同じロジックで、座標を (-1, -1) として新規登録する
+        Vector2Int inventoryPos = new Vector2Int(-1, -1);
+        switch (type)
+        {
+            case GridString.DAS:
+                GetDoorButtons().Add(new ForDoorButtonData { 
+                    DoorButtonLocation = inventoryPos, DoorButtonId = id, WeightThreshold = weight, ButtonCondition = cond 
+                });
+                break;
+            case GridString.INV:
+                GetInventionButtons().Add(new ForInventionButtonData { 
+                    InventionButtonLocation = inventoryPos, WeightThreshold = weight, ButtonCondition = cond 
+                });
+                break;
+            case GridString.DDD:
+                GetDoors().Add(new DoorData { DoorLocation = inventoryPos, DoorButtonId = id });
+                break;
+            case GridString.WWW:
+                GetWarpHoles().Add(new WarpHoleData { WarpHoleLocation = inventoryPos, WarpHoleId = id });
+                break;
+            default:
+                var pair = _runtimeGridCountPairs.Find(p => p.type == type);
+                if (pair != null)
+                {
+                    pair.count++;
+                }
+                break;
+        }
+        
+        Debug.Log($"Undo完了: 座標{pos} の {type} をインベントリに戻しました。");
     }
 
     [ContextMenu("Debug Print All Runtime Data")]

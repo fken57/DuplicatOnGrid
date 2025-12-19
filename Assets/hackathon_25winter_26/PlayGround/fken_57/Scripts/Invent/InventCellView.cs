@@ -14,6 +14,7 @@ public class InventCellView : MonoBehaviour
     [SerializeField] Image _inventoryImage; // メイン画像
     [SerializeField] Image _ConditionImage; // 条件画像
     [SerializeField] Image _IdImage;        // ID画像 (★追加)
+    [SerializeField] Image _PointerImage;    // ポインター画像
     [SerializeField] Button _button;
 
     [Header("設定")]
@@ -104,6 +105,19 @@ public class InventCellView : MonoBehaviour
                 OperationManager.Instance.SetFirstClickedString(currentType, model);
             })
             .AddTo(_disposables);
+
+        // 7. ポインター表示 (選択中のアイテムを示す)
+        Observable.CombineLatest(
+            OperationManager.Instance.InventCellModelRb,
+            model.CountRp,
+            (selectedInstance, count) => (selectedInstance, count)
+        )
+        .Subscribe(x =>
+        {
+            bool isVisible = (x.selectedInstance == model) && (x.count > 0);
+            SetImageEnabled(_PointerImage, isVisible);
+        })
+        .AddTo(_disposables);
     }
 
     // --- ヘルパーメソッド（コード重複を防ぐ） ---

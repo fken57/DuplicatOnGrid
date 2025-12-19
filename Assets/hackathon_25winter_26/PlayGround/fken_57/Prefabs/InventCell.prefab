@@ -305,6 +305,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 4567931928712373199}
   - {fileID: 5075699090009509568}
   - {fileID: 1268588176982872975}
   - {fileID: 5922637859785082423}
@@ -442,8 +443,25 @@ MonoBehaviour:
   _inventoryImage: {fileID: 1358545099149698372}
   _ConditionImage: {fileID: 8680262144360896388}
   _IdImage: {fileID: 4335133546985304562}
+  _PointerImage: {fileID: 8880693187188233557}
   _button: {fileID: 8755742696547958168}
-  _typeSprites: []
+  _typeSprites:
+  - {fileID: 2868539044483428322, guid: d9f1616f2bb9f2d41877b15e597c5ec8, type: 3}
+  - {fileID: 4931298152339813535, guid: 61623af470762374b86a59e9c4b8c517, type: 3}
+  - {fileID: 3292164275038782877, guid: 0bfd208fbe7afc44481fb0874b5f5d6d, type: 3}
+  - {fileID: 4931298152339813535, guid: 61623af470762374b86a59e9c4b8c517, type: 3}
+  - {fileID: 4931298152339813535, guid: 61623af470762374b86a59e9c4b8c517, type: 3}
+  - {fileID: 4931298152339813535, guid: 61623af470762374b86a59e9c4b8c517, type: 3}
+  - {fileID: 4931298152339813535, guid: 61623af470762374b86a59e9c4b8c517, type: 3}
+  - {fileID: 4931298152339813535, guid: 61623af470762374b86a59e9c4b8c517, type: 3}
+  - {fileID: 4931298152339813535, guid: 61623af470762374b86a59e9c4b8c517, type: 3}
+  - {fileID: 4931298152339813535, guid: 61623af470762374b86a59e9c4b8c517, type: 3}
+  - {fileID: 4931298152339813535, guid: 61623af470762374b86a59e9c4b8c517, type: 3}
+  - {fileID: 4931298152339813535, guid: 61623af470762374b86a59e9c4b8c517, type: 3}
+  - {fileID: 4481166893143591850, guid: a792645a56896b84db8eff15ab03583f, type: 3}
+  - {fileID: 643753895842917354, guid: 09bef9684fc54dd4da4f89caa3bb9334, type: 3}
+  - {fileID: 131826800106491795, guid: 20aba85f6eb131a4a87e05da73974844, type: 3}
+  - {fileID: -2016941586393158055, guid: 7732210347475b7499c52b9689a2feb5, type: 3}
   _conditionSprites: []
   _iDSprites: []
 --- !u!1 &3930409818699928606
@@ -716,6 +734,81 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!1 &5831009318481238202
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4567931928712373199}
+  - component: {fileID: 3365319981421960469}
+  - component: {fileID: 8880693187188233557}
+  m_Layer: 5
+  m_Name: ImageUIPointer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &4567931928712373199
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5831009318481238202}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4276501148364866100}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 110, y: 110}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3365319981421960469
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5831009318481238202}
+  m_CullTransparentMesh: 1
+--- !u!114 &8880693187188233557
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5831009318481238202}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.7675259, g: 1, b: 0, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1

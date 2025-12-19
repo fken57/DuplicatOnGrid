@@ -3,6 +3,7 @@ using UnityEngine.UI;
 using TMPro; 
 using System.Collections.Generic;
 using R3;
+using Unity.VisualScripting;
 
 public class GridCellView : MonoBehaviour
 {
@@ -16,7 +17,7 @@ public class GridCellView : MonoBehaviour
     [Header("設定")]
     [SerializeField] private List<Sprite> _typeSprites;
     [SerializeField] private List<Sprite> _conditionSprites; // 条件用画像リスト
-
+    [SerializeField] private ForbiddenArea _forbiddenArea;
     private readonly CompositeDisposable _disposables = new();
 
     public void SetUP(GridCellModel model)
@@ -94,10 +95,10 @@ public class GridCellView : MonoBehaviour
                 var opMgr = OperationManager.Instance;
                 
                 // 何かを持っているなら置く
-                if (opMgr.FirstClickedString != GridString.None && opMgr.FirstClickedString != GridString.NAN)
+                if (opMgr.FirstClickedStringRb.CurrentValue != GridString.None && opMgr.FirstClickedStringRb.CurrentValue != GridString.NAN)
                 {
-                    var srcModel = opMgr.inventCellModel;
-                    if (srcModel != null)
+                    var srcModel = opMgr.InventCellModelRb.CurrentValue;
+                    if (srcModel != null && _forbiddenArea.IsPutableOnEmptyCell(new Vector2Int(model.X, model.Y)))// 禁止エリアチェック
                     {
                         // データを引き継いでセット
                         model.SetAllData(
@@ -106,6 +107,8 @@ public class GridCellView : MonoBehaviour
                             srcModel.ThresholdRp.CurrentValue,
                             srcModel.ConditionRp.CurrentValue
                         );
+                        // ★追加: 操作履歴にプッシュ
+                        PushToKey(model.X,model.Y);
 
                         // インベントリを減らす
                         srcModel.DecreaseCount();
@@ -127,6 +130,11 @@ public class GridCellView : MonoBehaviour
                 }
             })
             .AddTo(_disposables);
+    }
+
+        public void PushToKey(int X,int Y)
+    {
+        GridInventoryStack.Instance.PushGridInventory(new Vector2Int(X, Y));
     }
 
     void OnDestroy()
