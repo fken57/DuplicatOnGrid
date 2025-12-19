@@ -1781,6 +1781,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1395056016}
   - component: {fileID: 1395056015}
+  - component: {fileID: 1395056017}
   m_Layer: 0
   m_Name: DataHub
   m_TagString: Untagged
@@ -1816,6 +1817,43 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1395056017
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1395056014}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b281b9af39146344b4e81c6143bcaf4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _sendDoorButtonData: []
+  _sendInventionButtonData: []
+  _sendDoorData: []
+  _sendWarpHoleData: []
+  _sendGoalConditions:
+    goalConditions: 0
+    goalThreshold: 0
+    isAllGoalRequired: 0
+    goalCountThreshold: 0
+  _sendBrackets: []
+  _sendOperationData: 
+  _solverData:
+    gridRows: []
+    doorButtonData: []
+    inventionButtonData: []
+    doorData: []
+    warpHoleData: []
+    goalConditions:
+      goalConditions: 0
+      goalThreshold: 0
+      isAllGoalRequired: 0
+      goalCountThreshold: 0
+    brackets: []
+    operationData: 
+  _dataSenderSO: {fileID: 11400000, guid: 923d67e58c936604f9ce468546a690b3, type: 2}
 --- !u!1 &1418390360
 GameObject:
   m_ObjectHideFlags: 0
@@ -2843,6 +2881,7 @@ GameObject:
   - component: {fileID: 1960502367}
   - component: {fileID: 1960502366}
   - component: {fileID: 1960502365}
+  - component: {fileID: 1960502368}
   m_Layer: 5
   m_Name: ExecuteButton
   m_TagString: Untagged
@@ -2952,6 +2991,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1960502363}
   m_CullTransparentMesh: 1
+--- !u!114 &1960502368
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1960502363}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2dc3ab63a2ea5a469464ff410605455, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _puzzleDataSenderToSlover: {fileID: 1395056017}
+  _button: {fileID: 1960502365}
 --- !u!1 &1961402364
 GameObject:
   m_ObjectHideFlags: 0
