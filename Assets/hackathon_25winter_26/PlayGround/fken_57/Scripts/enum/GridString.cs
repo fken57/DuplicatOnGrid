@@ -19,5 +19,6 @@ public enum GridString
     DDD,//ドア
     WWW,//ワープ
     PPP,//プレイヤー
+    GGG,//ゴール
     None
 }
