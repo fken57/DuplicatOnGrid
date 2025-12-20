@@ -1,0 +1,11 @@
+% init state : q_upper
+
+q_upper, a, A, R, q_none
+q_upper, b, B, R, q_none
+q_upper, _, _, R, q_upper
+q_upper, BL, BL, R, HLT
+
+q_none, a, a, R, q_none
+q_none, b, b, R, q_none
+q_none, _, _, R, q_upper
+q_none, BL, BL, R, HLT

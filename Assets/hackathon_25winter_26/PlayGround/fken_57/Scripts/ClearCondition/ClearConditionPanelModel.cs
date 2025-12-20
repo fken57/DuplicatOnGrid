@@ -8,13 +8,13 @@ public class ClearConditionPanelModel : MonoBehaviour
     [SerializeField] private SerializableReactiveProperty<Conditions> _clearCondition;
     [SerializeField] private SerializableReactiveProperty<long> _requiredThreshold;
     [SerializeField] private SerializableReactiveProperty<bool> _isAllClear;
-    [SerializeField] private SerializableReactiveProperty<int> _goalCountUpperThreshold;
+    [SerializeField] private SerializableReactiveProperty<long> _goalCountUpperThreshold;
 
     public ReadOnlyReactiveProperty<Conditions> ClearConditionRp => _clearCondition;
     public ReadOnlyReactiveProperty<long> RequiredThresholdRp => _requiredThreshold;
 
     public ReadOnlyReactiveProperty<bool> IsAllClearRp => _isAllClear;
-    public ReadOnlyReactiveProperty<int> GoalCountUpperThresholdRp => _goalCountUpperThreshold;
+    public ReadOnlyReactiveProperty<long> GoalCountUpperThresholdRp => _goalCountUpperThreshold;
     private GoalConditions _runtimeGoalConditions;
     void Start()
     {
@@ -26,7 +26,7 @@ public class ClearConditionPanelModel : MonoBehaviour
         AllSetup(_runtimeGoalConditions.goalConditions, _runtimeGoalConditions.goalThreshold, _runtimeGoalConditions.isAllGoalRequired, _runtimeGoalConditions.goalCountThreshold);
     }
 
-    void AllSetup(Conditions condition, long threshold,bool isAllClear , int goalCountThreshold)
+    void AllSetup(Conditions condition, long threshold, bool isAllClear, long goalCountThreshold)
     {
         _clearCondition.Value = condition;
         _requiredThreshold.Value = threshold;
