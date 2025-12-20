@@ -40,6 +40,9 @@ TagManager:
   - 
   - 
   m_SortingLayers:
+  - name: BackGround
+    uniqueID: 875427327
+    locked: 0
   - name: Default
     uniqueID: 0
     locked: 0
