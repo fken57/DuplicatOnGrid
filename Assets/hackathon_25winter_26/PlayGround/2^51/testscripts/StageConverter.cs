@@ -88,13 +88,13 @@ public class StageConverter : MonoBehaviour
         {
             GameSolver.Field.Button tempbutton = new GameSolver.Field.Button();
             tempbutton.buttonpos = new List<int>{db.DoorButtonLocation.y+1, db.DoorButtonLocation.x+1};
+            if (tempbutton.buttonpos[0] == 0){continue;}
             F.grid[tempbutton.buttonpos[0]][tempbutton.buttonpos[1]] = "S0" + ((db.DoorButtonId-1)*2 + (db.ButtonCondition == Conditions.MoreAndEqual ? 1 : 0)).ToString();
             foreach (var dr in RawStageData.doorData)//ドアの転移先を定義
             {
                 if (dr.DoorButtonId == db.DoorButtonId)
                 {
                     tempbutton.doors.Add(new List<int>{dr.DoorLocation.y+1, dr.DoorLocation.x+1});
-                    F.grid[dr.DoorLocation.y+1][dr.DoorLocation.x+1] = "D0" + (dr.DoorButtonId-1).ToString();
                 }
             }
 
@@ -107,6 +107,12 @@ public class StageConverter : MonoBehaviour
             F.buttons.Add(tempbutton);
         }
 
+        foreach (var dr in RawStageData.doorData)//ドアを置く
+        {
+            F.grid[dr.DoorLocation.y+1][dr.DoorLocation.x+1] = "D0" + (dr.DoorButtonId-1).ToString();
+            F.doors.Add(new List<int>{dr.DoorLocation.y+1, dr.DoorLocation.x+1});
+        }
+
         foreach (var ib in RawStageData.inventionButtonData)
         {
             GameSolver.Field.Button tempbutton = new GameSolver.Field.Button();
@@ -117,6 +123,8 @@ public class StageConverter : MonoBehaviour
             tempbutton.doorswitch = false;
             tempbutton.disposable = false;
             tempbutton.setstep = true;
+
+            F.buttons.Add(tempbutton);
         }
 
         foreach (var wh in RawStageData.warpHoleData)

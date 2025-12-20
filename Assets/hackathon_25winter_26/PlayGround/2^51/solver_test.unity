@@ -846,7 +846,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   G: {fileID: 1051055067}
   SpeedDisplayer: {fileID: 478437187}
-  slide: {fileID: 8300000, guid: e01eda9a91dc07343bb8eca2db5ff74c, type: 3}
+  slide: {fileID: 8300000, guid: b1f6ade00c47b0b41a3e989b77c71ef0, type: 3}
 --- !u!114 &491536030
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1274,6 +1274,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1051055068}
   - component: {fileID: 1051055067}
+  - component: {fileID: 1051055069}
   m_Layer: 0
   m_Name: SolveManager
   m_TagString: Untagged
@@ -1331,9 +1332,12 @@ MonoBehaviour:
   - {fileID: 5248228210481698727, guid: 937ff4a263a05ac47a69a2b9e8365c41, type: 3}
   goalobject: {fileID: 2437985283069685812, guid: 7197a9b7960fe464dbcd4e5b678f4be2, type: 3}
   soundeffects:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 8300000, guid: ea67a6f3dfba960458d9727b24995a63, type: 3}
+  - {fileID: 8300000, guid: 9ff4072afd64f4f47a4a38bf88a9e000, type: 3}
+  - {fileID: 8300000, guid: bee24e77200cc914cb4668b582f97c19, type: 3}
+  - {fileID: 8300000, guid: eed95f2d9eb113944b8bbc1d26c3b48c, type: 3}
+  - {fileID: 8300000, guid: 47004a4b3d26bba47833b008d2fd7817, type: 3}
+  - {fileID: 8300000, guid: b178c2638f22052479ff7fd8f08255ee, type: 3}
   interrupted: 1
   automoving: 0
   moving: 0
@@ -1353,6 +1357,103 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!82 &1051055069
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1051055066}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 3
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &1106120398
 GameObject:
   m_ObjectHideFlags: 0

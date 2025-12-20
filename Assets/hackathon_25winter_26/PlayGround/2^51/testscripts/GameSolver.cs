@@ -65,6 +65,8 @@ public class GameSolver : MonoBehaviour
     public AudioClip[] soundeffects;
     //
 
+    private AudioSource aass;
+
     (int, bool, long, long) goalcondition;
     //第一成分が0なら、summit
     //第一成分が1なら、全プレイヤーがゴールにいる
@@ -226,9 +228,11 @@ public class GameSolver : MonoBehaviour
             DisplayNumber(stackcount, ref this.fieldobject, 5, -4, true);
             var wstkdobj = Instantiate(wstackdisplayer, this.fieldobject.transform);
             wstkdobj.transform.localPosition = new Vector3(5,-4, 0);
-            this.playerobject = Instantiate(playerobject, this.fieldobject.transform);
-            this.playerobject.transform.localPosition = new Vector3(playerpos[1]-5, -playerpos[0]+5, -0.5f);
-            if (playerpos[2] == -1){this.playerobject.GetComponent<SpriteRenderer>().color = new Color(1.0f,1.0f,0f/256f);}//反転してるなら明示
+            this.playerobject = playerobject;
+            var playerinit = Instantiate(playerobject, this.fieldobject.transform);
+            playerinit.transform.localPosition = new Vector3(playerpos[1]-5, -playerpos[0]+5, -0.5f);
+            if (playerpos[2] == -1){playerinit.GetComponent<SpriteRenderer>().color = new Color(1.0f,1.0f,0f/256f);}//反転してるなら明示
+            playerobjects.Add(playerinit);
             this.players = new SortedDictionary<List<int>, infint>(new ListComparer()){ { playerpos, new infint(1) } };
             this.stackcount = stackcount;
             this.Zoffset = Zoffset;
@@ -260,12 +264,16 @@ public class GameSolver : MonoBehaviour
             foreach (var warphole in F.teleporters){
                 var temptx = Instantiate(textures.Item3[0], this.fieldobject.transform);
                 var displayedid = Instantiate(numberobject, temptx.transform);
-                displayedid.GetComponent<TextMeshPro>().text = warphole.warpholeid.ToString();
+                var tempcomp = displayedid.GetComponent<TextMeshPro>();
+                tempcomp.text = warphole.warpholeid.ToString();
+                tempcomp.color = Color.black;
                 temptx.transform.localPosition = new Vector3(warphole.telpos[1]-5, -warphole.telpos[0]+5, -0.25f);
                 displayedtextures[warphole.telpos[0]][warphole.telpos[1]] = temptx;
                 var temptx2 = Instantiate(textures.Item3[1], this.fieldobject.transform);
                 var displayedid2 = Instantiate(numberobject, temptx.transform);
-                displayedid2.GetComponent<TextMeshPro>().text = warphole.warpholeid.ToString();
+                var tempcomp2 = displayedid2.GetComponent<TextMeshPro>();
+                tempcomp.text = warphole.warpholeid.ToString();
+                tempcomp.color = Color.black;
                 temptx2.transform.localPosition = new Vector3(warphole.dest[1]-5, -warphole.dest[0]+5, -0.25f);
                 displayedtextures[warphole.dest[0]][warphole.dest[1]] = temptx2;
             }
@@ -279,7 +287,9 @@ public class GameSolver : MonoBehaviour
             foreach (var b in F.buttons){
                 var temptx = Instantiate(textures.Item5[F.grid[b.buttonpos[0]][b.buttonpos[1]][2] - '0'], this.fieldobject.transform);
                 var displayednum = Instantiate(numberobject, temptx.transform);
-                displayednum.GetComponent<TextMeshPro>().text = b.lowerlimit.ToString();
+                var tempcomp = displayednum.GetComponent<TextMeshPro>();
+                tempcomp.text = b.lowerlimit.ToString();
+                tempcomp.color = Color.black;
                 temptx.transform.localPosition = new Vector3(b.buttonpos[1]-5, -b.buttonpos[0]+5, -0.25f);
                 displayedtextures[b.buttonpos[0]][b.buttonpos[1]] = temptx;
             }
@@ -662,78 +672,7 @@ public class GameSolver : MonoBehaviour
 
         TestField = FieldStack.Last();
 
-        //for (int i = 1; i <= H; i++){
-        //    for (int j = 1; j <= W; j++){
-        //        TestField.grid[i][j] = "...";
-        //    }
-        //}
-        //
-        ////TestField.grid[6][1] = "B08";
-        ////TestField.grid[7][1] = "B05";
-        ////TestField.grid[6][2] = "B05";
-        ////TestField.grid[7][2] = "B08";
-        ////TestField.grid[6][3] = "W01";
-
-        ////TestField.grid[6][1] = "B04";
-        ////TestField.grid[6][2] = "B04";
-        ////TestField.grid[6][3] = "B04";
-        ////TestField.grid[6][4] = "B04";
-        ////TestField.grid[6][5] = "B04";
-        ////TestField.grid[6][6] = "B04";
-        ////TestField.grid[7][3] = "B06";
-
-        //TestField.grid[5][1] = "B04";
-        //TestField.grid[6][1] = "B04";
-        //TestField.grid[7][1] = "B04";
-        //TestField.grid[8][1] = "B04";
-        //TestField.grid[5][2] = "B04";
-        //TestField.grid[6][2] = "B04";
-        //TestField.grid[7][2] = "B04";
-        //TestField.grid[5][3] = "B04";
-        //TestField.grid[6][3] = "B04";
-        //TestField.grid[5][4] = "B04";
-        
-        //TestField.grid = new List<List<string>>{
-        //    new List<string>{"###", "###","###","###","###","###","###","###","###","###", "###"},
-        //    new List<string>{"###", "###","###","###","###","###","###","###","###","###", "###"},
-        //    new List<string>{"###", "...","B02","B02","###","###","###","###","###","###", "###"},
-        //    new List<string>{"###", "###","###","###","###","###","###","###","###","###", "###"},
-        //    new List<string>{"###", "###","###","###","###","###","###","###","###","###", "###"},
-        //    new List<string>{"###", "###","###","###","###","###","###","###","###","###", "###"},
-        //    new List<string>{"###", "###","###","###","###","###","###","###","###","###", "###"},
-        //    new List<string>{"###", "###","###","###","###","###","###","###","###","###", "###"},
-        //    new List<string>{"###", "###","###","###","###","###","###","###","###","###", "###"},
-        //    new List<string>{"###", "###","###","###","###","###","###","###","###","###", "###"},
-        //    new List<string>{"###", "###","###","###","###","###","###","###","###","###", "###"},
-        //};
-
-
-
-
-        
-
-        //var S1 = new Field.Button();
-        //S1.buttonpos = new List<int>{2,2};
-        //S1.lowerlimit = 1;
-        //S1.perfectmatch = true;
-        //S1.disposable = true;
-        //S1.doorswitch = true;
-        //S1.doors.Add(new List<int>{2,3});
-        //S1.setstep = false;
-        //TestField.buttons.Add(S1);
-        //
-        //TestField.doors.Add(new List<int>{2,3});
-
-        //var T1 = new Field.Teleporter();
-        //T1.telpos = new List<int>{3,7};
-        //T1.dest = new List<int>{3,5};
-        //TestField.teleporters.Add(T1);
-        
-        //var T2 = new Field.Teleporter();
-        //T2.telpos = new List<int>{9,9};
-        //T2.dest = new List<int>{6,3};
-        //TestField.teleporters.Add(T2);
-
+        aass = GetComponent<AudioSource>();
 
         var players_init = SConv.Convert(ref TestField);
 
@@ -756,6 +695,8 @@ public class GameSolver : MonoBehaviour
             World[0].Add(new DisplayedField(ref TestField, new List<float>{0f,yposoffset}, stagePrefab, playerPrefab, ip, numberdisplayprefab, worldstackdisplayer, ref textures, new infint(1)));
             yposoffset += 11f;
         }
+
+        Debug.Log(World[0].Count());
             
         Edges.Add(new List<GameObject>());//辺の0番目を空配列にしておく
 
@@ -773,6 +714,7 @@ public class GameSolver : MonoBehaviour
     public void AutoMoving(){
         if (moving || automoving || judge_finished){return;}
         if (instructionarray.step >= instructionarray.Iarray.Count()){return;}
+        aass.PlayOneShot(soundeffects[5]);
         automoving = true;
         moving = true;
         interrupted = false;
@@ -781,12 +723,14 @@ public class GameSolver : MonoBehaviour
     public void NextStep(){
         if (moving || judge_finished){return;}
         if (instructionarray.step >= instructionarray.Iarray.Count()){return;}
+        aass.PlayOneShot(soundeffects[5]);
         moving = true;
         StartCoroutine(PlayerAnimation(instructionarray.Iarray[instructionarray.step], instructionarray.step));
     }
     public void Undo(){
         if (moving || judge_finished){return;}
         if (instructionarray.step == 0){return;}
+        aass.PlayOneShot(soundeffects[5]);
         foreach (var df in World.Last()){
             df.DeleteField();
         }
@@ -802,6 +746,7 @@ public class GameSolver : MonoBehaviour
     }
     public void ForceStop(){
         if (judge_finished){return;}
+        aass.PlayOneShot(soundeffects[5]);
         interrupted = true;
     }
 
@@ -938,6 +883,7 @@ public class GameSolver : MonoBehaviour
                 V[i].UpdatePlayerPostion(instructiontype, q == 0, ref TestField, true);
             }
 
+
             foreach (var oldplayer in V[i].playerobjects){
                 Destroy(oldplayer);
             }
@@ -973,6 +919,7 @@ public class GameSolver : MonoBehaviour
         }
 
         //ドアを開け、反転ボタンを押す
+        bool door_opened = false;//少なくとも一回のドアボタンが押されたか？
         var openeddoors = new List<List<int>>();//空いたドアを記録する
         var nextbuttons = new List<Field.Button>();//次のステップに引き継ぐボタンを記録する。
         foreach (var b in TestField.buttons){
@@ -981,6 +928,8 @@ public class GameSolver : MonoBehaviour
                     nextbuttons.Add(b);
                     continue;
                 }
+
+                door_opened = true;
 
                 if (b.disposable){
                     TestField.grid[b.buttonpos[0]][b.buttonpos[1]] = "...";
@@ -1039,6 +988,7 @@ public class GameSolver : MonoBehaviour
             }
         }
 
+        if (door_opened) aass.PlayOneShot(soundeffects[3]);//ドアが開いたなら音を鳴らす
         yield return new WaitForSeconds(0.5f/speed);
 
 
@@ -1096,7 +1046,7 @@ public class GameSolver : MonoBehaviour
         }
 
         
-
+        aass.PlayOneShot(soundeffects[4]);
         //フィールドを移動する。
         for (int i = 1; i <= 100/speed; i++){
             float t = (float)((0.5+0.5*Mathf.Sign(50f/speed+0.5f-i))*0.5f*Mathf.Pow(speed*2*i/100.0f, 2) + (0.5+0.5*Mathf.Sign(i-0.5f-50f/speed))*(1.0f-0.5f*Mathf.Pow(2-speed*2*i/100.0f, 2)));
@@ -1152,6 +1102,7 @@ public class GameSolver : MonoBehaviour
             moving = false;
             automoving = false;
             interrupted = true;
+            aass.PlayOneShot(soundeffects[2]);
             Debug.Log("TLE");
             yield break;
         }
@@ -1159,11 +1110,12 @@ public class GameSolver : MonoBehaviour
 
         if (judgegoal(ref goalcondition, ref nextplayerspositiondict, ref nextplayersdict)){
             //AC
-            moving = false;
-            automoving = false;
-            interrupted = true;
+            //moving = false;
+            //automoving = false;
+            //interrupted = true;
+            aass.PlayOneShot(soundeffects[0]);
             Debug.Log("AC");
-            yield break;
+            //yield break;
         }
 
         
@@ -1174,6 +1126,7 @@ public class GameSolver : MonoBehaviour
 
         if (idx == instructionarray.Iarray.Count()){
             //WA
+            aass.PlayOneShot(soundeffects[1]);
             Debug.Log("WA");
         }
 
