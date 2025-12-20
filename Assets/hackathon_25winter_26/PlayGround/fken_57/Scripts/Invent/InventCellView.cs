@@ -3,17 +3,16 @@ using UnityEngine.UI;
 using TMPro;
 using R3;
 using System.Collections.Generic;
+using UnityEditor.Experimental.GraphView;
 
 public class InventCellView : MonoBehaviour
 {
     [Header("UI部品")]
     [SerializeField] TextMeshProUGUI _amountText;    // 個数 (x5)
     [SerializeField] TextMeshProUGUI _thresholdText; // 重み (W:10)
-    [SerializeField] TextMeshProUGUI _idText;        // ID (ID:1)
     
     [SerializeField] Image _inventoryImage; // メイン画像
     [SerializeField] Image _ConditionImage; // 条件画像
-    [SerializeField] Image _IdImage;        // ID画像 (★追加)
     [SerializeField] Image _PointerImage;    // ポインター画像
     [SerializeField] Button _button;
 
@@ -36,66 +35,108 @@ public class InventCellView : MonoBehaviour
                 bool hasItem = count > 0;
                 _amountText.text = hasItem ? $"x{count}" : "";
                 _button.interactable = hasItem;
+                _thresholdText.enabled = hasItem ? true : false;
                 
                 // アイテムがないときはアイコン類も隠す（見た目をスッキリさせる）
                 if (!hasItem)
                 {
                     SetImageEnabled(_inventoryImage, false);
                     SetImageEnabled(_ConditionImage, false);
-                    SetImageEnabled(_IdImage, false);
                 }
                 // ※アイテムがある場合の表示復帰は各Subscribeで行う
             })
             .AddTo(_disposables);
 
-        // 2. メイン画像 (GridString)
-        model.GridStringRp
-            .Subscribe(type =>
+        // 2. メイン画像 (GridString, Condition, Id, Count の組み合わせ)
+        Observable.CombineLatest(
+            model.GridStringRp,
+            model.ConditionRp,
+            model.IdRp,
+            model.CountRp,
+            (type, cond, id, count) => (type, cond, id, count)
+        )
+        .Subscribe(x =>
+        {
+            var (type, cond, id, count) = x;
+
+            // 個数が 0 以下の場合は非表示
+            if (count <= 0)
             {
-                // 個数があるときだけ更新・表示
-                if (model.CountRp.CurrentValue > 0)
+                SetImageEnabled(_inventoryImage, false);
+                return;
+            }
+
+            if (type == GridString.DAS)
+            {
+                int spriteIndex = -1;
+
+                // 条件とIDからインデックスを特定
+                if (cond == Conditions.Equal)
                 {
-                    UpdateImage(_inventoryImage, _typeSprites, (int)type);
+                    spriteIndex = id - 1; // ID:1->0, ID:2->1, ID:3->2
                 }
-            })
-            .AddTo(_disposables);
+                else if (cond == Conditions.MoreAndEqual)
+                {
+                    spriteIndex = id + 2; // ID:1->3, ID:2->4, ID:3->5
+                }
+
+                // 画像を更新（範囲外なら自動で非表示になる）
+                UpdateImage(_inventoryImage, _conditionSprites, spriteIndex);
+            }
+            else
+            {
+                // INV以外の場合、通常のタイプスプライトを使用
+                UpdateImage(_inventoryImage, _typeSprites, (int)type);
+            }
+        })
+        .AddTo(_disposables);
 
         // 3. 重み (Threshold)
         model.ThresholdRp
             .Subscribe(weight =>
             {
-                _thresholdText.text = weight >= 0 ? $"W:{weight}" : "";
-            })
-            .AddTo(_disposables);
-        
-        // 4. ID (Text & Image)
-        // IDの値が変わったら、テキストとアイコンの両方を更新する
-        model.IdRp
-            .Subscribe(id =>
-            {
-                _idText.text = id >= 0 ? $"ID:{id}" : "";
-
-                if (model.CountRp.CurrentValue > 0)
-                {
-                    // IDが 1以上なら画像を表示 (0はNone扱いとする場合)
-                    // リストのindexとIDが一致するかは要確認 (ID=1 が Element 0 なら id-1 を渡す)
-                    // ここでは ID=1 が Element 1 にあると仮定
-                    UpdateImage(_IdImage, _iDSprites, id);
-                }
+                _thresholdText.text = weight >= 0 ? $"{weight}" : "";
             })
             .AddTo(_disposables);
 
-        // 5. 条件 (Condition)
+        // 5. 条件 (Condition) の監視
         model.ConditionRp
-            .Subscribe(cond =>
+        .Subscribe(cond =>
+        {
+            // 個数が 0 以下の場合は、条件以前に何も表示しない
+            if (model.CountRp.CurrentValue <= 0)
             {
-                if (model.CountRp.CurrentValue > 0)
-                {
-                    UpdateImage(_ConditionImage, _conditionSprites, (int)cond);
-                }
-            })
-            .AddTo(_disposables);
+                SetImageEnabled(_ConditionImage, false);
+                return;
+            }
 
+            // INV の場合のみアイコンを表示する
+            var type = model.GridStringRp.CurrentValue;
+            if (type == GridString.INV)
+            {
+                SetImageEnabled(_ConditionImage, true);
+                var spriteIndex=-1;
+
+                // 条件とIDからインデックスを特定
+                if (cond == Conditions.Equal)
+                {
+                    spriteIndex = 0; // ID:1->0,
+                }
+                else if (cond == Conditions.MoreAndEqual)
+                {
+                    spriteIndex = 3; // ID:1->3
+                }
+
+                // 画像を更新（範囲外なら自動で非表示になる）
+                UpdateImage(_ConditionImage, _conditionSprites, spriteIndex);
+            }
+            else
+            {
+                // DAS/INV 以外なら確実に非表示にする
+                SetImageEnabled(_ConditionImage, false);
+            }
+        })
+        .AddTo(_disposables);
         // 6. ボタンクリック
         _button.onClick.AsObservable()
             .Subscribe(_ =>
