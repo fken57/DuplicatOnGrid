@@ -681,7 +681,6 @@ public class GameSolver : MonoBehaviour
 
         FieldStack.Add(new Field(H,W));
 
-        FieldStack.Last().goalpos.Add(new List<int>{3,4});
 
         TestField = FieldStack.Last();
 
