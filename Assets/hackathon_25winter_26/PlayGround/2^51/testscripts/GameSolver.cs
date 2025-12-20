@@ -1,7 +1,9 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using TMPro;
 using Unity.Mathematics;
 using Unity.VisualScripting;
@@ -17,7 +19,8 @@ using UnityEngine.InputSystem.Controls;
 public class GameSolver : MonoBehaviour
 {
 
-    int StageID;
+    [SerializeField, Tooltip("ステージデータを作成する関数")]
+    StageConverter SConv;
 
     [SerializeField, Tooltip("ステージを表すオブジェクト")]
     public GameObject stagePrefab;
@@ -58,6 +61,14 @@ public class GameSolver : MonoBehaviour
     public GameObject[] buttons;
     [SerializeField, Tooltip("ゴールマス")]
     public GameObject goalobject;
+
+    (int, bool, long, long) goalcondition;
+    //第一成分が0なら、summit
+    //第一成分が1なら、全プレイヤーがゴールにいる
+    //第一成分が2なら、次の成分を参照
+    //第二成分は、ゴール条件がぴったりかどうか
+    //第三成分は、ゴール条件判定に使う値
+    //第四成分は、ゴール条件を満たしているゴールがいくつ必要か
 
     private (GameObject, GameObject[], GameObject[], GameObject[], GameObject[], GameObject) textures;//{壁, 分裂, ワープ, ドア, ボタン, ゴールマス}
     
@@ -137,7 +148,7 @@ public class GameSolver : MonoBehaviour
             public bool disposable = true;
             public bool doorswitch = false;
             public List<List<int>> doors = new List<List<int>>();
-            public int lowerlimit = 1;//反応するのに必要な人数
+            public long lowerlimit = 1;//反応するのに必要な人数
             public bool perfectmatch = false;//ちょうどその人数必要か？
             public bool setstep = false;
         }
@@ -145,6 +156,7 @@ public class GameSolver : MonoBehaviour
         public class Teleporter {
             public List<int> telpos; // {r,c}
             public List<int> dest;   // {r,c}
+            public int warpholeid;//1,2,3...
         }
 
         public List<Button> buttons = new List<Button>();
@@ -206,7 +218,7 @@ public class GameSolver : MonoBehaviour
         public DisplayedField(ref Field F, List<float> fieldpos, GameObject fieldobject, GameObject playerobject, List<int> playerpos, GameObject numberobject, GameObject wstackdisplayer, ref (GameObject, GameObject[], GameObject[], GameObject[], GameObject[], GameObject) textures, infint stackcount, float Zoffset = 0f){
             this.fieldpos = fieldpos;
             this.fieldobject = Instantiate(fieldobject, new Vector3(fieldpos[0], fieldpos[1], Zoffset), Quaternion.identity);
-            this.numberobject = numberobject; 
+            this.numberobject = numberobject;
             this.displayednumbers = new List<GameObject>();
             DisplayNumber(stackcount, ref this.fieldobject, 5, -4, true);
             var wstkdobj = Instantiate(wstackdisplayer, this.fieldobject.transform);
@@ -244,9 +256,13 @@ public class GameSolver : MonoBehaviour
 
             foreach (var warphole in F.teleporters){
                 var temptx = Instantiate(textures.Item3[0], this.fieldobject.transform);
+                var displayedid = Instantiate(numberobject, temptx.transform);
+                displayedid.GetComponent<TextMeshPro>().text = warphole.warpholeid.ToString();
                 temptx.transform.localPosition = new Vector3(warphole.telpos[1]-5, -warphole.telpos[0]+5, -0.25f);
                 displayedtextures[warphole.telpos[0]][warphole.telpos[1]] = temptx;
                 var temptx2 = Instantiate(textures.Item3[1], this.fieldobject.transform);
+                var displayedid2 = Instantiate(numberobject, temptx.transform);
+                displayedid2.GetComponent<TextMeshPro>().text = warphole.warpholeid.ToString();
                 temptx2.transform.localPosition = new Vector3(warphole.dest[1]-5, -warphole.dest[0]+5, -0.25f);
                 displayedtextures[warphole.dest[0]][warphole.dest[1]] = temptx2;
             }
@@ -259,6 +275,8 @@ public class GameSolver : MonoBehaviour
 
             foreach (var b in F.buttons){
                 var temptx = Instantiate(textures.Item5[F.grid[b.buttonpos[0]][b.buttonpos[1]][2] - '0'], this.fieldobject.transform);
+                var displayednum = Instantiate(numberobject, temptx.transform);
+                displayednum.GetComponent<TextMeshPro>().text = b.lowerlimit.ToString();
                 temptx.transform.localPosition = new Vector3(b.buttonpos[1]-5, -b.buttonpos[0]+5, -0.25f);
                 displayedtextures[b.buttonpos[0]][b.buttonpos[1]] = temptx;
             }
@@ -598,6 +616,32 @@ public class GameSolver : MonoBehaviour
     Field TestField;//フィールド情報を管理する構造体。
     InstructionArray instructionarray;//操作列を管理する構造体
 
+    public bool judgegoal(ref (int,bool,long,long) gc, ref SortedDictionary<List<int>, infint> playerspos, ref SortedDictionary<List<int>, infint> playersposanddir){
+        if (gc.Item1 == 0){
+            return playersposanddir.Count() == 1;
+        }
+        else if (gc.Item1 == 1){
+            bool allingoal = true;
+            foreach(var ppos in playerspos){
+                if (TestField.grid[ppos.Key[0]][ppos.Key[1]] != "GGG"){
+                    allingoal = false;
+                }
+            }
+            return allingoal;
+        }
+        else{
+            int okcount = 0;
+            foreach (var gp in TestField.goalpos){
+                if (!playerspos.ContainsKey(gp)){continue;}
+                var tempnum = playerspos[gp];
+                if ((gc.Item2 && tempnum.val == gc.Item3) || (!gc.Item2 && (tempnum.isinf || tempnum.val >= gc.Item3))){
+                    okcount++;
+                }
+            }
+            return okcount >= gc.Item4;
+        }
+    }
+
     void Start(){
 
 
@@ -615,53 +659,50 @@ public class GameSolver : MonoBehaviour
 
         TestField = FieldStack.Last();
 
-        for (int i = 1; i <= H; i++){
-            for (int j = 1; j <= W; j++){
-                TestField.grid[i][j] = "...";
-            }
-        }
-        
-        //TestField.grid[6][1] = "B08";
-        //TestField.grid[7][1] = "B05";
-        //TestField.grid[6][2] = "B05";
-        //TestField.grid[7][2] = "B08";
-        //TestField.grid[6][3] = "W01";
+        //for (int i = 1; i <= H; i++){
+        //    for (int j = 1; j <= W; j++){
+        //        TestField.grid[i][j] = "...";
+        //    }
+        //}
+        //
+        ////TestField.grid[6][1] = "B08";
+        ////TestField.grid[7][1] = "B05";
+        ////TestField.grid[6][2] = "B05";
+        ////TestField.grid[7][2] = "B08";
+        ////TestField.grid[6][3] = "W01";
 
+        ////TestField.grid[6][1] = "B04";
+        ////TestField.grid[6][2] = "B04";
+        ////TestField.grid[6][3] = "B04";
+        ////TestField.grid[6][4] = "B04";
+        ////TestField.grid[6][5] = "B04";
+        ////TestField.grid[6][6] = "B04";
+        ////TestField.grid[7][3] = "B06";
+
+        //TestField.grid[5][1] = "B04";
         //TestField.grid[6][1] = "B04";
+        //TestField.grid[7][1] = "B04";
+        //TestField.grid[8][1] = "B04";
+        //TestField.grid[5][2] = "B04";
         //TestField.grid[6][2] = "B04";
+        //TestField.grid[7][2] = "B04";
+        //TestField.grid[5][3] = "B04";
         //TestField.grid[6][3] = "B04";
-        //TestField.grid[6][4] = "B04";
-        //TestField.grid[6][5] = "B04";
-        //TestField.grid[6][6] = "B04";
-        //TestField.grid[7][3] = "B06";
-
-        TestField.grid[5][1] = "B04";
-        TestField.grid[6][1] = "B04";
-        TestField.grid[7][1] = "B04";
-        TestField.grid[8][1] = "B04";
-        TestField.grid[5][2] = "B04";
-        TestField.grid[6][2] = "B04";
-        TestField.grid[7][2] = "B04";
-        TestField.grid[5][3] = "B04";
-        TestField.grid[6][3] = "B04";
-        TestField.grid[5][4] = "B04";
-
+        //TestField.grid[5][4] = "B04";
         
-
-
-        TestField.grid = new List<List<string>>{
-            new List<string>{"###", "###","###","###","###","###","###","###","###","###", "###"},
-            new List<string>{"###", "###","###","###","###","###","###","###","###","###", "###"},
-            new List<string>{"###", "...","B02","B02","###","###","###","###","###","###", "###"},
-            new List<string>{"###", "###","###","###","###","###","###","###","###","###", "###"},
-            new List<string>{"###", "###","###","###","###","###","###","###","###","###", "###"},
-            new List<string>{"###", "###","###","###","###","###","###","###","###","###", "###"},
-            new List<string>{"###", "###","###","###","###","###","###","###","###","###", "###"},
-            new List<string>{"###", "###","###","###","###","###","###","###","###","###", "###"},
-            new List<string>{"###", "###","###","###","###","###","###","###","###","###", "###"},
-            new List<string>{"###", "###","###","###","###","###","###","###","###","###", "###"},
-            new List<string>{"###", "###","###","###","###","###","###","###","###","###", "###"},
-        };
+        //TestField.grid = new List<List<string>>{
+        //    new List<string>{"###", "###","###","###","###","###","###","###","###","###", "###"},
+        //    new List<string>{"###", "###","###","###","###","###","###","###","###","###", "###"},
+        //    new List<string>{"###", "...","B02","B02","###","###","###","###","###","###", "###"},
+        //    new List<string>{"###", "###","###","###","###","###","###","###","###","###", "###"},
+        //    new List<string>{"###", "###","###","###","###","###","###","###","###","###", "###"},
+        //    new List<string>{"###", "###","###","###","###","###","###","###","###","###", "###"},
+        //    new List<string>{"###", "###","###","###","###","###","###","###","###","###", "###"},
+        //    new List<string>{"###", "###","###","###","###","###","###","###","###","###", "###"},
+        //    new List<string>{"###", "###","###","###","###","###","###","###","###","###", "###"},
+        //    new List<string>{"###", "###","###","###","###","###","###","###","###","###", "###"},
+        //    new List<string>{"###", "###","###","###","###","###","###","###","###","###", "###"},
+        //};
 
 
 
@@ -748,7 +789,7 @@ public class GameSolver : MonoBehaviour
     }
 
 
-    IEnumerator<WaitForSeconds> PlayerAnimation(string instructiontype, int idx, bool autoplaying = false){
+    IEnumerator PlayerAnimation(string instructiontype, int idx, bool autoplaying = false){
 
 
         
@@ -1089,16 +1130,31 @@ public class GameSolver : MonoBehaviour
             World.Last().Add(new DisplayedField(ref TestField, new List<float>{(idx+1)*18f, i*11f - 5.5f*(nextplayersdict.Count()-1)}, stagePrefab, playerPrefab, new List<int>{nextplayerslist[i].Item1, nextplayerslist[i].Item2, nextplayerslist[i].Item3}, numberdisplayprefab, worldstackdisplayer, ref textures, nextplayerslist[i].Item4, 0));
         }
 
-
+        if (World.Count() > 99){
+            //TLE
+            moving = false;
+            automoving = false;
+            interrupted = true;
+            Debug.Log("TLE");
+            yield break;
+        }
         
 
-        //ゴール判定をここでやる
+        if (judgegoal(ref goalcondition, ref nextplayerspositiondict, ref nextplayersdict)){
+            //AC
+            Debug.Log("AC");
+        }
 
         
         instructionarray.step++;//操作が終わったため、次に進める。
         idx++;
         FieldStack.Add(new Field(TestField));
 
+
+        if (idx == instructionarray.Iarray.Count()){
+            //WA
+            Debug.Log("WA");
+        }
 
         //次があるならそれに向かって移動
         if (idx < instructionarray.Iarray.Count()){
