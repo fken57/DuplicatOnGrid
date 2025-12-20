@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Threading;
 using R3;
 using TMPro;
+using Unity.Multiplayer.Center.Common;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -26,11 +27,15 @@ public class OperationCellView : MonoBehaviour
         {
             bool hasValue = count > 0;
             _repeatCountText.text = hasValue ? $"{count}" : "";
+            if(count >= 100)
+            {
+                _repeatCountText.text= "Inf";
+            }
             
             // データがない時は画像を非表示にする
             if (!hasValue)
             {
-                if (_operationImage == null) _operationImage.enabled = false;
+                if (_operationImage != null) _operationImage.enabled = false;
             }
         })
         .AddTo(_disposables);
