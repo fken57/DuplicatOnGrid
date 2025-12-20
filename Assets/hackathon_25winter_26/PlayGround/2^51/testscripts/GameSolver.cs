@@ -731,7 +731,14 @@ public class GameSolver : MonoBehaviour
         //T2.dest = new List<int>{6,3};
         //TestField.teleporters.Add(T2);
 
-        instructionarray = new InstructionArray(new List<string>{"R", "R", "L"}, new List<List<int>>{new List<int>{1,1,101}});
+
+        var players_init = SConv.Convert(ref TestField);
+
+        var indicator_and_goalcondition = SConv.GenerateIndicatorandLoop();
+        goalcondition = indicator_and_goalcondition.Item3;
+
+
+        instructionarray = new InstructionArray(indicator_and_goalcondition.Item1, indicator_and_goalcondition.Item2);
         instructionarray.IndicatorInit();//操作列インジケーターを初期化
 
         IarrayFrame.PlaceIarray(instructionarray.indicator);
@@ -741,7 +748,11 @@ public class GameSolver : MonoBehaviour
         
         //初期盤面を生成
         World.Add(new List<DisplayedField>{});
-        World[0].Add(new DisplayedField(ref TestField, new List<float>{0f,0f}, stagePrefab, playerPrefab, new List<int>{2,1,1}, numberdisplayprefab, worldstackdisplayer, ref textures, new infint(2)));
+        float yposoffset = -5.5f*(players_init.Count()-1);
+        foreach (var ip in players_init){
+            World[0].Add(new DisplayedField(ref TestField, new List<float>{0f,yposoffset}, stagePrefab, playerPrefab, ip, numberdisplayprefab, worldstackdisplayer, ref textures, new infint(1)));
+            yposoffset += 11f;
+        }
                 
         Edges.Add(new List<GameObject>());//辺の0番目を空配列にしておく
 

@@ -1293,7 +1293,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3072497c8989b004fb1fa95b282685ba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  SConv: {fileID: 0}
+  SConv: {fileID: 808502716}
   stagePrefab: {fileID: 1260298686884795441, guid: fe7bcac3d30fdd0468ae627c9fcd27ba, type: 3}
   playerPrefab: {fileID: 142479593657671479, guid: 43c2a2356eed1cf49baf38b121ef65e4, type: 3}
   numberdisplayprefab: {fileID: 8629126817808266958, guid: 32050ebfc9cbeb643bc873c69db745ca, type: 3}

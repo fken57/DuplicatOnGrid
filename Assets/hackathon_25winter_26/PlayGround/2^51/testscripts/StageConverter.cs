@@ -30,7 +30,7 @@ public class StageConverter : MonoBehaviour
                 else if (RawStageData.gridRows[i-1].columns[j-1] == GridString.PPP)
                 {
                     F.grid[i][j] = "...";
-                    playerpos.Add(new List<int>{i,j});
+                    playerpos.Add(new List<int>{i,j,1});
                 }
                 else if (RawStageData.gridRows[i-1].columns[j-1] == GridString.WAL)
                 {
