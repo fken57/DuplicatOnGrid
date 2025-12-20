@@ -136,12 +136,25 @@ public class StageConverter : MonoBehaviour
             if (tempteleporter.telpos[0] == 0){continue;}
             F.grid[tempteleporter.telpos[0]][tempteleporter.telpos[1]] = "W00";
             tempteleporter.warpholeid = wh.WarpHoleId;
+            bool foundpair = false;
             foreach (var wh2 in RawStageData.warpHoleData)
             {
                 if (wh.WarpHoleId + wh2.WarpHoleId == 0)
                 {
                     tempteleporter.dest = new List<int>{wh2.WarpHoleLocation.y+1, wh2.WarpHoleLocation.x+1};
+                    if (tempteleporter.dest[0] == 0){continue;}
+                    else{foundpair = true;}
+                    F.grid[tempteleporter.dest[0]][tempteleporter.dest[1]] = "...";
+                    break;
                 }
+            }
+            if (!foundpair)
+            {
+                F.grid[tempteleporter.telpos[0]][tempteleporter.telpos[1]] = "...";
+            }
+            else
+            {
+                F.teleporters.Add(tempteleporter);   
             }
         }
         return playerpos;
