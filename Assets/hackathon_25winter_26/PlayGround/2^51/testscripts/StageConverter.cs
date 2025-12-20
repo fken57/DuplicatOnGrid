@@ -117,6 +117,7 @@ public class StageConverter : MonoBehaviour
         {
             GameSolver.Field.Button tempbutton = new GameSolver.Field.Button();
             tempbutton.buttonpos = new List<int>{ib.InventionButtonLocation.y+1, ib.InventionButtonLocation.x+1};
+            if (tempbutton.buttonpos[0] == 0){continue;}
             F.grid[tempbutton.buttonpos[0]][tempbutton.buttonpos[1]] = "S06";
             tempbutton.lowerlimit = ib.WeightThreshold;
             tempbutton.perfectmatch = ib.ButtonCondition == Conditions.Equal;
@@ -132,6 +133,7 @@ public class StageConverter : MonoBehaviour
             if (wh.WarpHoleId < 0){continue;}
             GameSolver.Field.Teleporter tempteleporter = new GameSolver.Field.Teleporter();
             tempteleporter.telpos = new List<int>{wh.WarpHoleLocation.y+1, wh.WarpHoleLocation.x+1};
+            if (tempteleporter.telpos[0] == 0){continue;}
             F.grid[tempteleporter.telpos[0]][tempteleporter.telpos[1]] = "W00";
             tempteleporter.warpholeid = wh.WarpHoleId;
             foreach (var wh2 in RawStageData.warpHoleData)
