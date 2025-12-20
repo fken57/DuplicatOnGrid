@@ -441,6 +441,8 @@ MonoBehaviour:
   _ConditionImage: {fileID: 8680262144360896388}
   _PointerImage: {fileID: 8880693187188233557}
   _button: {fileID: 8755742696547958168}
+  _blackHole: {fileID: 131826800106491795, guid: 20aba85f6eb131a4a87e05da73974844, type: 3}
+  _whiteHole: {fileID: -1003800183863735173, guid: 63c25086dab27cd4995862b1908e4ba7, type: 3}
   _typeSprites:
   - {fileID: 808738216964961417, guid: 97827238e81f8e34180e29afb14b22d7, type: 3}
   - {fileID: 3426115616557922485, guid: 1c952a93ca1cd4048ac91642823c3ea1, type: 3}

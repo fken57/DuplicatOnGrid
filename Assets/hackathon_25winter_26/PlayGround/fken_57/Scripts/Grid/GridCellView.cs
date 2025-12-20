@@ -13,6 +13,8 @@ public class GridCellView : MonoBehaviour
     [SerializeField] Image _conditionImage;
 
     [Header("設定")]
+    [SerializeField] Sprite _blackHole;
+    [SerializeField] Sprite _whiteHole;
     [SerializeField] private List<Sprite> _typeSprites;
     [SerializeField] private List<Sprite> _conditionSprites;
     [SerializeField] private ForbiddenArea _forbiddenArea;
@@ -62,6 +64,11 @@ public class GridCellView : MonoBehaviour
             int spriteIndex = (cond == Conditions.MoreAndEqual) ? id + 2 : id - 1;
             LogSpriteAccess("_inventoryImage (DAS)", _conditionSprites, spriteIndex);
             UpdateImage(_inventoryImage, _conditionSprites, spriteIndex);
+        }
+        else if(type == GridString.WWW)
+        {
+            if(id >= 1) _inventoryImage.sprite = _blackHole;
+            if(id <= -1) _inventoryImage.sprite =_whiteHole;
         }
         else
         {

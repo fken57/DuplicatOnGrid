@@ -17,6 +17,8 @@ public class InventCellView : MonoBehaviour
     [SerializeField] Button _button;
 
     [Header("設定")]
+    [SerializeField] private Sprite _blackHole;
+    [SerializeField] private Sprite _whiteHole;
     [SerializeField] private List<Sprite> _typeSprites;      // GridString用
     [SerializeField] private List<Sprite> _conditionSprites; // Conditions用
     [SerializeField] private List<Sprite> _iDSprites;        // ID用 (★追加)
@@ -82,6 +84,10 @@ public class InventCellView : MonoBehaviour
 
                 // 画像を更新（範囲外なら自動で非表示になる）
                 UpdateImage(_inventoryImage, _conditionSprites, spriteIndex);
+            }
+            else if(type == GridString.WWW){
+                if(model.IdRp.CurrentValue>=1) _inventoryImage.sprite = _blackHole;
+                if(model.IdRp.CurrentValue<=-1) _inventoryImage.sprite = _whiteHole;
             }
             else
             {
