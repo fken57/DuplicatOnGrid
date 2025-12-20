@@ -152,7 +152,24 @@ public class StageConverter : MonoBehaviour
         var RawStageData = DSTS.SendDataToSolver();
         var LzIarray = new List<string>();
         var loop = new List<List<int>>();
+        
         (int,bool,long,long) gc = (0,true,0,0);
+        if (RawStageData.goalConditions.goalConditions == Conditions.Summit)
+        {
+            //何もしない
+        }
+        else if (RawStageData.goalConditions.isAllGoalRequired)
+        {
+            gc.Item1 = 1;
+        }
+        else
+        {
+            gc.Item1 = 2;
+            gc.Item2 = RawStageData.goalConditions.goalConditions == Conditions.Equal;
+            gc.Item3 = RawStageData.goalConditions.goalThreshold;
+            gc.Item4 = RawStageData.goalConditions.goalCountThreshold;
+        }
+
 
         foreach (var c in RawStageData.operationData)
         {
@@ -192,7 +209,7 @@ public class StageConverter : MonoBehaviour
 
         foreach (var l in RawStageData.brackets)
         {
-            loop.Add(new List<int>{l.bracketsBegin, l.bracketsEnd, (l.bracketsRepeatCount > 100 ? 100 : l.bracketsRepeatCount)});
+            loop.Add(new List<int>{l.bracketsBegin-1, l.bracketsEnd-1, (l.bracketsRepeatCount > 100 ? 100 : l.bracketsRepeatCount)});
         }
         return (LzIarray, loop, gc);
     }
