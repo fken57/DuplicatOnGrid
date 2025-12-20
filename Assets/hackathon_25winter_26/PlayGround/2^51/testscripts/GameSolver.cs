@@ -273,7 +273,7 @@ public class GameSolver : MonoBehaviour
                 temptx.transform.localPosition = new Vector3(warphole.telpos[1]-5, -warphole.telpos[0]+5, -0.25f);
                 //displayedtextures[warphole.telpos[0]][warphole.telpos[1]] = temptx;
                 var temptx2 = Instantiate(textures.Item3[1], this.fieldobject.transform);
-                var displayedid2 = Instantiate(numberobject, temptx.transform);
+                var displayedid2 = Instantiate(numberobject, temptx2.transform);
                 var tempcomp2 = displayedid2.GetComponent<TextMeshPro>();
                 tempcomp.text = warphole.warpholeid.ToString();
                 tempcomp.color = Color.black;
