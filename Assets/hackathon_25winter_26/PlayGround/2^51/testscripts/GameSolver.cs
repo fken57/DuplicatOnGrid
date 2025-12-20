@@ -193,7 +193,8 @@ public class GameSolver : MonoBehaviour
         public List<float> fieldpos;//フィールドの中心座標
         public GameObject fieldobject;//フィールドオブジェクト
         public GameObject numberobject;//数字を描画するためのオブジェクト。世界のスタック数を表示するためのオブジェクトとしても使っている。
-        public List<GameObject> playerobject;//現在描画されているプレイヤーオブジェクト。
+        public GameObject playerobject;
+        public List<GameObject> playerobjects = new List<GameObject>();//現在描画されているプレイヤーオブジェクトのリスト。最初は何もない
         public List<GameObject> displayednumbers;//現在描画されているスタック数の数字
         public List<List<GameObject>> displayedtextures;//現在描画されているギミック(壁、ボタンなど)
         public SortedDictionary<List<int>, infint> players;//プレイヤーの座標(List<int>の第三成分はプレイヤーが一度に動けるマス数)と、その座標に何人いるか
@@ -207,12 +208,12 @@ public class GameSolver : MonoBehaviour
             this.fieldobject = Instantiate(fieldobject, new Vector3(fieldpos[0], fieldpos[1], Zoffset), Quaternion.identity);
             this.numberobject = numberobject; 
             this.displayednumbers = new List<GameObject>();
-            DisplayNumber(stackcount, this.fieldobject, 5, -4, true);
+            DisplayNumber(stackcount, ref this.fieldobject, 5, -4, true);
             var wstkdobj = Instantiate(wstackdisplayer, this.fieldobject.transform);
             wstkdobj.transform.localPosition = new Vector3(5,-4, 0);
-            this.playerobject = new List<GameObject> { Instantiate(playerobject, this.fieldobject.transform) };
-            this.playerobject[0].transform.localPosition = new Vector3(playerpos[1]-5, -playerpos[0]+5, -0.5f);
-            if (playerpos[2] == -1){this.playerobject[0].GetComponent<SpriteRenderer>().color = new Color(1.0f,1.0f,0f/256f);}//反転してるなら明示
+            this.playerobject = Instantiate(playerobject, this.fieldobject.transform);
+            this.playerobject.transform.localPosition = new Vector3(playerpos[1]-5, -playerpos[0]+5, -0.5f);
+            if (playerpos[2] == -1){this.playerobject.GetComponent<SpriteRenderer>().color = new Color(1.0f,1.0f,0f/256f);}//反転してるなら明示
             this.players = new SortedDictionary<List<int>, infint>(new ListComparer()){ { playerpos, new infint(1) } };
             this.stackcount = stackcount;
             this.Zoffset = Zoffset;
@@ -273,12 +274,9 @@ public class GameSolver : MonoBehaviour
 
         public void DeleteField(){
             Destroy(fieldobject);
-            playerobject.Clear();
-            displayednumbers.Clear();
-            players.Clear();
         }
 
-        public GameObject DisplayNumber(infint num, GameObject Parent, int posx = 0, int posy = 0, bool displayone = false){
+        public GameObject DisplayNumber(infint num, ref GameObject Parent, int posx = 0, int posy = 0, bool displayone = false){
             if (!displayone && num.val == 1 && !num.isinf){return null;}
             var temp = Instantiate(numberobject, Parent.transform);
             temp.transform.localPosition = new Vector3(posx, posy, -0.5f);
@@ -296,7 +294,7 @@ public class GameSolver : MonoBehaviour
             List<GameObject> movingplayers = new List<GameObject>();//移動するプレイヤーオブジェクト
             List<Vector3> destinatinons = new List<Vector3>();//移動先座標
 
-            List<GameObject> tempplayerobject = new List<GameObject>();//次のターンで消えるプレイヤーオブジェクトが消えないようにするために一時保存する
+            List<GameObject> tempplayerobjects = new List<GameObject>();//次のターンで消えるプレイヤーオブジェクトが消えないようにするために一時保存する
 
             if (instructiondone){
                 foreach (var player in players){
@@ -350,11 +348,11 @@ public class GameSolver : MonoBehaviour
                                 newplayers[newpos] = new infint(0);
                             }
                             newplayers[newpos] += player.Value;
-                            var currp = Instantiate(playerobject[0], fieldobject.transform);
+                            var currp = Instantiate(playerobject, fieldobject.transform);
                             currp.transform.localPosition = new Vector3(player.Key[1]-5, -player.Key[0]+5, -0.5f);
-                            if (newpos[2] == -1){currp.GetComponent<SpriteRenderer>().color = new Color(1.0f,1.0f,0f/256f);}//反転してるなら明示
-                            if (!nonum){DisplayNumber(player.Value, currp);}
-                            tempplayerobject.Add(currp);
+                            if (!nonum && newpos[2] == -1){currp.GetComponent<SpriteRenderer>().color = new Color(1.0f,1.0f,0f/256f);}//反転してるなら明示
+                            if (!nonum){DisplayNumber(player.Value, ref currp);}
+                            tempplayerobjects.Add(currp);
                             movingplayers.Add(currp);
                             destinatinons.Add(new Vector3(newpos[1] - 5, -newpos[0] + 5, -0.5f));
                         }
@@ -374,11 +372,11 @@ public class GameSolver : MonoBehaviour
                             newplayers[newpos] = new infint(0);
                         }
                         newplayers[newpos] += player.Value;
-                        var currp = Instantiate(playerobject[0], fieldobject.transform);
+                        var currp = Instantiate(playerobject, fieldobject.transform);
                         currp.transform.localPosition = new Vector3(player.Key[1]-5, -player.Key[0]+5, -0.5f);
-                        if (newpos[2] == -1){currp.GetComponent<SpriteRenderer>().color = new Color(1.0f,1.0f,0f/256f);}//反転してるなら明示
-                        if (!nonum){DisplayNumber(player.Value, currp);}
-                        tempplayerobject.Add(currp);
+                        if (!nonum && newpos[2] == -1){currp.GetComponent<SpriteRenderer>().color = new Color(1.0f,1.0f,0f/256f);}//反転してるなら明示
+                        if (!nonum){DisplayNumber(player.Value, ref currp);}
+                        tempplayerobjects.Add(currp);
                         movingplayers.Add(currp);
                         destinatinons.Add(new Vector3(newpos[1] - 5, -newpos[0] + 5, -0.5f));
                     }
@@ -388,11 +386,11 @@ public class GameSolver : MonoBehaviour
                             newplayers[player.Key] = new infint(0);
                         }
                         newplayers[player.Key] += player.Value;
-                        var currp = Instantiate(playerobject[0], fieldobject.transform);
+                        var currp = Instantiate(playerobject, fieldobject.transform);
                         currp.transform.localPosition = new Vector3(player.Key[1]-5, -player.Key[0]+5, -0.5f);
-                        if (player.Key[2] == -1){currp.GetComponent<SpriteRenderer>().color = new Color(1.0f,1.0f,0f/256f);}//反転してるなら明示
-                        if (!nonum){DisplayNumber(player.Value, currp);}
-                        tempplayerobject.Add(currp);
+                        if (!nonum && player.Key[2] == -1){currp.GetComponent<SpriteRenderer>().color = new Color(1.0f,1.0f,0f/256f);}//反転してるなら明示
+                        if (!nonum){DisplayNumber(player.Value, ref currp);}
+                        tempplayerobjects.Add(currp);
                     }
                 }
             }
@@ -434,11 +432,11 @@ public class GameSolver : MonoBehaviour
                                 newplayers[newpos] = new infint(0);
                             }
                             newplayers[newpos] += player.Value;
-                            var currp = Instantiate(playerobject[0], fieldobject.transform);
+                            var currp = Instantiate(playerobject, fieldobject.transform);
                             currp.transform.localPosition = new Vector3(player.Key[1]-5, -player.Key[0]+5, -0.5f);
-                            if (newpos[2] == -1){currp.GetComponent<SpriteRenderer>().color = new Color(1.0f,1.0f,0f/256f);}//反転してるなら明示
-                            if (!nonum){DisplayNumber(player.Value, currp);}
-                            tempplayerobject.Add(currp);
+                            if (!nonum && newpos[2] == -1){currp.GetComponent<SpriteRenderer>().color = new Color(1.0f,1.0f,0f/256f);}//反転してるなら明示
+                            if (!nonum){DisplayNumber(player.Value, ref currp);}
+                            tempplayerobjects.Add(currp);
                             movingplayers.Add(currp);
                             destinatinons.Add(new Vector3(newpos[1] - 5, -newpos[0] + 5, -0.5f));
                         }
@@ -447,11 +445,11 @@ public class GameSolver : MonoBehaviour
                                 newplayers[player.Key] = new infint(0);
                             }
                             newplayers[player.Key] += player.Value;
-                            var currp = Instantiate(playerobject[0], fieldobject.transform);
+                            var currp = Instantiate(playerobject, fieldobject.transform);
                             currp.transform.localPosition = new Vector3(player.Key[1]-5, -player.Key[0]+5, -0.5f);
-                            if (player.Key[2] == -1){currp.GetComponent<SpriteRenderer>().color = new Color(1.0f,1.0f,0f/256f);}//反転してるなら明示
-                            if (!nonum){DisplayNumber(player.Value, currp);}
-                            tempplayerobject.Add(currp);
+                            if (!nonum && player.Key[2] == -1){currp.GetComponent<SpriteRenderer>().color = new Color(1.0f,1.0f,0f/256f);}//反転してるなら明示
+                            if (!nonum){DisplayNumber(player.Value, ref currp);}
+                            tempplayerobjects.Add(currp);
                             instructiondone = true;
                         }
                     }
@@ -468,12 +466,12 @@ public class GameSolver : MonoBehaviour
                                 newplayers[newpos] = new infint(0);
                             }
                             newplayers[newpos] += player.Value;
-                            var currp = Instantiate(playerobject[0], fieldobject.transform);
+                            var currp = Instantiate(playerobject, fieldobject.transform);
                             currp.transform.localPosition = new Vector3(player.Key[1]-5, -player.Key[0]+5, -0.5f);
-                            if (newpos[2] == -1){currp.GetComponent<SpriteRenderer>().color = new Color(1.0f,1.0f,0f/256f);}//反転してるなら明示
-                            if (!nonum){DisplayNumber(player.Value, currp);}
+                            if (!nonum && newpos[2] == -1){currp.GetComponent<SpriteRenderer>().color = new Color(1.0f,1.0f,0f/256f);}//反転してるなら明示
+                            if (!nonum){DisplayNumber(player.Value, ref currp);}
                             movingplayers.Add(currp);
-                            tempplayerobject.Add(currp);
+                            tempplayerobjects.Add(currp);
                             destinatinons.Add(new Vector3(newpos[1] - 5, -newpos[0] + 5, -0.5f));
                         }
                         else{
@@ -481,11 +479,11 @@ public class GameSolver : MonoBehaviour
                                 newplayers[player.Key] = new infint(0);
                             }
                             newplayers[player.Key] += player.Value;
-                            var currp = Instantiate(playerobject[0], fieldobject.transform);
+                            var currp = Instantiate(playerobject, fieldobject.transform);
                             currp.transform.localPosition = new Vector3(player.Key[1]-5, -player.Key[0]+5, -0.5f);
-                            if (player.Key[2] == -1){currp.GetComponent<SpriteRenderer>().color = new Color(1.0f,1.0f,0f/256f);}//反転してるなら明示
-                            if (!nonum){DisplayNumber(player.Value, currp);}
-                            tempplayerobject.Add(currp);
+                            if (!nonum && player.Key[2] == -1){currp.GetComponent<SpriteRenderer>().color = new Color(1.0f,1.0f,0f/256f);}//反転してるなら明示
+                            if (!nonum){DisplayNumber(player.Value, ref currp);}
+                            tempplayerobjects.Add(currp);
                             instructiondone = true;
                         }
                     }
@@ -493,10 +491,10 @@ public class GameSolver : MonoBehaviour
             }
             
             players = newplayers;
-            foreach (var oldplayer in playerobject){
+            foreach (var oldplayer in playerobjects){
                 Destroy(oldplayer);
             }
-            playerobject = tempplayerobject;
+            playerobjects = tempplayerobjects;
             return (movingplayers, destinatinons);
         }
 
@@ -654,7 +652,7 @@ public class GameSolver : MonoBehaviour
         TestField.grid = new List<List<string>>{
             new List<string>{"###", "###","###","###","###","###","###","###","###","###", "###"},
             new List<string>{"###", "###","###","###","###","###","###","###","###","###", "###"},
-            new List<string>{"###", "...","S00","Dc0","###","###","###","###","###","###", "###"},
+            new List<string>{"###", "...","B02","B02","###","###","###","###","###","###", "###"},
             new List<string>{"###", "###","###","###","###","###","###","###","###","###", "###"},
             new List<string>{"###", "###","###","###","###","###","###","###","###","###", "###"},
             new List<string>{"###", "###","###","###","###","###","###","###","###","###", "###"},
@@ -670,17 +668,17 @@ public class GameSolver : MonoBehaviour
 
         
 
-        var S1 = new Field.Button();
-        S1.buttonpos = new List<int>{2,2};
-        S1.lowerlimit = 1;
-        S1.perfectmatch = true;
-        S1.disposable = true;
-        S1.doorswitch = true;
-        S1.doors.Add(new List<int>{2,3});
-        S1.setstep = false;
-        TestField.buttons.Add(S1);
-
-        TestField.doors.Add(new List<int>{2,3});
+        //var S1 = new Field.Button();
+        //S1.buttonpos = new List<int>{2,2};
+        //S1.lowerlimit = 1;
+        //S1.perfectmatch = true;
+        //S1.disposable = true;
+        //S1.doorswitch = true;
+        //S1.doors.Add(new List<int>{2,3});
+        //S1.setstep = false;
+        //TestField.buttons.Add(S1);
+        //
+        //TestField.doors.Add(new List<int>{2,3});
 
         //var T1 = new Field.Teleporter();
         //T1.telpos = new List<int>{3,7};
@@ -692,7 +690,7 @@ public class GameSolver : MonoBehaviour
         //T2.dest = new List<int>{6,3};
         //TestField.teleporters.Add(T2);
 
-        instructionarray = new InstructionArray(new List<string>{"R", "U", "L"}, new List<List<int>>{new List<int>{1,1,50}});
+        instructionarray = new InstructionArray(new List<string>{"R", "R", "L"}, new List<List<int>>{new List<int>{1,1,101}});
         instructionarray.IndicatorInit();//操作列インジケーターを初期化
 
         IarrayFrame.PlaceIarray(instructionarray.indicator);
@@ -702,7 +700,7 @@ public class GameSolver : MonoBehaviour
         
         //初期盤面を生成
         World.Add(new List<DisplayedField>{});
-        World[0].Add(new DisplayedField(ref TestField, new List<float>{0f,0f}, stagePrefab, playerPrefab, new List<int>{2,1,1},numberdisplayprefab, worldstackdisplayer, ref textures, new infint(1)));
+        World[0].Add(new DisplayedField(ref TestField, new List<float>{0f,0f}, stagePrefab, playerPrefab, new List<int>{2,1,1}, numberdisplayprefab, worldstackdisplayer, ref textures, new infint(2)));
                 
         Edges.Add(new List<GameObject>());//辺の0番目を空配列にしておく
 
@@ -710,9 +708,9 @@ public class GameSolver : MonoBehaviour
 
     }
 
-    bool interrupted = true;//中断されているか(基本的に常にtrue)
-    bool automoving = false;//自動操作中か
-    bool moving = false;//現在操作列の消費中かどうか
+    public bool interrupted = true;//中断されているか(基本的に常にtrue)
+    public bool automoving = false;//自動操作中か
+    public bool moving = false;//現在操作列の消費中かどうか
 
 
     public void AutoMoving(){
@@ -828,7 +826,7 @@ public class GameSolver : MonoBehaviour
                 }
                 foreach (var obj in temp2.Item1){temp.Item1.Add(obj);}
                 foreach (var vec in temp2.Item2){temp.Item2.Add(vec);}
-                foreach (var chi in V[i].playerobject){if (chi.transform.childCount > 0){tempchild.Add(chi.transform.GetChild(0).GetComponent<TextMeshPro>());}}
+                foreach (var chi in V[i].playerobjects){if (chi.transform.childCount > 0){tempchild.Add(chi.transform.GetChild(0).GetComponent<TextMeshPro>());}}
             }
 
             if (all_finished){break;}
@@ -882,10 +880,10 @@ public class GameSolver : MonoBehaviour
                 V[i].UpdatePlayerPostion(instructiontype, q == 0, ref TestField, true);
             }
 
-            foreach (var oldplayer in V[i].playerobject){
+            foreach (var oldplayer in V[i].playerobjects){
                 Destroy(oldplayer);
             }
-            V[i].playerobject.Clear();
+            V[i].playerobjects.Clear();
 
             var temp4 = new SortedDictionary<List<int>, infint>(new ListComparer());
             foreach (var player in V[i].players){
@@ -907,10 +905,10 @@ public class GameSolver : MonoBehaviour
                         nextplayerspositiondict[temppos] = new infint(0);
                     }
                     nextplayerspositiondict[temppos] += (player.Value.isinf || player.Value.val > 10) ? new infint(0,true) : player.Value*V[i].stackcount;
-                    V[i].DisplayNumber((player.Value.isinf || player.Value.val > 10) ? new infint(0,true) : player.Value*V[i].stackcount, V[i].fieldobject, player.Key[1]-5, -player.Key[0]+5);//数字を表示
+                    V[i].DisplayNumber((player.Value.isinf || player.Value.val > 10) ? new infint(0,true) : player.Value*V[i].stackcount, ref V[i].fieldobject, player.Key[1]-5, -player.Key[0]+5);//数字を表示
                     var currp = Instantiate(playerPrefab, V[i].fieldobject.transform);
                     currp.transform.localPosition = new Vector3(player.Key[1] - 5, -player.Key[0] + 5, -0.5f);
-                    V[i].playerobject.Add(currp);
+                    V[i].playerobjects.Add(currp);
                 }
             }
             V[i].players = temp4;
@@ -966,12 +964,11 @@ public class GameSolver : MonoBehaviour
             }
         }
         TestField.buttons = nextbuttons;
-        Debug.Log(TestField.doors[0].Count());
-        Debug.Log(openeddoors[0].Count());
+        //Debug.Log(TestField.doors.Count());
         foreach (var dp in openeddoors){
-            TestField.doors.Remove(dp);
+            TestField.doors.RemoveAll(x => x.SequenceEqual(dp));
         }
-        Debug.Log(openeddoors[0][0].ToString() + openeddoors[0][1].ToString());
+        //Debug.Log(TestField.doors.Count());
         
 
         //反転スイッチが押された後のプレイヤーを辞書にまとめる
