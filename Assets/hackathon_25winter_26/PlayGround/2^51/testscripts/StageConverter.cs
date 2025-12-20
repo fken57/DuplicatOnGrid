@@ -43,7 +43,43 @@ public class StageConverter : MonoBehaviour
                 }
                 else if (RawStageData.gridRows[i-1].columns[j-1] == GridString.BRR)
                 {
-                    
+                    F.grid[i][j] = "B00";
+                }
+                else if (RawStageData.gridRows[i-1].columns[j-1] == GridString.BDD)
+                {
+                    F.grid[i][j] = "B01";
+                }
+                else if (RawStageData.gridRows[i-1].columns[j-1] == GridString.BLL)
+                {
+                    F.grid[i][j] = "B02";
+                }
+                else if (RawStageData.gridRows[i-1].columns[j-1] == GridString.BUU)
+                {
+                    F.grid[i][j] = "B03";
+                }
+                else if (RawStageData.gridRows[i-1].columns[j-1] == GridString.BRD)
+                {
+                    F.grid[i][j] = "B04";
+                }
+                else if (RawStageData.gridRows[i-1].columns[j-1] == GridString.BRL)
+                {
+                    F.grid[i][j] = "B05";
+                }
+                else if (RawStageData.gridRows[i-1].columns[j-1] == GridString.BUR)
+                {
+                    F.grid[i][j] = "B06";
+                }
+                else if (RawStageData.gridRows[i-1].columns[j-1] == GridString.BDL)
+                {
+                    F.grid[i][j] = "B07";
+                }
+                else if (RawStageData.gridRows[i-1].columns[j-1] == GridString.BUD)
+                {
+                    F.grid[i][j] = "B08";
+                }
+                else if (RawStageData.gridRows[i-1].columns[j-1] == GridString.BUL)
+                {
+                    F.grid[i][j] = "B09";
                 }
             }
         }
