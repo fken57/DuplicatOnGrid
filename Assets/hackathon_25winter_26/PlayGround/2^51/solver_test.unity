@@ -459,7 +459,7 @@ GameObject:
   - component: {fileID: 441501522}
   m_Layer: 5
   m_Name: AutoMoveButton
-  m_TagString: Untagged
+  m_TagString: autoplaybutton
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1161,6 +1161,9 @@ MonoBehaviour:
   - {fileID: 1991750459838046014, guid: c32dfa4885a42d749917995539f054a6, type: 3}
   - {fileID: 5248228210481698727, guid: 937ff4a263a05ac47a69a2b9e8365c41, type: 3}
   goalobject: {fileID: 2437985283069685812, guid: 7197a9b7960fe464dbcd4e5b678f4be2, type: 3}
+  interrupted: 1
+  automoving: 0
+  moving: 0
 --- !u!4 &1051055068
 Transform:
   m_ObjectHideFlags: 0
@@ -2143,7 +2146,7 @@ GameObject:
   - component: {fileID: 1837840598}
   m_Layer: 5
   m_Name: StopButton
-  m_TagString: Untagged
+  m_TagString: stopbutton
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

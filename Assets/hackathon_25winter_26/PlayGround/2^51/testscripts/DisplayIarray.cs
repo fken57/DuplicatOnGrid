@@ -54,7 +54,7 @@ public class DisplayIarray : MonoBehaviour
                 now_placed = Instantiate(rightbracket, transform);
                 var now_placed_loopcount = Instantiate(loopnumberdisplayer, now_placed.transform);
                 now_placed_loopcount.transform.localPosition = new Vector3(32,35,0);
-                now_placed_loopcount.GetComponent<TextMeshProUGUI>().text = int.Parse(ins.Substring(1)) >= 2147483647 ? "∞" : ins.Substring(1);
+                now_placed_loopcount.GetComponent<TextMeshProUGUI>().text = int.Parse(ins.Substring(1)) >= 101 ? "∞" : ins.Substring(1);
             }
             now_placed.transform.localPosition = new Vector3(initpos, 0, 0);
             initpos += 96f;

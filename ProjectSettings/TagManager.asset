@@ -4,33 +4,8 @@
 TagManager:
   serializedVersion: 3
   tags:
-  - FieldTagInit
-  - FieldTag1
-  - FieldTag2
-  - FieldTag3
-  - FieldTag4
-  - FieldTag5
-  - FieldTag6
-  - FieldTag7
-  - FieldTag8
-  - FieldTag9
-  - FieldTag10
-  - FieldTag11
-  - FieldTag12
-  - FieldTag13
-  - FieldTag14
-  - FieldTag15
-  - FieldTag16
-  - FieldTag17
-  - FieldTag18
-  - FieldTag19
-  - FieldTag20
-  - FieldTag21
-  - FieldTag22
-  - FieldTag23
-  - FieldTag24
-  - FieldTag25
-  - FieldTag26
+  - stopbutton
+  - autoplaybutton
   layers:
   - Default
   - TransparentFX
