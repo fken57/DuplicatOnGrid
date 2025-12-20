@@ -1066,6 +1066,7 @@ public class GameSolver : MonoBehaviour
 
         if (infinity_generated){aass.PlayOneShot(soundeffects[7]);}
         else{aass.PlayOneShot(soundeffects[4]);}
+        cpn.traQer.x = (instructionarray.step+1)*18f;
         //フィールドを移動する。
         for (int i = 1; i <= 100/speed; i++){
             float t = (float)((0.5+0.5*Mathf.Sign(50f/speed+0.5f-i))*0.5f*Mathf.Pow(speed*2*i/100.0f, 2) + (0.5+0.5*Mathf.Sign(i-0.5f-50f/speed))*(1.0f-0.5f*Mathf.Pow(2-speed*2*i/100.0f, 2)));
@@ -1150,7 +1151,6 @@ public class GameSolver : MonoBehaviour
         instructionarray.step++;//操作が終わったため、次に進める。
         idx++;
         FieldStack.Add(new Field(TestField));
-        cpn.traQer.x = instructionarray.step*18f;
 
 
         if (idx == instructionarray.Iarray.Count()){
