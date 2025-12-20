@@ -17,6 +17,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/hackathon_25winter_26/PlayGround/fken_57/Scenes/fken_57_dev.unity
     guid: 9b348f28a65f7454180ab44a2a114550
+  - enabled: 1
+    path: Assets/hackathon_25winter_26/PlayGround/2^51/solver_test.unity
+    guid: 7c6a436ba96c3cc489cf9b9024f27b8a
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0
