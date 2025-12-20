@@ -19,6 +19,8 @@ public class DataHub : MonoBehaviour
     private List<WarpHoleData> _runtimeWarpHoles;
     private List<GridCountPair> _runtimeGridCountPairs;
     private GoalConditions _runtimeGoalConditions;
+    private List<OperationType> _runtimeOperationData;
+    private List<Brackets> _runtimeBrackets;
     private AuthorIcon _runtimeAuthorIcon = AuthorIcon.None;
     [SerializeField] PuzzleDataSender _puzzleDataSender;
 
@@ -29,14 +31,32 @@ public class DataHub : MonoBehaviour
 
     void Awake()
     {
-        puzzleData = _puzzleDataSender.GetCurrentLevelData();
         if (Instance == null)
         {
             Instance = this;
+
+            if (_puzzleDataSender == null)
+            {
+                Debug.LogError("DataHub: PuzzleDataSender がセットされていません");
+                return;
+            }
+
+            puzzleData = _puzzleDataSender.GetCurrentLevelData();
+            if (puzzleData == null)
+            {
+                Debug.LogError("DataHub: PuzzleDataSender から PuzzleLevelData を取得できませんでした");
+                return;
+            }
+
             // Start ではなく Awake で最低限のリスト初期化を済ませる
             InitializeRuntimeGrid();
             InitializeRuntimeData();
             InitGridCountPairs();
+            InitializeGoalConditions();
+            InitializeRuntimeOperationAndBrackets();
+
+            _runtimeAuthorIcon = puzzleData.authorName;
+            _stageTitle = puzzleData.levelName;
         }
         else Destroy(gameObject);
     }
@@ -52,6 +72,11 @@ public class DataHub : MonoBehaviour
 
         // 1. 元データを取得
         GridRow[] sourceRows = puzzleData.GetAllGrid();
+        if (sourceRows == null)
+        {
+            Debug.LogError("DataHub: 元グリッド(rows)が null です");
+            return;
+        }
         _gridRow = new GridRow[sourceRows.Length];
 
         // 3. 中身を1行ずつコピーする
@@ -59,10 +84,17 @@ public class DataHub : MonoBehaviour
         {
             _gridRow[i] = new GridRow();
 
-            int colLength = sourceRows[i].columns.Length;
+            GridString[] srcCols = sourceRows[i]?.columns;
+            if (srcCols == null)
+            {
+                _gridRow[i].columns = new GridString[0];
+                continue;
+            }
+
+            int colLength = srcCols.Length;
             _gridRow[i].columns = new GridString[colLength];
 
-            Array.Copy(sourceRows[i].columns, _gridRow[i].columns, colLength);
+            Array.Copy(srcCols, _gridRow[i].columns, colLength);
         }
         
         Debug.Log("グリッドデータのディープコピーが完了しました（元データは安全です）");
@@ -73,6 +105,7 @@ public class DataHub : MonoBehaviour
 
         // 元データをコピー
         _runtimeGridCountPairs = new List<GridCountPair>();
+        if (puzzleData.inventoryData == null) return;
         foreach (var item in puzzleData.inventoryData)
         {
             _runtimeGridCountPairs.Add(new GridCountPair
@@ -86,8 +119,46 @@ public class DataHub : MonoBehaviour
     {
         if (puzzleData == null) return;
 
-        // 元データをコピー
-        _runtimeGoalConditions = puzzleData.GetGoalConditions();
+        GoalConditions src = puzzleData._goalCondition;
+        if (src == null)
+        {
+            _runtimeGoalConditions = new GoalConditions();
+            return;
+        }
+
+        _runtimeGoalConditions = new GoalConditions
+        {
+            goalConditions = src.goalConditions,
+            goalThreshold = src.goalThreshold,
+            isAllGoalRequired = src.isAllGoalRequired,
+            goalCountThreshold = src.goalCountThreshold,
+        };
+    }
+
+    private void InitializeRuntimeOperationAndBrackets()
+    {
+        if (puzzleData == null) return;
+
+        _runtimeOperationData = new List<OperationType>();
+        if (puzzleData.OperationData != null)
+        {
+            _runtimeOperationData.AddRange(puzzleData.OperationData);
+        }
+
+        _runtimeBrackets = new List<Brackets>();
+        if (puzzleData.Brackets != null)
+        {
+            foreach (var b in puzzleData.Brackets)
+            {
+                if (b == null) continue;
+                _runtimeBrackets.Add(new Brackets
+                {
+                    bracketsBegin = b.bracketsBegin,
+                    bracketsEnd = b.bracketsEnd,
+                    bracketsRepeatCount = b.bracketsRepeatCount,
+                });
+            }
+        }
     }
 
     public GoalConditions GetGoalConditions()
@@ -150,8 +221,26 @@ public class DataHub : MonoBehaviour
     }
 
     public Dictionary<GridString, int> ReturnGridInventory(){
-        if(puzzleData == null) return null;
-        return puzzleData.GetInventoryAsDict();
+        if (_runtimeGridCountPairs == null)
+        {
+            InitGridCountPairs();
+        }
+
+        var dict = new Dictionary<GridString, int>();
+        if (_runtimeGridCountPairs == null) return dict;
+
+        foreach (var data in _runtimeGridCountPairs)
+        {
+            if (dict.ContainsKey(data.type))
+            {
+                dict[data.type] += data.count;
+            }
+            else
+            {
+                dict.Add(data.type, data.count);
+            }
+        }
+        return dict;
     }
 
     public void SetGridType(int x, int y, GridString newType){
@@ -164,12 +253,20 @@ public class DataHub : MonoBehaviour
 
     public List<Brackets> ReturnBrackets()
     {
-        return puzzleData.GetBrackets();
+        if (_runtimeBrackets == null)
+        {
+            InitializeRuntimeOperationAndBrackets();
+        }
+        return _runtimeBrackets;
     }
 
     public List<OperationType> ReturnOperation()
     {
-        return puzzleData.GetOperationString();
+        if (_runtimeOperationData == null)
+        {
+            InitializeRuntimeOperationAndBrackets();
+        }
+        return _runtimeOperationData;
     }
     
     public List<KeyValuePair<OperationType, int>> ConvertOperationRow()
@@ -239,7 +336,8 @@ public class DataHub : MonoBehaviour
 
     public AuthorIcon GetAuthorIcon()
     {
-        if( _runtimeAuthorIcon == AuthorIcon.None)
+        if (puzzleData == null) return _runtimeAuthorIcon;
+        if (_runtimeAuthorIcon == AuthorIcon.None)
         {
             _runtimeAuthorIcon = puzzleData.authorName;
         }
@@ -248,6 +346,7 @@ public class DataHub : MonoBehaviour
 
     public string GetStageTitle()
     {
+        if (puzzleData == null) return _stageTitle;
         if (string.IsNullOrEmpty(_stageTitle))
         {
             _stageTitle = puzzleData.levelName;
@@ -260,8 +359,13 @@ public class DataHub : MonoBehaviour
         var dict = new Dictionary<InventoryKey, int>();
         if (puzzleData == null) return dict;
 
+        if (_runtimeGridCountPairs == null)
+        {
+            InitGridCountPairs();
+        }
+
         // 1. 基本インベントリ (IDなし、単純なアイテム)
-        foreach (var item in _runtimeGridCountPairs)
+        foreach (var item in _runtimeGridCountPairs ?? new List<GridCountPair>())
         {
             var key = new InventoryKey(item.type); 
             AddCount(dict, key, item.count);

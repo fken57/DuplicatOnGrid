@@ -12,27 +12,35 @@ public class StageButtonModel : MonoBehaviour
 {
     [SerializeField] int _id;
     [SerializeField] PuzzleDataSender _soDataSender;
-    private PuzzleLevelData _currentLevelData;
+    private string _stageTitle;
+    private AuthorIcon _authorIcon = AuthorIcon.None;
     [SerializeField] private StageButtonView _view;
     [SerializeField] Button _button;
 
     public void SetUP(int id)
     {
         _id = id;
-        _currentLevelData = _soDataSender.levels[_id];
+        if (_soDataSender != null && _soDataSender.TryGetStageHeader(_id, out string title, out AuthorIcon author))
+        {
+            _stageTitle = title;
+            _authorIcon = author;
+        }
+        else
+        {
+            _stageTitle = $"Stage {_id}";
+            _authorIcon = AuthorIcon.None;
+        }
         _view.SetUP(this);
         _button.onClick.AddListener(() =>
         {
             _soDataSender.SetCurrentLevelIndex(_id);
-            _currentLevelData = _soDataSender.levels[_id];
             // ステージ選択時の処理をここに追加
-            Debug.Log($"ステージ {_currentLevelData.levelName} が選択されました。");
+            Debug.Log($"ステージ {_stageTitle} が選択されました。");
         });
     }
 
-    public PuzzleLevelData GetCurrentLevelData()
-    {
-        return _currentLevelData;
-    }
+    public string GetStageTitle() => _stageTitle;
+
+    public AuthorIcon GetAuthorIcon() => _authorIcon;
 
 }
