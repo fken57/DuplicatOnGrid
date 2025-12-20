@@ -39,10 +39,10 @@ MonoBehaviour:
     bracketsEnd: 2
     bracketsRepeatCount: 3
   _goalCondition:
-    goalConditions: 6
-    goalThreshold: 0
+    goalConditions: 3
+    goalThreshold: 10
     isAllGoalRequired: 0
-    goalCountThreshold: 0
+    goalCountThreshold: 20
   _DoorButtonData:
   - DoorButtonLocation: {x: 0, y: 4}
     DoorButtonId: 1
@@ -52,10 +52,12 @@ MonoBehaviour:
   - InventionButtonLocation: {x: -1, y: -1}
     IsEternal: 0
     WeightThreshold: 10
-    ButtonCondition: 2
+    ButtonCondition: 3
   _DoorData:
   - DoorLocation: {x: 1, y: 1}
     DoorButtonId: 1
   _WarpHoleData:
-  - WarpHoleLocation: {x: 0, y: 0}
-    WarpHoleId: 0
+  - WarpHoleLocation: {x: -1, y: -1}
+    WarpHoleId: 1
+  - WarpHoleLocation: {x: -1, y: -1}
+    WarpHoleId: -1

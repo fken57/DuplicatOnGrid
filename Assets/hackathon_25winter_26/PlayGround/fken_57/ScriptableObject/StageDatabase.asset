@@ -15,4 +15,5 @@ MonoBehaviour:
   levels:
   - {fileID: 11400000, guid: 5cd76ddb32b2fd745a2cbbb1a5901d22, type: 2}
   - {fileID: 11400000, guid: 1c4e52e2afe151c4ca5505ae2f0a1a08, type: 2}
+  stageTextAssets: []
   _currentLevelIndex: 0
