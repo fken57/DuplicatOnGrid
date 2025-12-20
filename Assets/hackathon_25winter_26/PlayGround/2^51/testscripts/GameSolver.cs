@@ -216,7 +216,7 @@ public class GameSolver : MonoBehaviour
         public GameObject playerobject;
         public List<GameObject> playerobjects = new List<GameObject>();//現在描画されているプレイヤーオブジェクトのリスト。最初は何もない
         public List<GameObject> displayednumbers;//現在描画されているスタック数の数字
-        public List<List<GameObject>> displayedtextures;//現在描画されているギミック(壁、ボタンなど)
+        //public List<List<GameObject>> displayedtextures;//現在描画されているギミック(壁、ボタンなど)
         public SortedDictionary<List<int>, infint> players;//プレイヤーの座標(List<int>の第三成分はプレイヤーが一度に動けるマス数)と、その座標に何人いるか
         public bool instructiondone = true;//操作列による操作が完了したかどうか
         public infint stackcount;//現在の世界のスタック数
@@ -242,24 +242,24 @@ public class GameSolver : MonoBehaviour
 
             //壁やスイッチなどを置く
             //texturesは{壁, 分裂, ワープ, ドア, ボタン, ゴール}
-            displayedtextures = new List<List<GameObject>>();
-            displayedtextures.Add(new List<GameObject>());
+            //displayedtextures = new List<List<GameObject>>();
+            //displayedtextures.Add(new List<GameObject>());
             for (int i = 1; i <= 9; i++){
-                displayedtextures.Add(new List<GameObject>());
-                displayedtextures.Last().Add(null);
+                //displayedtextures.Add(new List<GameObject>());
+                //displayedtextures.Last().Add(null);
                 for (int j = 1; j <= 9; j++){
                     if (F.grid[i][j] == "###"){
                         var temptx = Instantiate(textures.Item1, this.fieldobject.transform);
                         temptx.transform.localPosition = new Vector3(j-5, -i+5, -0.25f);
-                        displayedtextures[i].Add(temptx);
+                        //displayedtextures[i].Add(temptx);
                     }
                     else if (F.grid[i][j][0] == 'B'){
                         var temptx = Instantiate(textures.Item2[F.grid[i][j][2] - '0'], this.fieldobject.transform);
                         temptx.transform.localPosition = new Vector3(j-5, -i+5, -0.25f);
-                        displayedtextures[i].Add(temptx);
+                        //displayedtextures[i].Add(temptx);
                     }
                     else{
-                        displayedtextures[i].Add(null);
+                        //displayedtextures[i].Add(null);
                     }
                 }
             }
@@ -271,36 +271,37 @@ public class GameSolver : MonoBehaviour
                 tempcomp.text = warphole.warpholeid.ToString();
                 tempcomp.color = Color.black;
                 temptx.transform.localPosition = new Vector3(warphole.telpos[1]-5, -warphole.telpos[0]+5, -0.25f);
-                displayedtextures[warphole.telpos[0]][warphole.telpos[1]] = temptx;
+                //displayedtextures[warphole.telpos[0]][warphole.telpos[1]] = temptx;
                 var temptx2 = Instantiate(textures.Item3[1], this.fieldobject.transform);
                 var displayedid2 = Instantiate(numberobject, temptx.transform);
                 var tempcomp2 = displayedid2.GetComponent<TextMeshPro>();
                 tempcomp.text = warphole.warpholeid.ToString();
                 tempcomp.color = Color.black;
                 temptx2.transform.localPosition = new Vector3(warphole.dest[1]-5, -warphole.dest[0]+5, -0.25f);
-                displayedtextures[warphole.dest[0]][warphole.dest[1]] = temptx2;
+                //displayedtextures[warphole.dest[0]][warphole.dest[1]] = temptx2;
             }
 
             foreach (var door in F.doors){
                 var temptx = Instantiate(textures.Item4[F.grid[door[0]][door[1]][2]-'0'], this.fieldobject.transform);
                 temptx.transform.localPosition = new Vector3(door[1]-5, -door[0]+5, -0.25f);
-                displayedtextures[door[0]][door[1]] = temptx;
+                //displayedtextures[door[0]][door[1]] = temptx;
             }
 
             foreach (var b in F.buttons){
                 var temptx = Instantiate(textures.Item5[F.grid[b.buttonpos[0]][b.buttonpos[1]][2] - '0'], this.fieldobject.transform);
                 var displayednum = Instantiate(numberobject, temptx.transform);
+                displayednum.transform.localPosition = new Vector3(0,0,-0.02f);
                 var tempcomp = displayednum.GetComponent<TextMeshPro>();
                 tempcomp.text = b.lowerlimit.ToString();
                 tempcomp.color = Color.black;
-                temptx.transform.localPosition = new Vector3(b.buttonpos[1]-5, -b.buttonpos[0]+5, -0.25f);
-                displayedtextures[b.buttonpos[0]][b.buttonpos[1]] = temptx;
+                temptx.transform.localPosition = new Vector3(b.buttonpos[1]-5, -b.buttonpos[0]+5, -0.12f);
+                //displayedtextures[b.buttonpos[0]][b.buttonpos[1]] = temptx;
             }
 
             foreach (var g in F.goalpos){
                 var temptx = Instantiate(textures.Item6, this.fieldobject.transform);
                 temptx.transform.localPosition = new Vector3(g[1]-5, -g[0]+5, -0.25f);
-                displayedtextures[g[0]][g[1]] = temptx;
+                //displayedtextures[g[0]][g[1]] = temptx;
             }
         }
 
@@ -804,6 +805,8 @@ public class GameSolver : MonoBehaviour
 
             Iind.PopIndicator();//色を少し変化させる
 
+            aass.PlayOneShot(soundeffects[6]);
+
             for (int j = 0; j <= 20-speed; j++){
                 for (int k = 0; k < temp.Item1.Count(); k++){
                     var RelativeVector = temp.Item2[k] - temp.Item1[k].transform.localPosition;
@@ -816,6 +819,8 @@ public class GameSolver : MonoBehaviour
 
         var randomstring = new List<string>{"!","\"","#","$","%","&","'","*","x","y","^","\\","~"};
 
+        bool infinity_generated = false;
+
         //∞っぽい演出を入れる
         for (int q = 0; q < 30; q++){
             temp.Item1.Clear();temp.Item2.Clear();//使用済みの配列は初期化
@@ -824,6 +829,7 @@ public class GameSolver : MonoBehaviour
             for(int i = 0; i < V.Count(); i++){
                 all_finished &= finished[i];
                 if (finished[i]){continue;}
+                infinity_generated = true;
                 var temp2 = V[i].UpdatePlayerPostion(instructiontype, q == 0, ref TestField);
                 if (temp2.Item1.Count() == 0){
                     finished[i] = true;
@@ -838,6 +844,7 @@ public class GameSolver : MonoBehaviour
 
             
             
+            aass.PlayOneShot(soundeffects[6]);
 
             for (int j = 0; j <= 10; j++){
                 for (int k = 0; k < temp.Item1.Count(); k++){
@@ -1047,8 +1054,8 @@ public class GameSolver : MonoBehaviour
             V[i].DeleteField();
         }
 
-        
-        aass.PlayOneShot(soundeffects[4]);
+        if (infinity_generated){aass.PlayOneShot(soundeffects[7]);}
+        else{aass.PlayOneShot(soundeffects[4]);}
         //フィールドを移動する。
         for (int i = 1; i <= 100/speed; i++){
             float t = (float)((0.5+0.5*Mathf.Sign(50f/speed+0.5f-i))*0.5f*Mathf.Pow(speed*2*i/100.0f, 2) + (0.5+0.5*Mathf.Sign(i-0.5f-50f/speed))*(1.0f-0.5f*Mathf.Pow(2-speed*2*i/100.0f, 2)));
