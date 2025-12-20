@@ -328,7 +328,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Solve
+  m_text: solve
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b074ed87a878f934194b531373089c32, type: 2}
   m_sharedMaterial: {fileID: -4881148955790720211, guid: b074ed87a878f934194b531373089c32, type: 2}
@@ -626,7 +626,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 149829998}
   m_HandleRect: {fileID: 149829997}
   m_Direction: 2
-  m_Value: 1
+  m_Value: 0
   m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -684,19 +684,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1222731617397076484, guid: af4dd0bf287264a77ab9955dacadb21b, type: 3}
       propertyPath: m_Color.a
-      value: 0.7019608
+      value: 0.36862746
       objectReference: {fileID: 0}
     - target: {fileID: 2015897492501265543, guid: af4dd0bf287264a77ab9955dacadb21b, type: 3}
       propertyPath: m_Color.b
-      value: 0.7552311
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2015897492501265543, guid: af4dd0bf287264a77ab9955dacadb21b, type: 3}
       propertyPath: m_Color.g
-      value: 0.7552311
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2015897492501265543, guid: af4dd0bf287264a77ab9955dacadb21b, type: 3}
       propertyPath: m_Color.r
-      value: 0.76729554
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7493211119218716160, guid: af4dd0bf287264a77ab9955dacadb21b, type: 3}
       propertyPath: m_Pivot.x
