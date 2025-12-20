@@ -63,7 +63,10 @@ public class GameSolver : MonoBehaviour
     public GameObject goalobject;
 
     public AudioClip[] soundeffects;
-    //
+    
+    public Display_AC dac;
+    public Display_WA dwa;
+    public Display_TLE dtle;
 
     private AudioSource aass;
 
@@ -696,7 +699,6 @@ public class GameSolver : MonoBehaviour
             yposoffset += 11f;
         }
 
-        Debug.Log(World[0].Count());
             
         Edges.Add(new List<GameObject>());//辺の0番目を空配列にしておく
 
@@ -708,7 +710,7 @@ public class GameSolver : MonoBehaviour
     public bool automoving = false;//自動操作中か
     public bool moving = false;//現在操作列の消費中かどうか
 
-    public bool judge_finished = false;
+    public bool judge_finished = false;//ジャッジが終わったか
 
 
     public void AutoMoving(){
@@ -1102,20 +1104,29 @@ public class GameSolver : MonoBehaviour
             moving = false;
             automoving = false;
             interrupted = true;
+            judge_finished = true;
             aass.PlayOneShot(soundeffects[2]);
             Debug.Log("TLE");
+            dtle.DisplayTLE();
             yield break;
         }
         
 
         if (judgegoal(ref goalcondition, ref nextplayerspositiondict, ref nextplayersdict)){
+            Debug.Log(goalcondition.Item1);
+            Debug.Log(goalcondition.Item2);
+            Debug.Log(goalcondition.Item3);
+            Debug.Log(goalcondition.Item4);
+
             //AC
-            //moving = false;
-            //automoving = false;
-            //interrupted = true;
+            moving = false;
+            automoving = false;
+            interrupted = true;
+            judge_finished = true;
             aass.PlayOneShot(soundeffects[0]);
             Debug.Log("AC");
-            //yield break;
+            dac.DisplayAC();
+            yield break;
         }
 
         
@@ -1126,8 +1137,10 @@ public class GameSolver : MonoBehaviour
 
         if (idx == instructionarray.Iarray.Count()){
             //WA
+            judge_finished = true;
             aass.PlayOneShot(soundeffects[1]);
             Debug.Log("WA");
+            dwa.DisplayWA();
         }
 
         //次があるならそれに向かって移動
