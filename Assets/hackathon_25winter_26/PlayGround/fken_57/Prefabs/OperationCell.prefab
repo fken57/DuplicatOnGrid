@@ -237,11 +237,11 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 0}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 0}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 0}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
@@ -255,7 +255,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 1
+  m_Interactable: 0
   m_TargetGraphic: {fileID: 8528456074580050496}
   m_OnClick:
     m_PersistentCalls:
@@ -293,16 +293,16 @@ MonoBehaviour:
   _repeatCountText: {fileID: 1633699880529305045}
   _operationImage: {fileID: 1358545099149698372}
   _operationSprites:
-  - {fileID: 4312016618091637927, guid: bfc8903560aa86545ac018b08b278e9e, type: 3}
-  - {fileID: 4312016618091637927, guid: bfc8903560aa86545ac018b08b278e9e, type: 3}
-  - {fileID: 4312016618091637927, guid: bfc8903560aa86545ac018b08b278e9e, type: 3}
-  - {fileID: 4312016618091637927, guid: bfc8903560aa86545ac018b08b278e9e, type: 3}
-  - {fileID: 2874570919667693907, guid: 79e937940e2204141b36bfecf0090992, type: 3}
-  - {fileID: 2874570919667693907, guid: 79e937940e2204141b36bfecf0090992, type: 3}
-  - {fileID: 2874570919667693907, guid: 79e937940e2204141b36bfecf0090992, type: 3}
-  - {fileID: 2874570919667693907, guid: 79e937940e2204141b36bfecf0090992, type: 3}
-  - {fileID: 8753278326901352277, guid: 07d041720fec04249886899aeba5c09a, type: 3}
-  - {fileID: 8753278326901352277, guid: 07d041720fec04249886899aeba5c09a, type: 3}
+  - {fileID: 21300000, guid: 37148ff529a031c4fb462a6ad38094c9, type: 3}
+  - {fileID: 21300000, guid: 506c38ed271ecec48ac31c3e77ebcfc6, type: 3}
+  - {fileID: 21300000, guid: 46d62f333d410524c9c672722601ce16, type: 3}
+  - {fileID: 21300000, guid: dffac3b4fd313fa40bbd02354a609e8a, type: 3}
+  - {fileID: 21300000, guid: ea5462317e106c24d88200eba6d6f93b, type: 3}
+  - {fileID: 21300000, guid: 96fe35ae3fa61264199e500497498007, type: 3}
+  - {fileID: 21300000, guid: fffca34d5fa4ee245ad2a307876d0587, type: 3}
+  - {fileID: 21300000, guid: 3fc0b3deb7f71fc4183a894ef213b6f5, type: 3}
+  - {fileID: 21300000, guid: e2d8f636fb56f0347ba065942b966d29, type: 3}
+  - {fileID: 21300000, guid: eadea2d964df28044868dc039362fe09, type: 3}
 --- !u!1 &4798087453860798745
 GameObject:
   m_ObjectHideFlags: 0
