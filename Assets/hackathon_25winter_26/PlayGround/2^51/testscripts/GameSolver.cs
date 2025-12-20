@@ -275,8 +275,8 @@ public class GameSolver : MonoBehaviour
                 var temptx2 = Instantiate(textures.Item3[1], this.fieldobject.transform);
                 var displayedid2 = Instantiate(numberobject, temptx2.transform);
                 var tempcomp2 = displayedid2.GetComponent<TextMeshPro>();
-                tempcomp.text = warphole.warpholeid.ToString();
-                tempcomp.color = Color.black;
+                tempcomp2.text = warphole.warpholeid.ToString();
+                tempcomp2.color = Color.black;
                 temptx2.transform.localPosition = new Vector3(warphole.dest[1]-5, -warphole.dest[0]+5, -0.25f);
                 //displayedtextures[warphole.dest[0]][warphole.dest[1]] = temptx2;
             }
@@ -290,6 +290,12 @@ public class GameSolver : MonoBehaviour
             foreach (var b in F.buttons){
                 var temptx = Instantiate(textures.Item5[F.grid[b.buttonpos[0]][b.buttonpos[1]][2] - '0'], this.fieldobject.transform);
                 var displayednum = Instantiate(numberobject, temptx.transform);
+                if (b.setstep)
+                {
+                    var conditiondisplayer = Instantiate(textures.Item5[b.perfectmatch ? 0 : 1], temptx.transform);
+                    conditiondisplayer.transform.localPosition = new Vector3(-1f/3f, 1f/3f, -0.02f);
+                    conditiondisplayer.transform.localScale = new Vector3(1f/3f, 1f/3f, 1f);
+                }
                 displayednum.transform.localPosition = new Vector3(0,0,-0.02f);
                 var tempcomp = displayednum.GetComponent<TextMeshPro>();
                 tempcomp.text = b.lowerlimit.ToString();
