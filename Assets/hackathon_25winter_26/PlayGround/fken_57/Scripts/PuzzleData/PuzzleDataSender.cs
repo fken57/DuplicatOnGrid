@@ -59,6 +59,73 @@ public class PuzzleDataSender : ScriptableObject
         return levels[_currentLevelIndex];
     }
 
+    public bool TryGetCurrentGridRows(out GridRow[] rows)
+    {
+        rows = null;
+
+        PuzzleLevelData level = GetCurrentLevelData();
+        if (level == null || level.rows == null)
+        {
+            return false;
+        }
+
+        rows = level.rows;
+        return true;
+    }
+
+    public bool TryGetStageHeader(int index, out string title, out AuthorIcon author)
+    {
+        title = null;
+        author = AuthorIcon.None;
+
+        if (index < 0 || index >= Count)
+        {
+            return false;
+        }
+
+        if (IsUsingTextAssets())
+        {
+            if (stageTextAssets == null || index >= stageTextAssets.Count)
+            {
+                return false;
+            }
+
+            TextAsset textAsset = stageTextAssets[index];
+            if (textAsset == null || string.IsNullOrWhiteSpace(textAsset.text))
+            {
+                return false;
+            }
+
+            // ヘッダ(先頭2行)だけ読む。本文は読まない（軽量）
+            var input = new like_standard_input(textAsset.text);
+            string t = input.input();
+            string a = input.input();
+            if (string.IsNullOrWhiteSpace(t) || string.IsNullOrWhiteSpace(a))
+            {
+                return false;
+            }
+
+            title = t.Trim();
+            author = Enum.TryParse(a.Trim(), ignoreCase: true, out AuthorIcon parsed) ? parsed : AuthorIcon.None;
+            return true;
+        }
+
+        if (levels == null || index >= levels.Count)
+        {
+            return false;
+        }
+
+        PuzzleLevelData level = levels[index];
+        if (level == null)
+        {
+            return false;
+        }
+
+        title = level.levelName;
+        author = level.authorName;
+        return true;
+    }
+
     // ■ ステージ数を返す
     public int Count => IsUsingTextAssets() ? stageTextAssets.Count : (levels?.Count ?? 0);
 
