@@ -1258,7 +1258,7 @@ Transform:
   m_GameObject: {fileID: 808502715}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 747.63947, y: 1027.6266, z: -178.92598}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1330,9 +1330,14 @@ MonoBehaviour:
   - {fileID: 1991750459838046014, guid: c32dfa4885a42d749917995539f054a6, type: 3}
   - {fileID: 5248228210481698727, guid: 937ff4a263a05ac47a69a2b9e8365c41, type: 3}
   goalobject: {fileID: 2437985283069685812, guid: 7197a9b7960fe464dbcd4e5b678f4be2, type: 3}
+  soundeffects:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   interrupted: 1
   automoving: 0
   moving: 0
+  judge_finished: 0
 --- !u!4 &1051055068
 Transform:
   m_ObjectHideFlags: 0

@@ -62,6 +62,9 @@ public class GameSolver : MonoBehaviour
     [SerializeField, Tooltip("ゴールマス")]
     public GameObject goalobject;
 
+    public AudioClip[] soundeffects;
+    //
+
     (int, bool, long, long) goalcondition;
     //第一成分が0なら、summit
     //第一成分が1なら、全プレイヤーがゴールにいる
@@ -753,7 +756,7 @@ public class GameSolver : MonoBehaviour
             World[0].Add(new DisplayedField(ref TestField, new List<float>{0f,yposoffset}, stagePrefab, playerPrefab, ip, numberdisplayprefab, worldstackdisplayer, ref textures, new infint(1)));
             yposoffset += 11f;
         }
-                
+            
         Edges.Add(new List<GameObject>());//辺の0番目を空配列にしておく
 
         //StartCoroutine(PlayerAnimation("Dinf", 0));
@@ -764,9 +767,11 @@ public class GameSolver : MonoBehaviour
     public bool automoving = false;//自動操作中か
     public bool moving = false;//現在操作列の消費中かどうか
 
+    public bool judge_finished = false;
+
 
     public void AutoMoving(){
-        if (moving || automoving){return;}
+        if (moving || automoving || judge_finished){return;}
         if (instructionarray.step >= instructionarray.Iarray.Count()){return;}
         automoving = true;
         moving = true;
@@ -774,13 +779,13 @@ public class GameSolver : MonoBehaviour
         StartCoroutine(PlayerAnimation(instructionarray.Iarray[instructionarray.step], instructionarray.step, true));
     }
     public void NextStep(){
-        if (moving){return;}
+        if (moving || judge_finished){return;}
         if (instructionarray.step >= instructionarray.Iarray.Count()){return;}
         moving = true;
         StartCoroutine(PlayerAnimation(instructionarray.Iarray[instructionarray.step], instructionarray.step));
     }
     public void Undo(){
-        if (moving){return;}
+        if (moving || judge_finished){return;}
         if (instructionarray.step == 0){return;}
         foreach (var df in World.Last()){
             df.DeleteField();
@@ -796,6 +801,7 @@ public class GameSolver : MonoBehaviour
         Iind.MoveFromTo(-830f+instructionarray.offset_sum[instructionarray.indicatepoint[instructionarray.step]]*96f);
     }
     public void ForceStop(){
+        if (judge_finished){return;}
         interrupted = true;
     }
 
@@ -1153,7 +1159,11 @@ public class GameSolver : MonoBehaviour
 
         if (judgegoal(ref goalcondition, ref nextplayerspositiondict, ref nextplayersdict)){
             //AC
+            moving = false;
+            automoving = false;
+            interrupted = true;
             Debug.Log("AC");
+            yield break;
         }
 
         
