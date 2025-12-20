@@ -15,5 +15,11 @@ MonoBehaviour:
   levels:
   - {fileID: 11400000, guid: 5cd76ddb32b2fd745a2cbbb1a5901d22, type: 2}
   - {fileID: 11400000, guid: 1c4e52e2afe151c4ca5505ae2f0a1a08, type: 2}
-  stageTextAssets: []
-  _currentLevelIndex: 0
+  stageTextAssets:
+  - {fileID: 4900000, guid: 7041ab6dd235e4847aa37957b4e61f38, type: 3}
+  - {fileID: 4900000, guid: 526de2c56b5e7864683e45368734c0a3, type: 3}
+  - {fileID: 4900000, guid: dd0823759cdf7914b94d553c6850d448, type: 3}
+  - {fileID: 4900000, guid: 2bff01df6f01e8640ad59b727ab47054, type: 3}
+  - {fileID: 4900000, guid: f290dc18b1cfb474fa2d18db66f42703, type: 3}
+  - {fileID: 4900000, guid: 342ab6311853557438b3cc91ceea9a14, type: 3}
+  _currentLevelIndex: 5
