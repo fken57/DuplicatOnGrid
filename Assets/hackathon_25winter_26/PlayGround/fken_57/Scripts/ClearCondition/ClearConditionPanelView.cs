@@ -11,7 +11,8 @@ public class ClearConditionPanelView : MonoBehaviour
     [SerializeField] TextMeshProUGUI requiredThresholdText;
 
     [SerializeField] Image conditionImage;//条件画像
-    [SerializeField] Image requiredThresholdImage;//必要閾値画像
+
+    [SerializeField] Image _thresholdImage;
     [SerializeField] Sprite playerSummitSprite;//プレイヤーの頂上画像
     [SerializeField] Sprite goalSprite;//ゴール画像
     [SerializeField] List<Sprite> conditionSprites;
@@ -62,24 +63,21 @@ public class ClearConditionPanelView : MonoBehaviour
                 }
             }
 
-            if(requiredThresholdImage != null)
+            if(_thresholdImage != null && !isAllClear && condition != Conditions.Summit)
             {
-                if(threshold > 0)
+                if(0<=(int)condition && (int)condition < conditionSprites.Count && conditionSprites != null)
                 {
-                    if((int)condition >=0 && (int)condition < conditionSprites.Count)
-                    {
-                        requiredThresholdImage.enabled = true;
-                        requiredThresholdImage.sprite = conditionSprites[(int)condition];
-                    }
-                    else
-                    {
-                        requiredThresholdImage.enabled = false;
-                    }
+                    _thresholdImage.enabled = true;
+                    _thresholdImage.sprite = conditionSprites[(int)condition];
                 }
                 else
                 {
-                    requiredThresholdImage.enabled = false;
+                    _thresholdImage.enabled = false;                    
                 }
+            }
+            else
+            {
+                _thresholdImage.enabled = false;                    
             }
         });
     }
