@@ -7,6 +7,7 @@ public class MoveMakerScne : MonoBehaviour
 {
    public void toMakerSecne()
     {
-        SceneManager.LoadScene("t-oka_StageSelect");
+        SceneManager.LoadScene("fken_57_dev");
+        Debug.Log("shine");
     }
 }

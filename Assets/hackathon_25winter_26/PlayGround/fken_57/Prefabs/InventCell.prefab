@@ -286,6 +286,7 @@ GameObject:
   - component: {fileID: 8755742696547958168}
   - component: {fileID: 2003817381764854705}
   - component: {fileID: 705769771442659465}
+  - component: {fileID: -2015594838130380353}
   m_Layer: 5
   m_Name: InventCell
   m_TagString: Untagged
@@ -338,7 +339,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.42138356, g: 0.37235466, b: 0.37235466, a: 0.7372549}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -441,8 +442,8 @@ MonoBehaviour:
   _ConditionImage: {fileID: 8680262144360896388}
   _PointerImage: {fileID: 8880693187188233557}
   _button: {fileID: 8755742696547958168}
-  _blackHole: {fileID: 131826800106491795, guid: 20aba85f6eb131a4a87e05da73974844, type: 3}
-  _whiteHole: {fileID: -1003800183863735173, guid: 63c25086dab27cd4995862b1908e4ba7, type: 3}
+  _blackHole: {fileID: -31021921289032470, guid: ac5ec7ef4ec91804a87e16a7f27d52e2, type: 3}
+  _whiteHole: {fileID: 1437821043466528258, guid: 17cf73f4596033e439fc4220ba135c3b, type: 3}
   _typeSprites:
   - {fileID: 808738216964961417, guid: 97827238e81f8e34180e29afb14b22d7, type: 3}
   - {fileID: 3426115616557922485, guid: 1c952a93ca1cd4048ac91642823c3ea1, type: 3}
@@ -470,6 +471,21 @@ MonoBehaviour:
   - {fileID: -495274230944083714, guid: a55fc4de5a233094a810ce33803ee185, type: 3}
   - {fileID: -2130152445020065330, guid: 75f8246099d08444d9fa4334d237a3e8, type: 3}
   _iDSprites: []
+--- !u!114 &-2015594838130380353
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3618130598298557531}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_EffectColor: {r: 0.8301887, g: 0.79625016, b: 0.79625016, a: 0.6}
+  m_EffectDistance: {x: 3, y: -5}
+  m_UseGraphicAlpha: 1
 --- !u!1 &4798087453860798745
 GameObject:
   m_ObjectHideFlags: 0
