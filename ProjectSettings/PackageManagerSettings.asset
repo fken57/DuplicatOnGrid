@@ -34,7 +34,8 @@ MonoBehaviour:
     m_Name: OpenURM
     m_Url: https://package.openupm.com
     m_Scopes:
-    - com.github-glitchenzo.nugetforunity
+    - org.nuget
+    - com.cysharp
     m_IsDefault: 0
     m_Capabilities: 0
     m_ConfigSource: 4

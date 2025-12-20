@@ -22,7 +22,7 @@ public class ForDoorButtonData : IGridDetailData
     public Conditions ButtonCondition; // Enum
 
     // ★集計用のキーを作成 (IDで区別)
-    public InventoryKey GetKey() => new InventoryKey(GridString.DAS, id: DoorButtonId);
+    public InventoryKey GetKey() => new InventoryKey(GridString.DAS, id: DoorButtonId , weight: WeightThreshold, condition: ButtonCondition);
 
     // ★複製の作成
     public ForDoorButtonData Clone()
