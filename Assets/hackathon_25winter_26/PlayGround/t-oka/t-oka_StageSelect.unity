@@ -627,7 +627,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 149829997}
   m_Direction: 2
   m_Value: 0
-  m_Size: 1
+  m_Size: 0.5
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -854,8 +854,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: STAGE
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: e1857390c7861be4ea2586021fe6657d, type: 2}
-  m_sharedMaterial: {fileID: 6634171950057382778, guid: e1857390c7861be4ea2586021fe6657d, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1276,6 +1276,7 @@ GameObject:
   - component: {fileID: 926064952}
   - component: {fileID: 926064954}
   - component: {fileID: 926064953}
+  - component: {fileID: 926064955}
   m_Layer: 5
   m_Name: StageSelectBackground
   m_TagString: Untagged
@@ -1340,6 +1341,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 926064951}
   m_CullTransparentMesh: 1
+--- !u!114 &926064955
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 926064951}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_EffectColor: {r: 0.8616352, g: 0.7397056, b: 0.7397056, a: 0.8627451}
+  m_EffectDistance: {x: 10, y: -10}
+  m_UseGraphicAlpha: 1
 --- !u!1 &1058593159
 GameObject:
   m_ObjectHideFlags: 0
