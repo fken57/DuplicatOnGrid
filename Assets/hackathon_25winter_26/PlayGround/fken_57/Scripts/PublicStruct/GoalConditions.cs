@@ -6,5 +6,5 @@ public class GoalConditions
     public Conditions goalConditions;
     public long goalThreshold;
     public bool isAllGoalRequired;
-    public int goalCountThreshold;
+    public long goalCountThreshold;
 }
