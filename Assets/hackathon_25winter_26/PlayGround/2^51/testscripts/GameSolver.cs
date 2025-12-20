@@ -12,6 +12,7 @@ using UnityEditor;
 using UnityEditor.EditorTools;
 using UnityEditor.Rendering;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
 
 
@@ -69,6 +70,8 @@ public class GameSolver : MonoBehaviour
     public Display_TLE dtle;
 
     private AudioSource aass;
+
+    public CameraPan cpn;
 
     (int, bool, long, long) goalcondition;
     //第一成分が0なら、summit
@@ -720,6 +723,7 @@ public class GameSolver : MonoBehaviour
     public bool judge_finished = false;//ジャッジが終わったか
 
 
+
     public void AutoMoving(){
         if (moving || automoving || judge_finished){return;}
         if (instructionarray.step >= instructionarray.Iarray.Count()){return;}
@@ -751,6 +755,7 @@ public class GameSolver : MonoBehaviour
         FieldStack.RemoveAt(FieldStack.Count()-1);
         TestField = FieldStack.Last();
         instructionarray.step--;
+        cpn.traQer.x = instructionarray.step*18f;
         Iind.MoveFromTo(-830f+instructionarray.offset_sum[instructionarray.indicatepoint[instructionarray.step]]*96f);
     }
     public void ForceStop(){
@@ -1146,6 +1151,7 @@ public class GameSolver : MonoBehaviour
         instructionarray.step++;//操作が終わったため、次に進める。
         idx++;
         FieldStack.Add(new Field(TestField));
+        cpn.traQer.x = instructionarray.step*18f;
 
 
         if (idx == instructionarray.Iarray.Count()){
@@ -1160,6 +1166,7 @@ public class GameSolver : MonoBehaviour
         if (idx < instructionarray.Iarray.Count()){
             Iind.MoveFromTo(-830f+instructionarray.offset_sum[instructionarray.indicatepoint[idx]]*96f);
         }
+
 
         //もし自動操作が有効ならば、最後に行き過ぎないようにしたうえで次の操作を開始する。
         if (autoplaying && !interrupted && (idx < instructionarray.Iarray.Count())){

@@ -23,6 +23,9 @@ public class CameraPan : MonoBehaviour
 
     public bool camerastop = false;
 
+    public bool cameratraQing = false;
+    public Vector3 traQer = new Vector3(0,0,-10);
+
     void Start()
     {
         cam = GetComponent<Camera>();
@@ -46,7 +49,7 @@ public class CameraPan : MonoBehaviour
         }
 
         // マウスの左クリックを押している間
-        if (Input.GetMouseButton(0))
+        if (!cameratraQing && Input.GetMouseButton(0))
         {
             // 現在のマウス位置との差分を計算
             Vector3 delta = Input.mousePosition - lastMousePosition;
@@ -58,5 +61,11 @@ public class CameraPan : MonoBehaviour
             // 現在の位置を更新
             lastMousePosition = Input.mousePosition;
         }
+
+        if (cameratraQing)
+        {
+            transform.position += (traQer - transform.position)*0.1f;
+        }
+        
     }
 }
