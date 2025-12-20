@@ -7,7 +7,7 @@ public class CreateButton : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     [SerializeField] int StageSize = 0;
     [SerializeField] private Transform contentTransform;
-    [SerializeField] StageButtonID presentID ;
+    [SerializeField] StageButtonModel presentID ;
     void Start()
     {
         for (int i = 0; i < StageSize; i++)
@@ -15,7 +15,7 @@ public class CreateButton : MonoBehaviour
             var _stageButtonID = Instantiate(presentID,contentTransform);
             if (presentID != null)
             {
-                presentID.id = i+1;
+                _stageButtonID.SetUP(i);
             }
         }
     }

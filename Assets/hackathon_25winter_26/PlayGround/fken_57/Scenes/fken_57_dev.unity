@@ -1802,6 +1802,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   puzzleData: {fileID: 11400000, guid: 5cd76ddb32b2fd745a2cbbb1a5901d22, type: 2}
+  _puzzleDataSender: {fileID: 11400000, guid: 9cb55e1628ceb8f4c8d994cabece6e37, type: 2}
 --- !u!4 &1395056016
 Transform:
   m_ObjectHideFlags: 0
