@@ -20,6 +20,7 @@ public class DataHub : MonoBehaviour
     private List<GridCountPair> _runtimeGridCountPairs;
     private GoalConditions _runtimeGoalConditions;
     private AuthorIcon _runtimeAuthorIcon = AuthorIcon.None;
+    [SerializeField] PuzzleDataSender _puzzleDataSender;
 
     private string _stageTitle;
     
@@ -28,6 +29,7 @@ public class DataHub : MonoBehaviour
 
     void Awake()
     {
+        puzzleData = _puzzleDataSender.GetCurrentLevelData();
         if (Instance == null)
         {
             Instance = this;
