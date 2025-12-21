@@ -84,8 +84,8 @@ public class ForbiddenArea : MonoBehaviour
         {
             Vector2Int upPos = new Vector2Int(pos.x, pos.y - 1);
             Vector2Int downPos = new Vector2Int(pos.x, pos.y + 1);
-            Vector2Int leftPos = new Vector2Int(pos.x - 1, pos.y);
-            Vector2Int rightPos = new Vector2Int(pos.x + 1, pos.y);
+            Vector2Int leftPos = new Vector2Int(pos.x + 1, pos.y);
+            Vector2Int rightPos = new Vector2Int(pos.x - 1, pos.y);
             if(upPos.x >= 0 && upPos.y >= 0 && upPos.y < _gridData.Length && upPos.x < _gridData[upPos.y].columns.Length)
             {
                 var upCell = _gridData[upPos.y].columns[upPos.x];

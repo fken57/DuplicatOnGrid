@@ -372,6 +372,7 @@ GameObject:
   - component: {fileID: 184086396}
   - component: {fileID: 184086395}
   - component: {fileID: 184086394}
+  - component: {fileID: 184086398}
   m_Layer: 5
   m_Name: StageExitButton
   m_TagString: Untagged
@@ -495,6 +496,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 184086392}
   m_CullTransparentMesh: 1
+--- !u!114 &184086398
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 184086392}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aec040789b38bc144b2e43fc2dad598f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _button: {fileID: 184086395}
 --- !u!1 &202146014
 GameObject:
   m_ObjectHideFlags: 0
