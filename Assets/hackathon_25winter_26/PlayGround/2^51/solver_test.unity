@@ -746,7 +746,7 @@ GameObject:
   - component: {fileID: 303152606}
   - component: {fileID: 303152605}
   - component: {fileID: 303152604}
-  - component: {fileID: 303152603}
+  - component: {fileID: 303152608}
   m_Layer: 5
   m_Name: ToStageSelect_Button
   m_TagString: Untagged
@@ -774,21 +774,6 @@ RectTransform:
   m_AnchoredPosition: {x: 962.7281, y: 241.6294}
   m_SizeDelta: {x: 350, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &303152603
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 303152601}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4868fdb35733b4e1c9b669e951a69adb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  movetostage: {fileID: 0}
-  fadein: {fileID: 0}
-  fadeintransform: {fileID: 0}
 --- !u!114 &303152604
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -848,9 +833,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 303152603}
-        m_TargetAssemblyTypeName: title_to_StageSelect, Assembly-CSharp
-        m_MethodName: toSategeSelect
+      - m_Target: {fileID: 303152608}
+        m_TargetAssemblyTypeName: buttonsound_judge, Assembly-CSharp
+        m_MethodName: click
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -898,6 +883,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 303152601}
   m_CullTransparentMesh: 1
+--- !u!114 &303152608
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 303152601}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1a2527e971151c49891da6d7e3a7de6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clicksound: {fileID: 8300000, guid: b178c2638f22052479ff7fd8f08255ee, type: 3}
+  nextscene: t-oka_SatageSelect
 --- !u!1 &371270761
 GameObject:
   m_ObjectHideFlags: 0
@@ -3457,7 +3456,8 @@ GameObject:
   - component: {fileID: 946306217}
   - component: {fileID: 946306216}
   - component: {fileID: 946306215}
-  - component: {fileID: 946306214}
+  - component: {fileID: 946306220}
+  - component: {fileID: 946306219}
   m_Layer: 5
   m_Name: ToStageSelect_Button
   m_TagString: Untagged
@@ -3485,21 +3485,6 @@ RectTransform:
   m_AnchoredPosition: {x: 962.7281, y: 241.6294}
   m_SizeDelta: {x: 350, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &946306214
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 946306212}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4868fdb35733b4e1c9b669e951a69adb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  movetostage: {fileID: 0}
-  fadein: {fileID: 0}
-  fadeintransform: {fileID: 0}
 --- !u!114 &946306215
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3559,9 +3544,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 946306214}
-        m_TargetAssemblyTypeName: title_to_StageSelect, Assembly-CSharp
-        m_MethodName: toSategeSelect
+      - m_Target: {fileID: 946306220}
+        m_TargetAssemblyTypeName: buttonsound_judge, Assembly-CSharp
+        m_MethodName: click
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3609,6 +3594,117 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 946306212}
   m_CullTransparentMesh: 1
+--- !u!82 &946306219
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 946306212}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &946306220
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 946306212}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1a2527e971151c49891da6d7e3a7de6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clicksound: {fileID: 8300000, guid: b178c2638f22052479ff7fd8f08255ee, type: 3}
+  nextscene: t-oka_StageSelect
 --- !u!1 &964854054
 GameObject:
   m_ObjectHideFlags: 0
@@ -3837,6 +3933,7 @@ GameObject:
   - component: {fileID: 972454461}
   - component: {fileID: 972454460}
   - component: {fileID: 972454459}
+  - component: {fileID: 972454463}
   m_Layer: 5
   m_Name: ToSolver_Button
   m_TagString: Untagged
@@ -3973,6 +4070,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 972454456}
   m_CullTransparentMesh: 1
+--- !u!114 &972454463
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 972454456}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1a2527e971151c49891da6d7e3a7de6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clicksound: {fileID: 8300000, guid: b178c2638f22052479ff7fd8f08255ee, type: 3}
+  nextscene: none
 --- !u!1 &1051055066
 GameObject:
   m_ObjectHideFlags: 0
@@ -4344,8 +4455,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: game over
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b074ed87a878f934194b531373089c32, type: 2}
+  m_sharedMaterial: {fileID: 1513289229949520068, guid: b074ed87a878f934194b531373089c32, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -5617,7 +5728,7 @@ GameObject:
   - component: {fileID: 1662530296}
   - component: {fileID: 1662530295}
   - component: {fileID: 1662530294}
-  - component: {fileID: 1662530293}
+  - component: {fileID: 1662530298}
   m_Layer: 5
   m_Name: ToSolver_Button
   m_TagString: Untagged
@@ -5645,18 +5756,6 @@ RectTransform:
   m_AnchoredPosition: {x: 962.7281, y: 461.6294}
   m_SizeDelta: {x: 350, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1662530293
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1662530291}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b8ee9a7269868ac4789ed65544b1d13f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &1662530294
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5728,6 +5827,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1662530298}
+        m_TargetAssemblyTypeName: buttonsound_judge, Assembly-CSharp
+        m_MethodName: click
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1662530296
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5766,6 +5877,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1662530291}
   m_CullTransparentMesh: 1
+--- !u!114 &1662530298
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1662530291}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1a2527e971151c49891da6d7e3a7de6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clicksound: {fileID: 8300000, guid: b178c2638f22052479ff7fd8f08255ee, type: 3}
+  nextscene: none
 --- !u!1 &1668749915
 GameObject:
   m_ObjectHideFlags: 0
@@ -5969,7 +6094,7 @@ GameObject:
   - component: {fileID: 1733637610}
   - component: {fileID: 1733637609}
   - component: {fileID: 1733637608}
-  - component: {fileID: 1733637607}
+  - component: {fileID: 1733637612}
   m_Layer: 5
   m_Name: ToMakerScene_Button
   m_TagString: Untagged
@@ -5997,18 +6122,6 @@ RectTransform:
   m_AnchoredPosition: {x: 962.7281, y: 351.6294}
   m_SizeDelta: {x: 350, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1733637607
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1733637605}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b8ee9a7269868ac4789ed65544b1d13f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &1733637608
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6068,9 +6181,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1733637607}
-        m_TargetAssemblyTypeName: MoveMakerScne, Assembly-CSharp
-        m_MethodName: toMakerSecne
+      - m_Target: {fileID: 1733637612}
+        m_TargetAssemblyTypeName: buttonsound_judge, Assembly-CSharp
+        m_MethodName: click
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -6118,6 +6231,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1733637605}
   m_CullTransparentMesh: 1
+--- !u!114 &1733637612
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1733637605}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1a2527e971151c49891da6d7e3a7de6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clicksound: {fileID: 8300000, guid: b178c2638f22052479ff7fd8f08255ee, type: 3}
+  nextscene: fken_57_dev
 --- !u!1 &1753422496
 GameObject:
   m_ObjectHideFlags: 0
@@ -6672,7 +6799,7 @@ GameObject:
   - component: {fileID: 1857741627}
   - component: {fileID: 1857741626}
   - component: {fileID: 1857741625}
-  - component: {fileID: 1857741624}
+  - component: {fileID: 1857741629}
   m_Layer: 5
   m_Name: ToStageSelect_Button
   m_TagString: Untagged
@@ -6700,21 +6827,6 @@ RectTransform:
   m_AnchoredPosition: {x: 970, y: 350}
   m_SizeDelta: {x: 350, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1857741624
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1857741622}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4868fdb35733b4e1c9b669e951a69adb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  movetostage: {fileID: 0}
-  fadein: {fileID: 0}
-  fadeintransform: {fileID: 0}
 --- !u!114 &1857741625
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6774,9 +6886,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1857741624}
-        m_TargetAssemblyTypeName: title_to_StageSelect, Assembly-CSharp
-        m_MethodName: toSategeSelect
+      - m_Target: {fileID: 1857741629}
+        m_TargetAssemblyTypeName: buttonsound_judge, Assembly-CSharp
+        m_MethodName: click
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -6824,6 +6936,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1857741622}
   m_CullTransparentMesh: 1
+--- !u!114 &1857741629
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1857741622}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1a2527e971151c49891da6d7e3a7de6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clicksound: {fileID: 8300000, guid: b178c2638f22052479ff7fd8f08255ee, type: 3}
+  nextscene: t-oka_StageSelect
 --- !u!1 &1858346976
 GameObject:
   m_ObjectHideFlags: 0
@@ -7032,7 +7158,8 @@ GameObject:
   - component: {fileID: 1904836637}
   - component: {fileID: 1904836636}
   - component: {fileID: 1904836635}
-  - component: {fileID: 1904836634}
+  - component: {fileID: 1904836640}
+  - component: {fileID: 1904836639}
   m_Layer: 5
   m_Name: ToMakerScene_Button
   m_TagString: Untagged
@@ -7060,18 +7187,6 @@ RectTransform:
   m_AnchoredPosition: {x: 962.7281, y: 351.6294}
   m_SizeDelta: {x: 350, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1904836634
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1904836632}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b8ee9a7269868ac4789ed65544b1d13f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &1904836635
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7131,9 +7246,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1904836634}
-        m_TargetAssemblyTypeName: MoveMakerScne, Assembly-CSharp
-        m_MethodName: toMakerSecne
+      - m_Target: {fileID: 1904836640}
+        m_TargetAssemblyTypeName: buttonsound_judge, Assembly-CSharp
+        m_MethodName: click
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -7181,6 +7296,117 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1904836632}
   m_CullTransparentMesh: 1
+--- !u!82 &1904836639
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1904836632}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &1904836640
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1904836632}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1a2527e971151c49891da6d7e3a7de6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clicksound: {fileID: 8300000, guid: b178c2638f22052479ff7fd8f08255ee, type: 3}
+  nextscene: fken_57_dev
 --- !u!1 &2020598334
 GameObject:
   m_ObjectHideFlags: 0
