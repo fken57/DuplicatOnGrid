@@ -26,11 +26,12 @@ public class title_to_StageSelect : MonoBehaviour
         aass.Stop();
         aass.PlayOneShot(movetostage);
         fadeintransform.transform.position = new Vector3(0,0,-5f);
-        for (int i = 0; i < 100; i++)
+        for (int i = 0; i <= 100; i++)
         {
             fadein.color = new Color(0,0,0,i/100f);
             yield return new WaitForSeconds(0.01f);
-        }   
+        }
+        yield return new WaitForSeconds(0.1f);
         SceneManager.LoadScene("t-oka_StageSelect");
     }
 }

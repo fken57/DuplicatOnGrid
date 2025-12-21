@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using TMPro;
 using Unity.Mathematics;
+using UnityEditor.Rendering;
 using UnityEngine;
 
 
@@ -193,7 +194,7 @@ public class GameSolver : MonoBehaviour
                 perfectmatch = b.perfectmatch,
                 setstep = b.setstep
             }).ToList();
-            teleporters = other.teleporters.Select(t => new Teleporter { telpos = t.telpos.ToList(), dest = t.dest.ToList() }).ToList();
+            teleporters = other.teleporters.Select(t => new Teleporter { telpos = t.telpos.ToList(), dest = t.dest.ToList(), warpholeid = t.warpholeid }).ToList();
             doors = other.doors.ToList();
             goalpos = other.goalpos.ToList();
         }
@@ -670,14 +671,13 @@ public class GameSolver : MonoBehaviour
         int W = 9;
 
 
-        FieldStack.Add(new Field(H,W));
-
-
-        TestField = FieldStack.Last();
+        TestField = new Field(H,W);
 
         aass = GetComponent<AudioSource>();
 
         var players_init = SConv.Convert(ref TestField);
+
+        FieldStack.Add(new Field(TestField));
 
         var indicator_and_goalcondition = SConv.GenerateIndicatorandLoop();
         goalcondition = indicator_and_goalcondition.Item3;

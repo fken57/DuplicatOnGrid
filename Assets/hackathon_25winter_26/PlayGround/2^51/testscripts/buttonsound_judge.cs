@@ -24,10 +24,7 @@ public class buttonsound_judge : MonoBehaviour
         audio.PlayOneShot(clicksound);
         yield return new WaitForSeconds(0.3f);
         if (nextscene == "none"){yield break;}
-        if (nextscene == "t-oka_StageSelect")
-        {
-            Destroy(GameObject.FindWithTag("BGMMANAGER"));
-        }
+        Destroy(GameObject.FindWithTag("BGMMANAGER"));
         SceneManager.LoadScene(nextscene);
     }
 
