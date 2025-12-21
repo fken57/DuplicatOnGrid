@@ -64,7 +64,7 @@ public class CameraPan : MonoBehaviour
 
         if (cameratraQing)
         {
-            transform.position += (traQer - transform.position)*0.1f;
+            transform.position += (traQer - transform.position)*0.03f;
         }
         
     }

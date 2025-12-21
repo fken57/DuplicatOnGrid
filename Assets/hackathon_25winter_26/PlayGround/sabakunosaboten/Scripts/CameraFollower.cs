@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using UnityEngine;
 
 public class BackgroundFollower : MonoBehaviour
@@ -12,29 +13,19 @@ public class BackgroundFollower : MonoBehaviour
         FindAndSetupCamera();
     }
 
-    // カメラを探して初期設定をするメソッド
+    //カメラを探して初期設定をするメソッド
     void FindAndSetupCamera()
     {
         _mainCamera = Camera.main;
 
         if (_mainCamera != null)
         {
-            // カメラとの距離を保存
-            _offset = transform.position - _mainCamera.transform.position;
-
-            if (_mainCamera.orthographic)
-            {
-                _initialOrthoSize = _mainCamera.orthographicSize;
-            }
-            else
-            {
-                _initialOrthoSize = _mainCamera.fieldOfView;
-            }
-            _initialScale = transform.localScale;
+            _mainCamera.orthographicSize = 7f;
+            //transform.parent = Camera.main.transform;
         }
     }
 
-    void LateUpdate()
+    void Update()
     {
         // ★カメラが壊れている（Missing）か、まだ見つかっていない場合
         if (_mainCamera == null)
@@ -43,19 +34,14 @@ public class BackgroundFollower : MonoBehaviour
             if (_mainCamera == null) return; // それでもいなければ何もしない
         }
 
-        // 1. 追従処理
-        transform.position = _mainCamera.transform.position + _offset;
 
-        // 2. スケール調整処理
-        if (_mainCamera.orthographic)
-        {
-            float sizeRatio = _mainCamera.orthographicSize / _initialOrthoSize;
-            transform.localScale = _initialScale * sizeRatio;
-        }
-        else
-        {
-            float fovRatio = _mainCamera.fieldOfView / _initialOrthoSize;
-            transform.localScale = _initialScale * fovRatio;
-        }
+        //var temppos = _mainCamera.transform.position;
+        //temppos.z = 20;
+        //// 1. 追従処理
+        //transform.position = temppos;
+//
+        //// 2. スケール調整処理
+        //transform.localScale = _mainCamera.orthographicSize/6.8f * new Vector3(1,1,7f/_mainCamera.orthographicSize);
+        
     }
 }

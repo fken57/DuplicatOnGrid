@@ -15,10 +15,13 @@ public class AtacchNewCamere : MonoBehaviour
     // シーンが切り替わるたびに呼ばれる
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        if (myCanvas != null && myCanvas.renderMode == RenderMode.ScreenSpaceCamera)
+        Debug.Log("あ");
+        if (myCanvas != null)
         {
+            Debug.Log("ああ");
             // 新しいシーンのメインカメラを探して割り当て直す
             myCanvas.worldCamera = Camera.main;
+            Debug.Log("あああ");
         }
     }
 
