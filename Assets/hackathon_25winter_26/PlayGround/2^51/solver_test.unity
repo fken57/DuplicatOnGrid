@@ -429,7 +429,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: result agin
+  m_text: result again
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b074ed87a878f934194b531373089c32, type: 2}
   m_sharedMaterial: {fileID: 1513289229949520068, guid: b074ed87a878f934194b531373089c32, type: 2}
@@ -897,7 +897,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   clicksound: {fileID: 8300000, guid: b178c2638f22052479ff7fd8f08255ee, type: 3}
-  nextscene: t-oka_SatageSelect
+  nextscene: t-oka_StageSelect
 --- !u!82 &303152609
 AudioSource:
   m_ObjectHideFlags: 0
@@ -3207,7 +3207,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: result agin
+  m_text: result again
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b074ed87a878f934194b531373089c32, type: 2}
   m_sharedMaterial: {fileID: 1513289229949520068, guid: b074ed87a878f934194b531373089c32, type: 2}
@@ -5589,7 +5589,7 @@ Canvas:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1406156719}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_RenderMode: 1
   m_Camera: {fileID: 1753422498}

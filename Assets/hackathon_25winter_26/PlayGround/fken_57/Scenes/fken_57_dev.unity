@@ -509,6 +509,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _button: {fileID: 184086395}
+  BGMmanager: {fileID: 2046385222}
 --- !u!1 &202146014
 GameObject:
   m_ObjectHideFlags: 0
@@ -3371,7 +3372,7 @@ GameObject:
   - component: {fileID: 2046385223}
   m_Layer: 0
   m_Name: BGMobject
-  m_TagString: Untagged
+  m_TagString: BGMMANAGER
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
