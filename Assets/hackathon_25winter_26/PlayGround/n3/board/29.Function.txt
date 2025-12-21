@@ -33,6 +33,6 @@ GGG ... ... ... ... ... ... ... ...
 
 2 true 36 1
 
-Linf U Linf Uinf R D Linf
+Linf U Linf Uinf R D Rinf
 1
 4 5 8
