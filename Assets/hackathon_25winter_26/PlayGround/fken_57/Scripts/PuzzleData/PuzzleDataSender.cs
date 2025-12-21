@@ -495,7 +495,7 @@ public class PuzzleDataSender : ScriptableObject
                 target._goalCondition.goalConditions = goalExact ? Conditions.Equal : Conditions.MoreAndEqual;
                 target._goalCondition.goalThreshold = goalThreshold;
                 target._goalCondition.isAllGoalRequired = false;
-                target._goalCondition.goalCountThreshold = (int)goalCountNeedLong;
+                target._goalCondition.goalCountThreshold = goalCountNeedLong;
             }
             else
             {

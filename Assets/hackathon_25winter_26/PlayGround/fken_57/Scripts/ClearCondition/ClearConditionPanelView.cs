@@ -31,7 +31,7 @@ public class ClearConditionPanelView : MonoBehaviour
             Conditions condition = tuple.Item1;
             long threshold = tuple.Item2;
             bool isAllClear = tuple.Item3;
-            int goalCountUpperThreshold = tuple.Item4;
+            long goalCountUpperThreshold = tuple.Item4;
 
             if(isAllClear)
             {
