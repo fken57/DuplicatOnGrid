@@ -1252,8 +1252,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 800, y: 380}
-  m_SizeDelta: {x: 320, y: 40}
+  m_AnchoredPosition: {x: 720, y: 380}
+  m_SizeDelta: {x: 370, y: 40}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &445836690
 MonoBehaviour:
@@ -1649,8 +1649,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\xD71.0"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 5cd312473cc6e9d41b20ce894489def5, type: 2}
-  m_sharedMaterial: {fileID: 3199943812406577625, guid: 5cd312473cc6e9d41b20ce894489def5, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b074ed87a878f934194b531373089c32, type: 2}
+  m_sharedMaterial: {fileID: 1513289229949520068, guid: b074ed87a878f934194b531373089c32, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -4095,7 +4095,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_Font: {fileID: 12800000, guid: 0268e29949c74f74fbcd4f4ab819f386, type: 3}
     m_FontSize: 35
     m_FontStyle: 0
     m_BestFit: 0
