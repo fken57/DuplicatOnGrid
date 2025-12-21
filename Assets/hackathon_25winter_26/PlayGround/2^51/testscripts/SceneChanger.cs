@@ -13,6 +13,7 @@ public class SceneChanger : MonoBehaviour
     public void BackToMaker()
     {
         aass.PlayOneShot(buttonclicked);
+        Destroy(GameObject.FindWithTag("BGMMANAGER"));
         SceneManager.LoadScene("fken_57_dev");
     }
 }
