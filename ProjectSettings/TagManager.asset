@@ -6,6 +6,7 @@ TagManager:
   tags:
   - stopbutton
   - autoplaybutton
+  - BGMMANAGER
   layers:
   - Default
   - TransparentFX
