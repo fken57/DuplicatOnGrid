@@ -4,6 +4,7 @@ using TMPro;
 using R3;
 using System.Collections.Generic;
 using UnityEditor.Experimental.GraphView;
+using Unity.Collections;
 
 public class InventCellView : MonoBehaviour
 {
@@ -60,6 +61,8 @@ public class InventCellView : MonoBehaviour
         .Subscribe(x =>
         {
             var (type, cond, id, count) = x;
+            if(type== GridString.DAS)   _inventoryImage.transform.localScale = new UnityEngine.Vector3(1,1,1);
+            if(type== GridString.INV)   _ConditionImage.transform.localScale = new UnityEngine.Vector3(1,1,1);
 
             // 個数が 0 以下の場合は非表示
             if (count <= 0)
@@ -84,6 +87,7 @@ public class InventCellView : MonoBehaviour
 
                 // 画像を更新（範囲外なら自動で非表示になる）
                 UpdateImage(_inventoryImage, _conditionSprites, spriteIndex);
+                _inventoryImage.rectTransform.localScale = new Vector3(-1, 1, 1);
             }
             else if(type == GridString.WWW){
                 if(model.IdRp.CurrentValue>=1) _inventoryImage.sprite = _blackHole;
@@ -120,6 +124,7 @@ public class InventCellView : MonoBehaviour
             var type = model.GridStringRp.CurrentValue;
             if (type == GridString.INV)
             {
+                _ConditionImage.transform.localScale = new UnityEngine.Vector3(-1,1,1);
                 SetImageEnabled(_ConditionImage, true);
                 var spriteIndex=-1;
 

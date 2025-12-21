@@ -320,8 +320,8 @@ MonoBehaviour:
   nabula:
   - {fileID: 27403169}
   - {fileID: 1484548610}
-  planet_speed: 1
-  nabula_speed: 0.5
+  planet_speed: 0.5
+  nabula_speed: 0.05
 --- !u!1 &186196550
 GameObject:
   m_ObjectHideFlags: 0
@@ -5795,7 +5795,7 @@ MonoBehaviour:
   m_IsGlobal: 1
   priority: 0
   blendDistance: 0
-  weight: 0.5
+  weight: 0.3
   sharedProfile: {fileID: 11400000, guid: 386af40ef8d5464498a85edb1c6e2b8d, type: 2}
 --- !u!4 &1446490898
 Transform:
