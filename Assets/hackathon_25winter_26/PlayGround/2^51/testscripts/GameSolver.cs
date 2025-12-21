@@ -744,7 +744,7 @@ public class GameSolver : MonoBehaviour
         Edges.RemoveAt(Edges.Count()-1);
         World.RemoveAt(World.Count()-1);
         FieldStack.RemoveAt(FieldStack.Count()-1);
-        TestField = FieldStack.Last();
+        TestField = new Field(FieldStack.Last());
         instructionarray.step--;
         cpn.traQer.x = instructionarray.step*18f;
         Iind.MoveFromTo(-830f+instructionarray.offset_sum[instructionarray.indicatepoint[instructionarray.step]]*96f);
