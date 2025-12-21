@@ -18,7 +18,7 @@ public class ForDoorButtonData : IGridDetailData
 {
     public Vector2Int DoorButtonLocation = new Vector2Int(-1,-1);
     public int DoorButtonId;
-    public int WeightThreshold;
+    public long WeightThreshold;
     public Conditions ButtonCondition; // Enum
 
     // ★集計用のキーを作成 (IDで区別)
@@ -42,7 +42,7 @@ public class ForInventionButtonData : IGridDetailData
 {
     public Vector2Int InventionButtonLocation = new Vector2Int(-1,-1);
     public bool IsEternal;
-    public int WeightThreshold;
+    public long WeightThreshold;
     public Conditions ButtonCondition;
 
     // ★集計用のキーを作成 (重みと条件で区別)

@@ -422,7 +422,7 @@ public class DataHub : MonoBehaviour
             dict.Add(key, countToAdd);
         }
     }
-    public void RegisterItem(int x, int y, GridString type, int id, int weight, Conditions cond)//詳細なアイテムについて移動ロジックを担当する
+    public void RegisterItem(int x, int y, GridString type, int id, long weight, Conditions cond)//詳細なアイテムについて移動ロジックを担当する
     {
 
 
@@ -526,7 +526,7 @@ public class DataHub : MonoBehaviour
         
         // 詳細情報のバックアップ用変数
         int id = -1;
-        int weight =-1;
+        long weight =-1;
         Conditions cond = Conditions.None;
 
         // 2. 【アイテムを座標から取得】
