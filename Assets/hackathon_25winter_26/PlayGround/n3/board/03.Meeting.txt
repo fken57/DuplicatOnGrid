@@ -23,7 +23,7 @@ t_oka
 2
 0 0 0 0 0 0 0 0 0 0
 
-2 false 0 0
+1 false 0 0
 
 R U D
 2
