@@ -6,11 +6,11 @@ public readonly struct InventoryKey : IEquatable<InventoryKey>
 {
     public readonly GridString Type;   // 種類 (DAS, INV, etc...)
     public readonly int Id;            // ID (なければ -1)
-    public readonly int Weight;        // 重み (関係なければ -1)
+    public readonly long Weight;       // 重み (関係なければ -1)
     public readonly Conditions Condition; // ★ここがEnumになりました
 
     // コンストラクタ
-    public InventoryKey(GridString type, int id = -1, int weight = -1, Conditions condition = default)
+    public InventoryKey(GridString type, int id = -1, long weight = -1, Conditions condition = default)
     {
         Type = type;
         Id = id;

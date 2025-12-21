@@ -8,7 +8,7 @@ public class InventCellModel : MonoBehaviour
     [SerializeField] private SerializableReactiveProperty<int> _count;
     [SerializeField] private SerializableReactiveProperty<int> _id;
     [SerializeField] private SerializableReactiveProperty<GridString> _gridString;
-    [SerializeField] private SerializableReactiveProperty<int> _threshold; // 命名規則合わせ(Weight)
+    [SerializeField] private SerializableReactiveProperty<long> _threshold; // 命名規則合わせ(Weight)
     [SerializeField] private SerializableReactiveProperty<Conditions> _condition;
 
     [SerializeField] Button _button;
@@ -18,7 +18,7 @@ public class InventCellModel : MonoBehaviour
     public ReadOnlyReactiveProperty<int> CountRp => _count;
     public ReadOnlyReactiveProperty<int> IdRp => _id;
     public ReadOnlyReactiveProperty<GridString> GridStringRp => _gridString;
-    public ReadOnlyReactiveProperty<int> ThresholdRp => _threshold;
+    public ReadOnlyReactiveProperty<long> ThresholdRp => _threshold;
     public ReadOnlyReactiveProperty<Conditions> ConditionRp => _condition;
 
     // ★修正: InventoryKeyを使って全てのデータを初期化する

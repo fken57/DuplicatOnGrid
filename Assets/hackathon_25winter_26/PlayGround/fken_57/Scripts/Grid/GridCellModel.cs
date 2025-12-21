@@ -6,13 +6,13 @@ public class GridCellModel : MonoBehaviour
     // データ変数
     [SerializeField] private SerializableReactiveProperty<GridString> _gridString = new(GridString.None);
     [SerializeField] private SerializableReactiveProperty<int> _id = new(-1);
-    [SerializeField] private SerializableReactiveProperty<int> _threshold = new(-1);
+    [SerializeField] private SerializableReactiveProperty<long> _threshold = new(-1);
     [SerializeField] private SerializableReactiveProperty<Conditions> _condition = new(default);
 
     // 公開プロパティ (Viewが購読する)
     public ReadOnlyReactiveProperty<GridString> GridStringRp => _gridString;
     public ReadOnlyReactiveProperty<int> IdRp => _id;
-    public ReadOnlyReactiveProperty<int> ThresholdRp => _threshold;
+    public ReadOnlyReactiveProperty<long> ThresholdRp => _threshold;
     public ReadOnlyReactiveProperty<Conditions> ConditionRp => _condition;
 
     [SerializeField] GridCellView _gridCellView;
@@ -42,7 +42,7 @@ public class GridCellModel : MonoBehaviour
     }
 
     // 後から型だけ変える場合（インベントリから置いたとき用）
-    public void SetAllData(GridString type, int id, int weight, Conditions condition)
+    public void SetAllData(GridString type, int id, long weight, Conditions condition)
     {
         _gridString.Value = type;
         _id.Value = id;

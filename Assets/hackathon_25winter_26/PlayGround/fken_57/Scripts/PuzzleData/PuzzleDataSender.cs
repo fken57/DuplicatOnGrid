@@ -294,17 +294,11 @@ public class PuzzleDataSender : ScriptableObject
             for (int i = 0; i < doorButtonCount; i++)
             {
                 string line = RequireLine(input, $"db[{i}]");
-                if (!TryParseIntList(line, 5, out var nums))
+                if (!TryParseIntIntIntIntLong(line, out int id, out int r, out int c, out int cond, out long lower))
                 {
                     Debug.LogError($"PuzzleDataSender: db の形式が不正です。期待: 'id r c condition lowerlimit' line='{line}'");
                     return false;
                 }
-
-                int id = nums[0];
-                int r = nums[1];
-                int c = nums[2];
-                int cond = nums[3];
-                int lower = nums[4];
 
                 var data = new ForDoorButtonData
                 {
@@ -364,17 +358,13 @@ public class PuzzleDataSender : ScriptableObject
             for (int i = 0; i < inventionButtonCount; i++)
             {
                 string line = RequireLine(input, $"ib[{i}]");
-                if (!TryParseIntList(line, 5, out var nums))
+                if (!TryParseIntIntIntIntLong(line, out int _id, out int r, out int c, out int cond, out long lower))
                 {
                     Debug.LogError($"PuzzleDataSender: ib の形式が不正です。期待: 'id r c condition lowerlimit' line='{line}'");
                     return false;
                 }
 
                 // 仕様: id は入力に存在するが現在のデータ構造では保持しない（INVは重量と条件でキーを区別）
-                int r = nums[1];
-                int c = nums[2];
-                int cond = nums[3];
-                int lower = nums[4];
 
                 var data = new ForInventionButtonData
                 {
@@ -704,6 +694,22 @@ public class PuzzleDataSender : ScriptableObject
             }
         }
         return true;
+    }
+
+    private static bool TryParseIntIntIntIntLong(string line, out int a, out int b, out int c, out int d, out long e)
+    {
+        a = b = c = d = 0;
+        e = 0;
+        string[] tokens = line.Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries);
+        if (tokens.Length != 5)
+        {
+            return false;
+        }
+        return int.TryParse(tokens[0], out a)
+               && int.TryParse(tokens[1], out b)
+               && int.TryParse(tokens[2], out c)
+               && int.TryParse(tokens[3], out d)
+               && long.TryParse(tokens[4], out e);
     }
 
     private static bool TryReadNIntegers(like_standard_input input, int n, out int[] values)
