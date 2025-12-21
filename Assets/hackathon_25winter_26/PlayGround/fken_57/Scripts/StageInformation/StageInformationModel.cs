@@ -1,5 +1,5 @@
 using R3;
-using UnityEditor.SceneManagement;
+
 using UnityEngine;
 
 public class StageInformationModel : MonoBehaviour
