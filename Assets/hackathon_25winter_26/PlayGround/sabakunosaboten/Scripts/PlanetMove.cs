@@ -37,6 +37,7 @@ public class PlanetMove : MonoBehaviour
             {
                 planetMovePosition[i] = moveRandomPosition();
             }
+            planetMovePosition[i].z = 90;
             planet[i].transform.position = Vector3.MoveTowards(planet[i].transform.position, planetMovePosition[i], planet_speed *     Time.deltaTime);
         }
         for(int i = 0; i < nabula.Length; i++)
@@ -45,6 +46,7 @@ public class PlanetMove : MonoBehaviour
             {
                 nabulaMovePosition[i] = moveRandomPosition();
             }
+            nabulaMovePosition[i].z = 7120;
             nabula[i].transform.position = Vector3.MoveTowards(nabula[i].transform.position, nabulaMovePosition[i], nabula_speed *     Time.deltaTime);
         }
     }

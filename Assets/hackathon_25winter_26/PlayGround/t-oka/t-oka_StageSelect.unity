@@ -625,8 +625,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 149829998}
   m_HandleRect: {fileID: 149829997}
   m_Direction: 2
-  m_Value: 1
-  m_Size: 1
+  m_Value: 0
+  m_Size: 0.5
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -1249,7 +1249,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ee3bee8bbf345487f89dc28708eae8a8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  StageSize: 193
+  StageSize: 39
   contentTransform: {fileID: 925519780}
   presentID: {fileID: 7898860651266171820, guid: af4dd0bf287264a77ab9955dacadb21b, type: 3}
 --- !u!1 &926064951
