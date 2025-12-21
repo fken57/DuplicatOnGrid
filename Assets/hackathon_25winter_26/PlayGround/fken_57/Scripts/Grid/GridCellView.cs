@@ -19,6 +19,8 @@ public class GridCellView : MonoBehaviour
     [SerializeField] private List<Sprite> _conditionSprites;
     [SerializeField] private ForbiddenArea _forbiddenArea;
 
+    [SerializeField] private List<Sprite> _doorSprites;
+
     private readonly CompositeDisposable _disposables = new();
 
     public void SetUP(GridCellModel model)
@@ -54,6 +56,9 @@ public class GridCellView : MonoBehaviour
 
     private void UpdateView(GridString type, int id, long weight, Conditions cond)
     {
+
+        if (_inventoryImage != null) _inventoryImage.rectTransform.localScale = Vector3.one;
+        if (_conditionImage != null) _conditionImage.rectTransform.localScale = Vector3.one;
         // A. ボタンの有効化判定
         _button.interactable = (type == GridString.NAN);
 
@@ -64,11 +69,16 @@ public class GridCellView : MonoBehaviour
             int spriteIndex = (cond == Conditions.MoreAndEqual) ? id + 2 : id - 1;
             LogSpriteAccess("_inventoryImage (DAS)", _conditionSprites, spriteIndex);
             UpdateImage(_inventoryImage, _conditionSprites, spriteIndex);
+            _inventoryImage.rectTransform.localScale = new Vector3(-1, 1, 1);
         }
         else if(type == GridString.WWW)
         {
             if(id >= 1) _inventoryImage.sprite = _blackHole;
             if(id <= -1) _inventoryImage.sprite =_whiteHole;
+        }
+        else if(type == GridString.DDD)
+        {
+            UpdateImage(_inventoryImage,_doorSprites,id);
         }
         else
         {
@@ -85,6 +95,7 @@ public class GridCellView : MonoBehaviour
             // IDによるオフセット（必要なら加算）
             LogSpriteAccess("_conditionImage (INV)", _conditionSprites, condIndex);
             UpdateImage(_conditionImage, _conditionSprites, condIndex);
+            _conditionImage.rectTransform.localScale = new Vector3(-1, 1, 1);
         }
         else
         {

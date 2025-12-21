@@ -185,13 +185,18 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 7d9c77dc76ce7ab44b1ca01196f53d6a, type: 3}
   - {fileID: -1314923570169941335, guid: e8b33f586f5541e4aaa4be3579be603b, type: 3}
   _conditionSprites:
-  - {fileID: -7691142293713329551, guid: a129d2001d97af54790ca96b46b1b299, type: 3}
   - {fileID: 8319640730391677086, guid: 282201df533b3194490d202a94afc1a1, type: 3}
+  - {fileID: -7691142293713329551, guid: a129d2001d97af54790ca96b46b1b299, type: 3}
   - {fileID: -2302164404731083789, guid: 3e3cec7ad2f7f67448bfde353a35b939, type: 3}
-  - {fileID: 1959769143204201564, guid: ae83a2043dfcaec41bc4675829afa151, type: 3}
   - {fileID: -495274230944083714, guid: a55fc4de5a233094a810ce33803ee185, type: 3}
+  - {fileID: 1959769143204201564, guid: ae83a2043dfcaec41bc4675829afa151, type: 3}
   - {fileID: -2130152445020065330, guid: 75f8246099d08444d9fa4334d237a3e8, type: 3}
   _forbiddenArea: {fileID: 3254178865001714693}
+  _doorSprites:
+  - {fileID: -7731415796011820656, guid: 9d6a71720a8d43340a0b00a77f6a8d3f, type: 3}
+  - {fileID: 4006551286565287207, guid: e91187abe924e4444860010782e0f00a, type: 3}
+  - {fileID: 485995943559862903, guid: a17b49c2f9241f74aad13d763bc3e38e, type: 3}
+  - {fileID: -7731415796011820656, guid: 9d6a71720a8d43340a0b00a77f6a8d3f, type: 3}
 --- !u!114 &3254178865001714693
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -271,8 +276,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: New Text
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: b074ed87a878f934194b531373089c32, type: 2}
-  m_sharedMaterial: {fileID: -4881148955790720211, guid: b074ed87a878f934194b531373089c32, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 5cd312473cc6e9d41b20ce894489def5, type: 2}
+  m_sharedMaterial: {fileID: 3199943812406577625, guid: 5cd312473cc6e9d41b20ce894489def5, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -296,13 +301,13 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 50
+  m_fontSizeBase: 50
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535

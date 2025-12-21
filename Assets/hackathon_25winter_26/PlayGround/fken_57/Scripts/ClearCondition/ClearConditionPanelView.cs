@@ -69,6 +69,7 @@ public class ClearConditionPanelView : MonoBehaviour
                 {
                     _thresholdImage.enabled = true;
                     _thresholdImage.sprite = conditionSprites[(int)condition];
+                    _thresholdImage.transform.localScale = new Vector3(-1,1,1);
                 }
                 else
                 {
@@ -77,7 +78,8 @@ public class ClearConditionPanelView : MonoBehaviour
             }
             else
             {
-                _thresholdImage.enabled = false;                    
+                _thresholdImage.enabled = false;
+                _thresholdImage.transform.localScale = new Vector3(1,1,1);                    
             }
         });
     }
