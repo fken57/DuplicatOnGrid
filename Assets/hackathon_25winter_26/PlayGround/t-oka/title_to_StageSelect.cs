@@ -1,6 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -25,6 +23,7 @@ public class title_to_StageSelect : MonoBehaviour
     }
     IEnumerator mts()
     {
+        aass.Stop();
         aass.PlayOneShot(movetostage);
         fadeintransform.transform.position = new Vector3(0,0,-5f);
         for (int i = 0; i < 100; i++)
