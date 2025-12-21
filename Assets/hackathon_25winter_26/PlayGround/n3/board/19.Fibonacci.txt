@@ -27,6 +27,6 @@ fken_57
 
 2 false 1 1
 
-DinfRinfUinfLinf
+Dinf Rinf Uinf Linf
 1
 0 3 1000000
