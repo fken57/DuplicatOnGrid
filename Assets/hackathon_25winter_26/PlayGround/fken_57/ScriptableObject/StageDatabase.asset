@@ -48,11 +48,10 @@ MonoBehaviour:
   - {fileID: 4900000, guid: 35598b49cccee214d8cbcd1227b859a8, type: 3}
   - {fileID: 4900000, guid: 48179c3f4ef543545ab06f22f0c1c6f1, type: 3}
   - {fileID: 4900000, guid: 4ce11d21b984f05419038bb3e908c078, type: 3}
-  - {fileID: 4900000, guid: 1c44264affc0fc54f8fc6d83017f0833, type: 3}
   - {fileID: 4900000, guid: f3e838861451656408f647a36d9fa16e, type: 3}
   - {fileID: 4900000, guid: 9436ad03ba23efd48bd48ad5243cb821, type: 3}
   - {fileID: 4900000, guid: 037323806de8d154fa5b908a34b6f105, type: 3}
   - {fileID: 4900000, guid: 5b5fe446049939c4baf4b83c2441ba96, type: 3}
   - {fileID: 4900000, guid: 4f988fe692812d545b3ffe32c95bc871, type: 3}
   - {fileID: 4900000, guid: 8387b214e5468b14b8207033a5dcef2e, type: 3}
-  _currentLevelIndex: 5
+  _currentLevelIndex: 32
