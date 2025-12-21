@@ -3,7 +3,6 @@ using R3;
 using Unity.VisualScripting;
 using UnityEngine.UI;
 using System;
-using UnityEditor.SearchService;
 using UnityEngine.SceneManagement;
 
 public class PuzzleDataButton : MonoBehaviour

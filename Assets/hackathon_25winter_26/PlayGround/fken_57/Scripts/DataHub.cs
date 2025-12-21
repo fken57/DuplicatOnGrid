@@ -1,11 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
-using System;
-using UnityEngine.Video;
-using Unity.VisualScripting.Dependencies.NCalc; // Array.Copyを使うために必要
+using System;// Array.Copyを使うために必要
 using System.Linq;
 using System.Text;
-using Unity.VisualScripting;
 
 public class DataHub : MonoBehaviour
 {
