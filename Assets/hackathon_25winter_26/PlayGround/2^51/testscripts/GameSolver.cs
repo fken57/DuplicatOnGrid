@@ -815,7 +815,7 @@ public class GameSolver : MonoBehaviour
         bool infinity_generated = false;
 
         //∞っぽい演出を入れる
-        for (int q = 0; q < 20; q++){
+        for (int q = 0; q < 10; q++){
             temp.Item1.Clear();temp.Item2.Clear();//使用済みの配列は初期化
             bool all_finished = true;
             var tempchild = new List<TextMeshPro>();
@@ -867,6 +867,15 @@ public class GameSolver : MonoBehaviour
 
 
 
+        var used = new List<List<List<bool>>>();//BFS用の配列
+        for (int i = 0; i <= 10; i++)
+        {
+            used.Add(new List<List<bool>>());
+            for (int j = 0; j <= 10; j++)
+            {
+                used[i].Add(new List<bool>{false,false});
+            }
+        }
         //最終的な結果を表示する。
         for (int i = 0; i < V.Count(); i++){
             if (finished[i]){
@@ -881,9 +890,6 @@ public class GameSolver : MonoBehaviour
                 continue;
             }
 
-            for (int q = 1; q <= 90; q++){
-                V[i].UpdatePlayerPostion(instructiontype, q == 0, ref TestField, true);
-            }
 
 
             foreach (var oldplayer in V[i].playerobjects){
@@ -891,33 +897,165 @@ public class GameSolver : MonoBehaviour
             }
             V[i].playerobjects.Clear();
 
-            var temp4 = new SortedDictionary<List<int>, infint>(new ListComparer());
-            foreach (var player in V[i].players){
+            var temp4 = new SortedDictionary<List<int>, infint>(new ListComparer());//次のターンにおけるプレイヤーの集合
+
+            Queue<List<int>> Q = new Queue<List<int>>();
+            foreach (var player in V[i].players)
+            {
+                if (TestField.grid[player.Key[0]][player.Key[1]][0] == 'B')
+                {
+                    Q.Enqueue(player.Key);
+                    used[player.Key[0]][player.Key[1]][player.Key[2] == 1 ? 1 : 0] = true;
+                }
+            }
+
+            while (Q.Count() > 0)
+            {
+                var now = Q.Dequeue();
+                if (TestField.grid[now[0]][now[1]][0] == 'B')//分裂マス上にいるなら
+                {
+                    var temp7 = int.Parse(TestField.grid[now[0]][now[1]].Substring(1));
+                    var directions = new List<List<int>>();
+                    if (temp7 == 0) directions.Add(new List<int> { 0, 1 });//右
+                    if (temp7 == 1) directions.Add(new List<int> { 1, 0 });//下
+                    if (temp7 == 2) directions.Add(new List<int> { 0, -1 });//左
+                    if (temp7 == 3) directions.Add(new List<int> { -1, 0 });//上
+                    if (temp7 == 4)
+                    {
+                        directions.Add(new List<int> { 0, 1 });//右
+                        directions.Add(new List<int> { 1, 0 });//下
+                    }
+                    if (temp7 == 5)
+                    {
+                        directions.Add(new List<int> { 0, 1 });//右
+                        directions.Add(new List<int> { 0, -1 });//左
+                    }
+                    if (temp7 == 6)
+                    {
+                        directions.Add(new List<int> { 0, 1 });//右
+                        directions.Add(new List<int> { -1, 0 });//上
+                    }
+                    if (temp7 == 7)
+                    {
+                        directions.Add(new List<int> { 1, 0 });//下
+                        directions.Add(new List<int> { 0, -1 });//左
+                    }
+                    if (temp7 == 8)
+                    {
+                        directions.Add(new List<int> { 1, 0 });//下
+                        directions.Add(new List<int> { -1, 0 });//上
+                    }
+                    if (temp7 == 9)
+                    {
+                        directions.Add(new List<int> { 0, -1 });//左
+                        directions.Add(new List<int> { -1, 0 });//上
+                    }
+
+                    foreach (var dir in directions)
+                    {
+                        var newpos = new List<int> { now[0] + dir[0], now[1] + dir[1], now[2] };
+                        if (!used[newpos[0]][newpos[1]][newpos[2] == 1 ? 1 : 0])
+                        {
+                            Q.Enqueue(newpos);
+                            used[newpos[0]][newpos[1]][newpos[2] == 1 ? 1 : 0] = true;
+                        }
+                    }
+                }
+                else if (TestField.grid[now[0]][now[1]][0] == 'W')
+                {
+                    var warppos = new List<int>();
+                    foreach (var teleporter in TestField.teleporters)
+                    {
+                        if (teleporter.telpos[0] == now[0] && teleporter.telpos[1] == now[1])
+                        {
+                            warppos = teleporter.dest.ToList();
+                            warppos.Add(now[2]);
+                            break;
+                        }
+                    }
+                    if (!used[warppos[0]][warppos[1]][warppos[2] == 1 ? 1 : 0])
+                    {
+                        Q.Enqueue(warppos);
+                        used[warppos[0]][warppos[1]][warppos[2] == 1 ? 1 : 0] = true;
+                    }
+                }
+            }
+
+
+            foreach (var player in V[i].players)
+            {
                 //分裂マスやワープマス上に残っているプレイヤーは消す。
-                if (TestField.grid[player.Key[0]][player.Key[1]][0] == 'B'){
+                if (TestField.grid[player.Key[0]][player.Key[1]][0] == 'B' || TestField.grid[player.Key[0]][player.Key[1]][0] == 'W')
+                {
                     continue;
                 }
-                if (TestField.grid[player.Key[0]][player.Key[1]][0] == 'W'){
-                    continue;
-                }
-                else{
-                    if (!temp4.ContainsKey(player.Key)){
+                if (!used[player.Key[0]][player.Key[1]][player.Key[2] == 1 ? 1 : 0])
+                {
+                    if (!temp4.ContainsKey(player.Key))
+                    {
                         temp4[player.Key] = new infint(0);
                     }
-                    temp4[player.Key] += (player.Value.isinf || player.Value.val > 10) ? new infint(0,true) : player.Value*V[i].stackcount;
+                    temp4[player.Key] += player.Value;
                     var temppos = player.Key.ToList();
                     temppos.RemoveAt(2);
-                    if (!nextplayerspositiondict.ContainsKey(temppos)){
+                    if (!nextplayerspositiondict.ContainsKey(temppos))
+                    {
                         nextplayerspositiondict[temppos] = new infint(0);
                     }
-                    nextplayerspositiondict[temppos] += (player.Value.isinf || player.Value.val > 10) ? new infint(0,true) : player.Value*V[i].stackcount;
-                    V[i].DisplayNumber((player.Value.isinf || player.Value.val > 10) ? new infint(0,true) : player.Value*V[i].stackcount, ref V[i].fieldobject, player.Key[1]-5, -player.Key[0]+5);//数字を表示
+                    nextplayerspositiondict[temppos] += player.Value * V[i].stackcount;
+                    V[i].DisplayNumber(player.Value, ref V[i].fieldobject, player.Key[1]-5, -player.Key[0]+5);//数字を表示
+                    var currp = Instantiate(playerPrefab, V[i].fieldobject.transform);
+                    currp.transform.localPosition = new Vector3(player.Key[1] - 5, -player.Key[0] + 5, -0.5f);
+                    V[i].playerobjects.Add(currp);
+                }
+                else
+                {
+                    temp4[player.Key] = new infint(0,true);
+                    V[i].DisplayNumber(new infint(0,true), ref V[i].fieldobject, player.Key[1]-5, -player.Key[0]+5);//数字を表示
                     var currp = Instantiate(playerPrefab, V[i].fieldobject.transform);
                     currp.transform.localPosition = new Vector3(player.Key[1] - 5, -player.Key[0] + 5, -0.5f);
                     V[i].playerobjects.Add(currp);
                 }
             }
             V[i].players = temp4;
+
+            //usedを初期化
+            for (int a = 0; a <= 10; a++)
+            {
+                for (int b = 0; b <= 10; b++)
+                {
+                    used[a][b][0] = false;
+                    used[a][b][1] = false;
+                }
+            }
+
+                
+
+
+                //分裂マスやワープマス上に残っているプレイヤーは消す。
+                //if (TestField.grid[player.Key[0]][player.Key[1]][0] == 'B'){
+                //    continue;
+                //}
+                //if (TestField.grid[player.Key[0]][player.Key[1]][0] == 'W'){
+                //    continue;
+                //}
+                //else{
+                //    if (!temp4.ContainsKey(player.Key)){
+                //        temp4[player.Key] = new infint(0);
+                //    }
+                //    temp4[player.Key] += (player.Value.isinf || player.Value.val > 10) ? new infint(0,true) : player.Value*V[i].stackcount;
+                //    var temppos = player.Key.ToList();
+                //    temppos.RemoveAt(2);
+                //    if (!nextplayerspositiondict.ContainsKey(temppos)){
+                //        nextplayerspositiondict[temppos] = new infint(0);
+                //    }
+                //    nextplayerspositiondict[temppos] += (player.Value.isinf || player.Value.val > 10) ? new infint(0,true) : player.Value*V[i].stackcount;
+                //    V[i].DisplayNumber((player.Value.isinf || player.Value.val > 10) ? new infint(0,true) : player.Value*V[i].stackcount, ref V[i].fieldobject, player.Key[1]-5, -player.Key[0]+5);//数字を表示
+                //    var currp = Instantiate(playerPrefab, V[i].fieldobject.transform);
+                //    currp.transform.localPosition = new Vector3(player.Key[1] - 5, -player.Key[0] + 5, -0.5f);
+                //    V[i].playerobjects.Add(currp);
+                //}
+                //V[i].players = temp4;
         }
 
         //ドアを開け、反転ボタンを押す
@@ -989,6 +1127,7 @@ public class GameSolver : MonoBehaviour
                 nextplayersdict[player.Key] += player.Value*V[i].stackcount;
             }
         }
+
 
         if (door_opened) aass.PlayOneShot(soundeffects[3]);//ドアが開いたなら音を鳴らす
         yield return new WaitForSeconds(0.5f/speed);
