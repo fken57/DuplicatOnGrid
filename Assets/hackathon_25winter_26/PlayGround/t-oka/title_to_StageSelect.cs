@@ -25,6 +25,7 @@ public class title_to_StageSelect : MonoBehaviour
     {
         aass.Stop();
         aass.PlayOneShot(movetostage);
+        GetComponent<Button>().enabled = false;
         fadeintransform.transform.position = new Vector3(0,0,-5f);
         for (int i = 0; i <= 100; i++)
         {
