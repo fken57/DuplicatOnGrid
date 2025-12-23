@@ -16,6 +16,9 @@ public class PuzzleDataSender : ScriptableObject
     [SerializeField] int _currentLevelIndex = 0;
     public Action OnStageSelected;
 
+    public string customstagedata;
+    public bool customstage = false;
+
     private int _cachedIndex = -1;
     private TextAsset _cachedTextAsset;
     private PuzzleLevelData _cachedLevelData;
@@ -39,6 +42,21 @@ public class PuzzleDataSender : ScriptableObject
 
     public PuzzleLevelData GetCurrentLevelData()
     {
+        if (customstage){
+            PuzzleLevelData built = ScriptableObject.CreateInstance<PuzzleLevelData>();
+            built.authorName = AuthorIcon.None;
+            EnsureDefaultGrid(built);
+
+            bool applied = TryApplyTextToLevelData(customstagedata, built);
+            if (!applied)
+            {
+                Debug.LogWarning($"PuzzleDataSender: txtのパースに失敗したためデフォルト盤面を使用します (カスタムステージ)");
+                return null;
+            }
+            _cachedLevelData = built;
+            return built;
+        }
+
         if (IsUsingTextAssets())
         {
             return GetOrBuildFromTextAsset(_currentLevelIndex);
@@ -183,6 +201,8 @@ public class PuzzleDataSender : ScriptableObject
         _cachedLevelData = built;
         return built;
     }
+
+    
 
     private static void EnsureDefaultGrid(PuzzleLevelData data)
     {
