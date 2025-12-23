@@ -776,13 +776,12 @@ public class GameSolver : MonoBehaviour
 
         
 
-        //40ステップを愚直にシミュレーション
-        float duration = 0.02f/speed;
+        //32ステップを愚直にシミュレーション
+        float duration = 0.01f/speed;
         var temp = (new List<GameObject>(), new List<Vector3>());
-        for (int q = 0; q < 40-(int)speed; q++){
+        for (int q = 0; q < 32; q++){
             temp.Item1.Clear();temp.Item2.Clear();//使用済みの配列は初期化
             bool all_finished = true;
-            var nextplayers = new SortedDictionary<List<int>, infint>(new ListComparer());//プレイヤーの座標のみを考慮してまとめる。
             for(int i = 0; i < V.Count(); i++){
                 if (finished[i]){continue;}
                 var temp2 = V[i].UpdatePlayerPostion(instructiontype, q == 0, ref TestField);
@@ -793,13 +792,6 @@ public class GameSolver : MonoBehaviour
                 all_finished &= finished[i];
                 foreach (var obj in temp2.Item1){temp.Item1.Add(obj);}
                 foreach (var vec in temp2.Item2){temp.Item2.Add(vec);}
-                foreach (var nexp in V[i].players){
-                    var nexppos = new List<int>{nexp.Key[0], nexp.Key[1]};
-                    if (!nextplayers.ContainsKey(nexppos)){
-                        nextplayers[nexppos] = new infint(0);
-                    }
-                    nextplayers[nexppos] += nexp.Value*V[i].stackcount;
-                }
             }
 
             if (all_finished){break;}
@@ -808,7 +800,7 @@ public class GameSolver : MonoBehaviour
 
             aass.PlayOneShot(soundeffects[6]);
 
-            for (int j = 0; j <= 20-speed; j++){
+            for (int j = 0; j < 20-speed; j++){
                 for (int k = 0; k < temp.Item1.Count(); k++){
                     var RelativeVector = temp.Item2[k] - temp.Item1[k].transform.localPosition;
                     temp.Item1[k].transform.localPosition += RelativeVector*0.3f;
@@ -823,7 +815,7 @@ public class GameSolver : MonoBehaviour
         bool infinity_generated = false;
 
         //∞っぽい演出を入れる
-        for (int q = 0; q < 30; q++){
+        for (int q = 0; q < 20; q++){
             temp.Item1.Clear();temp.Item2.Clear();//使用済みの配列は初期化
             bool all_finished = true;
             var tempchild = new List<TextMeshPro>();
@@ -831,7 +823,7 @@ public class GameSolver : MonoBehaviour
                 all_finished &= finished[i];
                 if (finished[i]){continue;}
                 infinity_generated = true;
-                var temp2 = V[i].UpdatePlayerPostion(instructiontype, q == 0, ref TestField);
+                var temp2 = V[i].UpdatePlayerPostion(instructiontype, false, ref TestField);
                 if (temp2.Item1.Count() == 0){
                     finished[i] = true;
                     continue;
@@ -889,7 +881,7 @@ public class GameSolver : MonoBehaviour
                 continue;
             }
 
-            for (int q = 1; q <= 80; q++){
+            for (int q = 1; q <= 90; q++){
                 V[i].UpdatePlayerPostion(instructiontype, q == 0, ref TestField, true);
             }
 
@@ -1059,8 +1051,8 @@ public class GameSolver : MonoBehaviour
         else{aass.PlayOneShot(soundeffects[4]);}
         cpn.traQer.x = (instructionarray.step+1)*18f;
         //フィールドを移動する。
-        for (int i = 1; i <= 100/speed; i++){
-            float t = (float)((0.5+0.5*Mathf.Sign(50f/speed+0.5f-i))*0.5f*Mathf.Pow(speed*2*i/100.0f, 2) + (0.5+0.5*Mathf.Sign(i-0.5f-50f/speed))*(1.0f-0.5f*Mathf.Pow(2-speed*2*i/100.0f, 2)));
+        for (int i = 1; i <= 50/speed; i++){
+            float t = (float)((0.5+0.5*Mathf.Sign(25f/speed+0.5f-i))*0.5f*Mathf.Pow(speed*2*i/50.0f, 2) + (0.5+0.5*Mathf.Sign(i-0.5f-25f/speed))*(1.0f-0.5f*Mathf.Pow(2-speed*2*i/50.0f, 2)));
             for (int j = 0; j < fielddestination.Count(); j++){
                 movingfield[j].position = (1.0f-t)*fielddestination[j].Item1 + t*fielddestination[j].Item2;
             }
@@ -1075,7 +1067,7 @@ public class GameSolver : MonoBehaviour
         var Edgetransform = new List<Transform>();
         var EdgeMaxLength = new List<float>();
         Edges.Add(new List<GameObject>());
-        for (int i = 0; i <= 50/speed; i++){
+        for (int i = 0; i <= 25/speed; i++){
             if (i == 0){
                 for (int j = 0; j < fielddestination.Count(); j++){
                     var tempedge = Instantiate(edgeobject, fielddestination[j].Item1, Quaternion.Euler(0,0, 180/Mathf.PI*Mathf.Atan2(fielddestination[j].Item2.y-fielddestination[j].Item1.y, fielddestination[j].Item2.x-fielddestination[j].Item1.x)));
@@ -1085,7 +1077,7 @@ public class GameSolver : MonoBehaviour
                 }
                 continue;
             }
-            float t = (float)((0.5+0.5*Mathf.Sign(25f/speed+0.5f-i))*0.5f*Mathf.Pow(speed*2*i/50.0f, 2) + (0.5+0.5*Mathf.Sign(i-0.5f-25f/speed))*(1.0f-0.5f*Mathf.Pow(2-speed*2*i/50.0f, 2)));
+            float t = (float)((0.5+0.5*Mathf.Sign(12.5f/speed-i))*0.5f*Mathf.Pow(speed*2*i/25.0f, 2) + (0.5+0.5*Mathf.Sign(i-12.5f/speed))*(1.0f-0.5f*Mathf.Pow(2-speed*2*i/25.0f, 2)));
             for (int j = 0; j < fielddestination.Count(); j++){
                 Edgetransform[j].position = (1.0f-0.5f*t)*fielddestination[j].Item1 + 0.5f*t*fielddestination[j].Item2;
                 Edgetransform[j].localScale = new Vector3(t*EdgeMaxLength[j], 0.25f, 0.25f);
