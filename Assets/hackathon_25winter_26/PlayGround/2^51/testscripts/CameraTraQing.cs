@@ -5,16 +5,16 @@ public class CameraTraQing : MonoBehaviour
 {
     public CameraPan cpn;
 
-    private Toggle tg;
+    private Toggle tg1;
 
     void Start()
     {
-        tg = GetComponent<Toggle>();
+        tg1 = GetComponent<Toggle>();
     }
 
     void Update()
     {
-        cpn.cameratraQing = tg.isOn;
+        cpn.cameratraQing = tg1.isOn;
     }
 
 }

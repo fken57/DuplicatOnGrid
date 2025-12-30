@@ -52,7 +52,7 @@ public class ForbiddenArea : MonoBehaviour
                 return false;
             }
         }
-        if(_runtimeGridString == GridString.BUR || _runtimeGridString == GridString.BRR || _runtimeGridString == GridString.BUR || _runtimeGridString == GridString.BRD)
+        if(_runtimeGridString == GridString.BUR || _runtimeGridString == GridString.BRR || _runtimeGridString == GridString.BRL || _runtimeGridString == GridString.BRD)
         {
             var modifiedPos = new Vector2Int(pos.x +1, pos.y);
             var modifiedPosX = modifiedPos.x;

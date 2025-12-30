@@ -5,13 +5,13 @@ using UnityEngine.UIElements;
 
 public class buttonsound_judge : MonoBehaviour
 {
-    AudioSource audio;
+    AudioSource audioo;
     public AudioClip clicksound;
 
     public string nextscene;
     void Start()
     {
-        audio = GetComponent<AudioSource>();
+        audioo = GetComponent<AudioSource>();
     }
 
     public void click()
@@ -21,7 +21,7 @@ public class buttonsound_judge : MonoBehaviour
 
     IEnumerator sound_delay()
     {
-        audio.PlayOneShot(clicksound);
+        audioo.PlayOneShot(clicksound);
         yield return new WaitForSeconds(0.3f);
         if (nextscene == "none"){yield break;}
         Destroy(GameObject.FindWithTag("BGMMANAGER"));

@@ -634,6 +634,7 @@ public class GameSolver : MonoBehaviour
     Field TestField;//フィールド情報を管理する構造体。
     InstructionArray instructionarray;//操作列を管理する構造体
 
+
     public bool judgegoal(ref (int,bool,long,long) gc, ref SortedDictionary<List<int>, infint> playerspos, ref SortedDictionary<List<int>, infint> playersposanddir){
         if (gc.Item1 == 0){
             return playersposanddir.Count() == 1;
@@ -671,6 +672,7 @@ public class GameSolver : MonoBehaviour
         int W = 9;
 
 
+
         TestField = new Field(H,W);
 
         aass = GetComponent<AudioSource>();
@@ -698,6 +700,7 @@ public class GameSolver : MonoBehaviour
             World[0].Add(new DisplayedField(ref TestField, new List<float>{0f,yposoffset}, stagePrefab, playerPrefab, ip, numberdisplayprefab, worldstackdisplayer, ref textures, new infint(1)));
             yposoffset += 11f;
         }
+        cpn.camerasize = 1f+0.75f*(9+11*(players_init.Count()-1));
 
             
         Edges.Add(new List<GameObject>());//辺の0番目を空配列にしておく
@@ -746,6 +749,7 @@ public class GameSolver : MonoBehaviour
         TestField = new Field(FieldStack.Last());
         instructionarray.step--;
         cpn.traQer.x = instructionarray.step*18f;
+        cpn.camerasize = 1f+0.75f*(9+11*(World.Last().Count()-1));
         Iind.MoveFromTo(-830f+instructionarray.offset_sum[instructionarray.indicatepoint[instructionarray.step]]*96f);
     }
     public void ForceStop(){
@@ -1011,6 +1015,9 @@ public class GameSolver : MonoBehaviour
                 else
                 {
                     temp4[player.Key] = new infint(0,true);
+                    var temppos = player.Key.ToList();
+                    temppos.RemoveAt(2);
+                    nextplayerspositiondict[temppos] = new infint(0, true);
                     V[i].DisplayNumber(new infint(0,true), ref V[i].fieldobject, player.Key[1]-5, -player.Key[0]+5);//数字を表示
                     var currp = Instantiate(playerPrefab, V[i].fieldobject.transform);
                     currp.transform.localPosition = new Vector3(player.Key[1] - 5, -player.Key[0] + 5, -0.5f);
@@ -1188,13 +1195,18 @@ public class GameSolver : MonoBehaviour
 
         if (infinity_generated){aass.PlayOneShot(soundeffects[7]);}
         else{aass.PlayOneShot(soundeffects[4]);}
-        cpn.traQer.x = (instructionarray.step+1)*18f;
+
+        float camerasize_now = cpn.cam.orthographicSize;
+        float camerasize_target = 1f+0.75f*(9+11*(nextplayerslist.Count()-1));
+
         //フィールドを移動する。
         for (int i = 1; i <= 50/speed; i++){
             float t = (float)((0.5+0.5*Mathf.Sign(25f/speed+0.5f-i))*0.5f*Mathf.Pow(speed*2*i/50.0f, 2) + (0.5+0.5*Mathf.Sign(i-0.5f-25f/speed))*(1.0f-0.5f*Mathf.Pow(2-speed*2*i/50.0f, 2)));
             for (int j = 0; j < fielddestination.Count(); j++){
                 movingfield[j].position = (1.0f-t)*fielddestination[j].Item1 + t*fielddestination[j].Item2;
             }
+            cpn.traQer.x = 18f*(instructionarray.step+t);
+            cpn.camerasize = (1-t)*camerasize_now + t*camerasize_target;
             yield return new WaitForSeconds(0.005f/speed);
         }
 
@@ -1206,7 +1218,7 @@ public class GameSolver : MonoBehaviour
         var Edgetransform = new List<Transform>();
         var EdgeMaxLength = new List<float>();
         Edges.Add(new List<GameObject>());
-        for (int i = 0; i <= 25/speed; i++){
+        for (int i = 0; i <= 30f/speed; i++){
             if (i == 0){
                 for (int j = 0; j < fielddestination.Count(); j++){
                     var tempedge = Instantiate(edgeobject, fielddestination[j].Item1, Quaternion.Euler(0,0, 180/Mathf.PI*Mathf.Atan2(fielddestination[j].Item2.y-fielddestination[j].Item1.y, fielddestination[j].Item2.x-fielddestination[j].Item1.x)));
@@ -1216,7 +1228,7 @@ public class GameSolver : MonoBehaviour
                 }
                 continue;
             }
-            float t = (float)((0.5+0.5*Mathf.Sign(12.5f/speed-i))*0.5f*Mathf.Pow(speed*2*i/25.0f, 2) + (0.5+0.5*Mathf.Sign(i-12.5f/speed))*(1.0f-0.5f*Mathf.Pow(2-speed*2*i/25.0f, 2)));
+            float t = (float)((0.5+0.5*Mathf.Sign(15f/speed-i))*0.5f*Mathf.Pow(speed*2*i/30.0f, 2) + (0.5+0.5*Mathf.Sign(i-15f/speed))*(1.0f-0.5f*Mathf.Pow(2-speed*2*i/30.0f, 2)));
             for (int j = 0; j < fielddestination.Count(); j++){
                 Edgetransform[j].position = (1.0f-0.5f*t)*fielddestination[j].Item1 + 0.5f*t*fielddestination[j].Item2;
                 Edgetransform[j].localScale = new Vector3(t*EdgeMaxLength[j], 0.25f, 0.25f);

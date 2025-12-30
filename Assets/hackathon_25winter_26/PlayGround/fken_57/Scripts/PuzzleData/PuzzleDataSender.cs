@@ -13,7 +13,7 @@ public class PuzzleDataSender : ScriptableObject
     [Tooltip("txtから読み込む方式に移行する場合はこちらを使用します（入っていればこちらが優先されます）")]
     [SerializeField] private List<TextAsset> stageTextAssets = new List<TextAsset>();
 
-    [SerializeField] int _currentLevelIndex = 0;
+    [SerializeField] public int _currentLevelIndex = 0;
     public Action OnStageSelected;
 
     public string customstagedata;

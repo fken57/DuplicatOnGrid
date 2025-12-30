@@ -54,4 +54,6 @@ MonoBehaviour:
   - {fileID: 4900000, guid: 8387b214e5468b14b8207033a5dcef2e, type: 3}
   - {fileID: 4900000, guid: 5109e3a51c5c20245adbe97387fe2dcc, type: 3}
   - {fileID: 4900000, guid: 406c205b440fbb4499b8de18a16bb2de, type: 3}
-  _currentLevelIndex: 32
+  _currentLevelIndex: 1
+  customstagedata: "\u200B"
+  customstage: 0
