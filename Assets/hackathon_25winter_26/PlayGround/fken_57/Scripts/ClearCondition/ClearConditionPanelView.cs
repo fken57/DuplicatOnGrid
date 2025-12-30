@@ -36,6 +36,7 @@ public class ClearConditionPanelView : MonoBehaviour
             if(isAllClear)
             {
                 goalCountUpperThresholdText.text = "All";
+                goalCountUpperThresholdText.color = Color.white;
             }
             else
             {

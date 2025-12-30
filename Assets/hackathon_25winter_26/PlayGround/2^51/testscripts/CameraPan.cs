@@ -19,11 +19,13 @@ public class CameraPan : MonoBehaviour
 
     // 前フレームのマウス位置
     private Vector3 lastMousePosition;
-    private Camera cam;
+    public Camera cam;
 
     public bool camerastop = false;
 
-    public bool cameratraQing = false;
+    public bool cameratraQing = true;
+
+    public float camerasize = 3f;
     public Vector3 traQer = new Vector3(0,0,-10);
 
     void Start()
@@ -31,7 +33,7 @@ public class CameraPan : MonoBehaviour
         cam = GetComponent<Camera>();
     }
 
-    void Update()
+    void LateUpdate()
     {
 
         float scroll = Input.GetAxis("Mouse ScrollWheel");
@@ -61,11 +63,10 @@ public class CameraPan : MonoBehaviour
             // 現在の位置を更新
             lastMousePosition = Input.mousePosition;
         }
-
         if (cameratraQing)
         {
-            transform.position += (traQer - transform.position)*0.03f;
+            transform.position = traQer;
+            cam.orthographicSize = Mathf.Clamp(camerasize, minZoom, maxZoom);
         }
-        
     }
 }
