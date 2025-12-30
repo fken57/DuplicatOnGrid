@@ -186,9 +186,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 931e8cd667caad1409b7c6c42164a298, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  clicksound: {fileID: 8300000, guid: b178c2638f22052479ff7fd8f08255ee, type: 3}
-  temp1: {fileID: 8300000, guid: b178c2638f22052479ff7fd8f08255ee, type: 3}
-  temp2: {fileID: 8300000, guid: b178c2638f22052479ff7fd8f08255ee, type: 3}
+  clicksound: {fileID: 8300000, guid: 49c811c74bb96184c92bae905618a95b, type: 3}
 --- !u!82 &1038723940536638068
 AudioSource:
   m_ObjectHideFlags: 0
