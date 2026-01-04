@@ -14,7 +14,7 @@ public class InstructionIndicator : MonoBehaviour
     public void PopIndicator(){StartCoroutine(Pop());}
 
     IEnumerator MoveFromTo_coroutine(float to){
-        for (int i = 0; i < 100; i++){
+        for (int i = 0; i < 15; i++){
             var RelativeVector = new Vector3(to, transform.localPosition.y, transform.localPosition.z) - transform.localPosition;
             transform.localPosition += RelativeVector*0.3f;
             yield return new WaitForSeconds(0.001f);
