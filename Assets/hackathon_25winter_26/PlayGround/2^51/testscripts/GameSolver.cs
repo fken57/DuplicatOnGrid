@@ -6,6 +6,7 @@ using TMPro;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEditor;
+using Unity.VisualScripting;
 
 
 
@@ -323,12 +324,12 @@ public class GameSolver : MonoBehaviour
 
         
 
-        public (List<GameObject>, List<Vector3>) UpdatePlayerPostion(string instructiontype, bool firstmove, ref Field F, bool nonum = false){
+        public (List<GameObject>, List<(Vector3, Vector3)>) UpdatePlayerPostion(string instructiontype, bool firstmove, ref Field F, bool nonum = false){
 
             SortedDictionary<List<int>, infint> newplayers = new SortedDictionary<List<int>, infint>(new ListComparer());
 
             List<GameObject> movingplayers = new List<GameObject>();//移動するプレイヤーオブジェクト
-            List<Vector3> destinatinons = new List<Vector3>();//移動先座標
+            var destinatinons = new List<(Vector3, Vector3)>();//移動元,先の座標
 
             List<GameObject> tempplayerobjects = new List<GameObject>();//次のターンで消えるプレイヤーオブジェクトが消えないようにするために一時保存する
 
@@ -390,7 +391,7 @@ public class GameSolver : MonoBehaviour
                             if (!nonum){DisplayNumber(player.Value, ref currp);}
                             tempplayerobjects.Add(currp);
                             movingplayers.Add(currp);
-                            destinatinons.Add(new Vector3(newpos[1] - 5, -newpos[0] + 5, -0.5f));
+                            destinatinons.Add((new Vector3(player.Key[1] - 5, -player.Key[0] + 5, -0.5f), new Vector3(newpos[1] - 5, -newpos[0] + 5, -0.5f)));
                         }
 
                     }
@@ -414,7 +415,7 @@ public class GameSolver : MonoBehaviour
                         if (!nonum){DisplayNumber(player.Value, ref currp);}
                         tempplayerobjects.Add(currp);
                         movingplayers.Add(currp);
-                        destinatinons.Add(new Vector3(newpos[1] - 5, -newpos[0] + 5, -0.5f));
+                        destinatinons.Add((new Vector3(player.Key[1] - 5, -player.Key[0] + 5, -0.5f), new Vector3(newpos[1] - 5, -newpos[0] + 5, -0.5f)));
                     }
                     //操作列による操作が完了している場合であって、現在位置に何もないなら、現在位置にプレイヤーを再描画するだけ
                     else{
@@ -474,7 +475,7 @@ public class GameSolver : MonoBehaviour
                             if (!nonum){DisplayNumber(player.Value, ref currp);}
                             tempplayerobjects.Add(currp);
                             movingplayers.Add(currp);
-                            destinatinons.Add(new Vector3(newpos[1] - 5, -newpos[0] + 5, -0.5f));
+                            destinatinons.Add((new Vector3(player.Key[1] - 5, -player.Key[0] + 5, -0.5f), new Vector3(newpos[1] - 5, -newpos[0] + 5, -0.5f)));
                         }
                         else{
                             if (!newplayers.ContainsKey(player.Key)){
@@ -508,7 +509,7 @@ public class GameSolver : MonoBehaviour
                             if (!nonum){DisplayNumber(player.Value, ref currp);}
                             movingplayers.Add(currp);
                             tempplayerobjects.Add(currp);
-                            destinatinons.Add(new Vector3(newpos[1] - 5, -newpos[0] + 5, -0.5f));
+                            destinatinons.Add((new Vector3(player.Key[1] - 5, -player.Key[0] + 5, -0.5f), new Vector3(newpos[1] - 5, -newpos[0] + 5, -0.5f)));
                         }
                         else{
                             if (!newplayers.ContainsKey(player.Key)){
@@ -749,7 +750,7 @@ public class GameSolver : MonoBehaviour
         TestField = new Field(FieldStack.Last());
         instructionarray.step--;
         cpn.traQer.x = instructionarray.step*18f;
-        cpn.camerasize = 1f+0.75f*(9+11*(World.Last().Count()-1));
+        cpn.camerasize = (9f+11f*(World.Last().Count()-1))/1.5f;
         Iind.MoveFromTo(-830f+instructionarray.offset_sum[instructionarray.indicatepoint[instructionarray.step]]*96f);
     }
     public void ForceStop(){
@@ -760,10 +761,6 @@ public class GameSolver : MonoBehaviour
 
 
     IEnumerator PlayerAnimation(string instructiontype, int idx, bool autoplaying = false){
-
-
-        
-
 
         //操作1ステップが終了したかどうか
         List<bool> finished = new List<bool>(World.Last().Count());
@@ -780,9 +777,9 @@ public class GameSolver : MonoBehaviour
 
         
 
-        //32ステップを愚直にシミュレーション
-        float duration = 0.01f/speed;
-        var temp = (new List<GameObject>(), new List<Vector3>());
+        //32ステップをシミュレーション
+        float duration = 0.01f;
+        var temp = (new List<Transform>(), new List<(Vector3, Vector3)>());
         for (int q = 0; q < 32; q++){
             temp.Item1.Clear();temp.Item2.Clear();//使用済みの配列は初期化
             bool all_finished = true;
@@ -794,8 +791,8 @@ public class GameSolver : MonoBehaviour
                     continue;
                 }
                 all_finished &= finished[i];
-                foreach (var obj in temp2.Item1){temp.Item1.Add(obj);}
                 foreach (var vec in temp2.Item2){temp.Item2.Add(vec);}
+                foreach (var obj in temp2.Item1){temp.Item1.Add(obj.transform);}
             }
 
             if (all_finished){break;}
@@ -804,10 +801,13 @@ public class GameSolver : MonoBehaviour
 
             aass.PlayOneShot(soundeffects[6]);
 
-            for (int j = 0; j < 20-speed; j++){
+
+
+            for (int j = 0; j <= 20/speed; j++){
+                //float t = (0.5f+0.5f*Mathf.Sign(10f/speed+0.00001f-j))*0.5f*Mathf.Pow(speed*2f*j/20f, 4f) + (0.5f+0.5f*Mathf.Sign(j-0.00001f-10f/speed))*(1.0f-0.5f*Mathf.Pow(2f-speed*2f*j/20f, 4f));
+                float t = 3*j*speed/20f-3*Mathf.Pow(j*speed/20f, 2f)+Mathf.Pow(j*speed/20f, 3f);
                 for (int k = 0; k < temp.Item1.Count(); k++){
-                    var RelativeVector = temp.Item2[k] - temp.Item1[k].transform.localPosition;
-                    temp.Item1[k].transform.localPosition += RelativeVector*0.3f;
+                    temp.Item1[k].transform.localPosition = t*temp.Item2[k].Item2 + (1f-t)*temp.Item2[k].Item1;
                 }
                 yield return new WaitForSeconds(duration);
             }
@@ -832,7 +832,7 @@ public class GameSolver : MonoBehaviour
                     finished[i] = true;
                     continue;
                 }
-                foreach (var obj in temp2.Item1){temp.Item1.Add(obj);}
+                foreach (var obj in temp2.Item1){temp.Item1.Add(obj.transform);}
                 foreach (var vec in temp2.Item2){temp.Item2.Add(vec);}
                 foreach (var chi in V[i].playerobjects){if (chi.transform.childCount > 0){tempchild.Add(chi.transform.GetChild(0).GetComponent<TextMeshPro>());}}
             }
@@ -843,10 +843,10 @@ public class GameSolver : MonoBehaviour
             
             aass.PlayOneShot(soundeffects[6]);
 
-            for (int j = 0; j <= 10; j++){
+            for (int j = 0; j <= 20/speed; j++){
+                float t = 3*j*speed/20f-3*Mathf.Pow(j*speed/20f, 2f)+Mathf.Pow(j*speed/20f, 3f);
                 for (int k = 0; k < temp.Item1.Count(); k++){
-                    var RelativeVector = temp.Item2[k] - temp.Item1[k].transform.localPosition;
-                    temp.Item1[k].transform.localPosition += RelativeVector*0.3f;
+                    temp.Item1[k].transform.localPosition = t*temp.Item2[k].Item2 + (1f-t)*temp.Item2[k].Item1;
                 }
                 yield return new WaitForSeconds(duration);
                 if (j%5 != 0){continue;}
@@ -1142,7 +1142,7 @@ public class GameSolver : MonoBehaviour
 
 
         var nextplayerslist = new List<(int, int, int, infint)>();//辞書を配列に変換
-        var W = new List<List<DisplayedField>>();
+        var W = new List<GameObject>();
 
         var movingfield = new List<Transform>();//動かすべきフィールドのtransformを格納しておく
         var fielddestination = new List<(Vector3, Vector3)>();//フィールドの移動元と移動先を対応させた配列
@@ -1155,10 +1155,9 @@ public class GameSolver : MonoBehaviour
 
         //全世界の全プレイヤーを走査し、フィールドの移動元及び移動先を記録する。
         for (int i = 0; i < V.Count(); i++){
-            W.Add(new List<DisplayedField>());
             foreach (var player in V[i].players){
-                W[i].Add(new DisplayedField(ref TestField, V[i].fieldpos, stagePrefab, playerPrefab, player.Key, numberdisplayprefab, worldstackdisplayer, ref textures, player.Value * V[i].stackcount, -3.0f));
-                movingfield.Add(W[i].Last().fieldobject.transform);
+                W.Add(new DisplayedField(ref TestField, V[i].fieldpos, stagePrefab, playerPrefab, player.Key, numberdisplayprefab, worldstackdisplayer, ref textures, player.Value * V[i].stackcount, -3.0f).fieldobject);
+                movingfield.Add(W.Last().transform);
                 
                 int Left = -1;
                 int Right = nextplayerslist.Count()-1;
@@ -1197,17 +1196,23 @@ public class GameSolver : MonoBehaviour
         else{aass.PlayOneShot(soundeffects[4]);}
 
         float camerasize_now = cpn.cam.orthographicSize;
-        float camerasize_target = 1f+0.75f*(9+11*(nextplayerslist.Count()-1));
+        float camerasize_target = (9f+11f*(nextplayerslist.Count()-1))/1.5f;
 
         //フィールドを移動する。
         for (int i = 1; i <= 50/speed; i++){
-            float t = (float)((0.5+0.5*Mathf.Sign(25f/speed+0.5f-i))*0.5f*Mathf.Pow(speed*2*i/50.0f, 2) + (0.5+0.5*Mathf.Sign(i-0.5f-25f/speed))*(1.0f-0.5f*Mathf.Pow(2-speed*2*i/50.0f, 2)));
+            float t = (float)((0.5+0.5*Mathf.Sign(25f/speed+0.00001f-i))*0.5f*Mathf.Pow(speed*2*i/50.0f, 2) + (0.5+0.5*Mathf.Sign(i-0.00001f-25f/speed))*(1.0f-0.5f*Mathf.Pow(2-speed*2*i/50.0f, 2)));
             for (int j = 0; j < fielddestination.Count(); j++){
                 movingfield[j].position = (1.0f-t)*fielddestination[j].Item1 + t*fielddestination[j].Item2;
             }
             cpn.traQer.x = 18f*(instructionarray.step+t);
             cpn.camerasize = (1-t)*camerasize_now + t*camerasize_target;
             yield return new WaitForSeconds(0.005f/speed);
+        }
+
+        cpn.traQer.x = 18f*(instructionarray.step+1);
+        for (int i = 0; i < 5; i++){//カメラサイズの最終調整
+            cpn.camerasize += (camerasize_target-cpn.camerasize)*0.3f;
+            yield return new WaitForSeconds(0.001f);
         }
 
         for (int i = 0; i < fielddestination.Count(); i++){
@@ -1228,22 +1233,23 @@ public class GameSolver : MonoBehaviour
                 }
                 continue;
             }
-            float t = (float)((0.5+0.5*Mathf.Sign(15f/speed-i))*0.5f*Mathf.Pow(speed*2*i/30.0f, 2) + (0.5+0.5*Mathf.Sign(i-15f/speed))*(1.0f-0.5f*Mathf.Pow(2-speed*2*i/30.0f, 2)));
+            float t = (float)((0.5+0.5*Mathf.Sign(15f/speed-i+0.00001f))*0.5f*Mathf.Pow(speed*2*i/30.0f, 2) + (0.5+0.5*Mathf.Sign(i-15f/speed-0.00001f))*(1.0f-0.5f*Mathf.Pow(2-speed*2*i/30.0f, 2)));
             for (int j = 0; j < fielddestination.Count(); j++){
                 Edgetransform[j].position = (1.0f-0.5f*t)*fielddestination[j].Item1 + 0.5f*t*fielddestination[j].Item2;
                 Edgetransform[j].localScale = new Vector3(t*EdgeMaxLength[j], 0.25f, 0.25f);
             }
             yield return new WaitForSeconds(0.005f/speed);
         }
+        for (int i = 0; i < fielddestination.Count(); i++)//辺の長さを最終調整
+        {
+            Edgetransform[i].localScale = new Vector3(EdgeMaxLength[i], 0.25f, 0.25f);
+        }
 
 
         //余分な世界を削除
-        foreach (var dfv in W){
-            foreach (var df in dfv){
-                df.DeleteField();
-            }
+        foreach (var dfobj in W){
+            Destroy(dfobj);
         }
-        W.Clear();
 
         //世界を追加する。
         World.Add(new List<DisplayedField>());
