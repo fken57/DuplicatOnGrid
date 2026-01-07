@@ -15,7 +15,7 @@ public class CameraPan : MonoBehaviour
     private float minZoom = 2f;
 
     [SerializeField, Tooltip("ズームの最大制限")]
-    private float maxZoom = 75f;
+    private float maxZoom = 108f;
 
     // 前フレームのマウス位置
     private Vector3 lastMousePosition;
