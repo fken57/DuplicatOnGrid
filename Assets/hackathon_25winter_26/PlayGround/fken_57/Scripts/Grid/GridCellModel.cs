@@ -17,6 +17,8 @@ public class GridCellModel : MonoBehaviour
 
     [SerializeField] GridCellView _gridCellView;
 
+    [SerializeField] GridBlackHoleID _gridBlackHoleID;
+
     public int X { get; private set; }
     public int Y { get; private set; }
 
@@ -25,6 +27,10 @@ public class GridCellModel : MonoBehaviour
         if (_gridCellView != null)
         {
             _gridCellView.SetUP(this);
+        }
+        if (_gridBlackHoleID != null)
+        {
+            _gridBlackHoleID.SetUP(this);
         }
     }
 

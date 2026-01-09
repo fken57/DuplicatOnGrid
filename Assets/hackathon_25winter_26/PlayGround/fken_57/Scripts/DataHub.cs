@@ -410,13 +410,16 @@ public class DataHub : MonoBehaviour
     // 辞書に加算するヘルパー関数
     private void AddCount(Dictionary<InventoryKey, int> dict, InventoryKey key, int countToAdd)
     {
-        if (dict.ContainsKey(key))
+        if (countToAdd > 0)
         {
-            dict[key] += countToAdd;
-        }
-        else
-        {
-            dict.Add(key, countToAdd);
+            if (dict.ContainsKey(key))
+            {
+                dict[key] += countToAdd;
+            }
+            else
+            {
+                dict.Add(key, countToAdd);
+            }
         }
     }
     public void RegisterItem(int x, int y, GridString type, int id, long weight, Conditions cond)//詳細なアイテムについて移動ロジックを担当する
