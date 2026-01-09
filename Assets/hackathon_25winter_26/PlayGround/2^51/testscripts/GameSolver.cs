@@ -701,7 +701,7 @@ public class GameSolver : MonoBehaviour
             World[0].Add(new DisplayedField(ref TestField, new List<float>{0f,yposoffset}, stagePrefab, playerPrefab, ip, numberdisplayprefab, worldstackdisplayer, ref textures, new infint(1)));
             yposoffset += 11f;
         }
-        cpn.camerasize = 1f+0.75f*(9+11*(players_init.Count()-1));
+        cpn.camerasize = (9f+11f*(players_init.Count()-1))/1.5f;
 
             
         Edges.Add(new List<GameObject>());//辺の0番目を空配列にしておく

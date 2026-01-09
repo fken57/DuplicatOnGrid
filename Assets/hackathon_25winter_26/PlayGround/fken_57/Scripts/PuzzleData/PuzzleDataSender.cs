@@ -11,7 +11,7 @@ public class PuzzleDataSender : ScriptableObject
 
     [Header("ステージtxt (移行用 / 優先)")]
     [Tooltip("txtから読み込む方式に移行する場合はこちらを使用します（入っていればこちらが優先されます）")]
-    [SerializeField] private List<TextAsset> stageTextAssets = new List<TextAsset>();
+    [SerializeField] public List<TextAsset> stageTextAssets = new List<TextAsset>();
 
     [SerializeField] public int _currentLevelIndex = 0;
     public Action OnStageSelected;

@@ -17,6 +17,7 @@ public class NextStageButton : MonoBehaviour
     {
         StageIdx = PDS._currentLevelIndex;
         audioo = GetComponent<AudioSource>();
+        MAX_STAGE = PDS.stageTextAssets.Count;
     }
 
     public void NextStage()
