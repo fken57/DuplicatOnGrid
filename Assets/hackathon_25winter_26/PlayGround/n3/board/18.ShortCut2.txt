@@ -1,6 +1,6 @@
 ShortCut2
 
-t_oka
+t_oka:594
 
 PPP ... ... ... ... ... ... ... WWW
 WWW ... ... ... ... ... ... ... WWW

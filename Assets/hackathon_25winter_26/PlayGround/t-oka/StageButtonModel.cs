@@ -1,12 +1,7 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using R3;
-using Unity.VisualScripting;
 using UnityEngine.UI;
 using System;
-
-using UnityEngine.SceneManagement;
 
 public class StageButtonModel : MonoBehaviour
 {
@@ -16,20 +11,39 @@ public class StageButtonModel : MonoBehaviour
     private AuthorIcon _authorIcon = AuthorIcon.None;
     [SerializeField] private StageButtonView _view;
     [SerializeField] Button _button;
+    [SerializeField] int stage_difficulty;
+
+    private List<Color> diffcolor = new List<Color>(){new Color(0.5f,0.5f,0.5f,1.0f), new Color(120f/256f,60f/256f,15f/256f,1f), new Color(0,195/256f,14/256f,1.0f), new Color(0,1,1,1), Color.blue, new Color(214/256f, 214/256f, 0, 1f), new Color(1f,0.5f,0f,1f), Color.red};
 
     public void SetUP(int id)
     {
         _id = id;
-        if (_soDataSender != null && _soDataSender.TryGetStageHeader(_id, out string title, out AuthorIcon author))
+        if (_soDataSender != null && _soDataSender.TryGetStageHeader(_id, out string title, out int difficulty_atcoder))
         {
             _stageTitle = title;
-            _authorIcon = author;
+            stage_difficulty = difficulty_atcoder;
         }
         else
         {
             _stageTitle = $"Stage {_id}";
-            _authorIcon = AuthorIcon.None;
+            stage_difficulty = 1321;
         }
+
+        GameObject circle = gameObject.transform.GetChild(2).gameObject.transform.GetChild(0).gameObject;
+        GameObject height = gameObject.transform.GetChild(1).gameObject.transform.GetChild(0).gameObject;
+
+        int coloridx = Math.Min(stage_difficulty/400, diffcolor.Count-1);
+        int propotion = (stage_difficulty%400)/4;
+
+        circle.GetComponent<Image>().color = diffcolor[coloridx];
+        height.GetComponent<Image>().color = diffcolor[coloridx];
+        height.transform.localPosition = new Vector3(0,propotion-100, 0);
+
+        gameObject.transform.GetChild(3).GetComponent<DifficultyDisplayer>().InitDisplayer(stage_difficulty);
+
+        
+
+
         _view.SetUP(this);
         _button.onClick.AddListener(() =>
         {
