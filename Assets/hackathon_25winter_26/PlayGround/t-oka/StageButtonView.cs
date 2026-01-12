@@ -16,10 +16,13 @@ public class StageButtonView : MonoBehaviour
     public void SetUP(StageButtonModel model)
     {
         var authorIndex = model.GetAuthorIcon();
-        if (_authorSprites != null && (int)authorIndex >= 0 && (int)authorIndex < _authorSprites.Count)
-        {
-            _authorImage.sprite = _authorSprites[(int)authorIndex];
-        }
+        //if (_authorSprites != null && (int)authorIndex >= 0 && (int)authorIndex < _authorSprites.Count)
+        //{
+        //    _authorImage.sprite = _authorSprites[(int)authorIndex];
+        //}
+
+        
+
         _stageText.text = model.GetStageTitle();
 
         _button.onClick.AddListener(() =>

@@ -7,6 +7,7 @@ public class PuzzleLevelData : ScriptableObject
 {
     [Header("ステージ設定")]
     public string levelName = "Stage 1";
+    public int difficulty_atcoder = 1321;
     public AuthorIcon authorName;
 
     [Header("9x9 盤面データ")]
