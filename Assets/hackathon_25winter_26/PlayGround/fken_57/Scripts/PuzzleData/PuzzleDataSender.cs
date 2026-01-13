@@ -1,6 +1,7 @@
 using System; // Actionを使うために必要
 using UnityEngine;
 using System.Collections.Generic;
+using System.Text.RegularExpressions;
 
 [CreateAssetMenu(fileName = "StageDatabase", menuName = "Puzzle/Stage Database")]
 public class PuzzleDataSender : ScriptableObject
@@ -11,7 +12,7 @@ public class PuzzleDataSender : ScriptableObject
 
     [Header("ステージtxt (移行用 / 優先)")]
     [Tooltip("txtから読み込む方式に移行する場合はこちらを使用します（入っていればこちらが優先されます）")]
-    [SerializeField] private List<TextAsset> stageTextAssets = new List<TextAsset>();
+    [SerializeField] public List<TextAsset> stageTextAssets = new List<TextAsset>();
 
     [SerializeField] public int _currentLevelIndex = 0;
     public Action OnStageSelected;
@@ -91,10 +92,10 @@ public class PuzzleDataSender : ScriptableObject
         return true;
     }
 
-    public bool TryGetStageHeader(int index, out string title, out AuthorIcon author)
+    public bool TryGetStageHeader(int index, out string title, out int difficulty_atcoder)
     {
         title = null;
-        author = AuthorIcon.None;
+        difficulty_atcoder = 1321;
 
         if (index < 0 || index >= Count)
         {
@@ -118,13 +119,14 @@ public class PuzzleDataSender : ScriptableObject
             var input = new like_standard_input(textAsset.text);
             string t = input.input();
             string a = input.input();
-            if (string.IsNullOrWhiteSpace(t) || string.IsNullOrWhiteSpace(a))
+            if (string.IsNullOrWhiteSpace(t))
             {
                 return false;
             }
 
             title = t.Trim();
-            author = Enum.TryParse(a.Trim(), ignoreCase: true, out AuthorIcon parsed) ? parsed : AuthorIcon.None;
+            if (a.IndexOf(":") == -1){difficulty_atcoder = 1321;}
+            else{difficulty_atcoder = int.Parse(a.Substring(a.IndexOf(":")+1));}
             return true;
         }
 
@@ -140,7 +142,7 @@ public class PuzzleDataSender : ScriptableObject
         }
 
         title = level.levelName;
-        author = level.authorName;
+        difficulty_atcoder = 1321;
         return true;
     }
 

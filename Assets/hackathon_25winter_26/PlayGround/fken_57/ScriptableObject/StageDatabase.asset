@@ -55,6 +55,13 @@ MonoBehaviour:
   - {fileID: 4900000, guid: 5109e3a51c5c20245adbe97387fe2dcc, type: 3}
   - {fileID: 4900000, guid: 406c205b440fbb4499b8de18a16bb2de, type: 3}
   - {fileID: 4900000, guid: 293ba485738eb22489fb117f78d92f4a, type: 3}
-  _currentLevelIndex: 38
-  customstagedata: "\u200B"
+  - {fileID: 4900000, guid: 4d6d4ecdef4a25b48a68e92d7f075b22, type: 3}
+  _currentLevelIndex: 0
+  customstagedata: "Ternary\r\n\r\npow_2_51\r\n\r\nGGG B02 B02 B02 B02 B02 B02 B02
+    B02\r\nB06 B06 B03 ... ### ### ... B03 ...\r\n... B02 B02 ... B02 B02 ... ###
+    PPP\r\nB06 B06 B03 B06 B06 B03 ... ### ###\r\n... B02 B02 ... B02 B02 ... B02
+    B02\r\nB06 B06 B03 B06 B06 B03 B06 B06 B03\r\n... B02 ### ... B02 ### ... B02
+    ###\r\n... B03 ### ... B03 ### ... B03 ###\r\nPPP ### ### PPP ### ### PPP ###
+    ###\r\n\r\n0\r\n\r\n0\r\n\r\n0\r\n\r\n0\r\n\r\n4\r\n0 0 0 0 0 0 3 0 0 1\r\n\r\n2
+    true 51 1\r\n\r\nUinf\r\n1\r\n0 0 1000000\r\n\u200B"
   customstage: 0
