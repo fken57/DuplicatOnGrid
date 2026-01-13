@@ -13,7 +13,7 @@ public class StageButtonModel : MonoBehaviour
     [SerializeField] Button _button;
     [SerializeField] int stage_difficulty;
 
-    private List<Color> diffcolor = new List<Color>(){new Color(0.5f,0.5f,0.5f,1.0f), new Color(120f/256f,60f/256f,15f/256f,1f), new Color(0,195/256f,14/256f,1.0f), new Color(0,1,1,1), Color.blue, new Color(214/256f, 214/256f, 0, 1f), new Color(1f,0.5f,0f,1f), Color.red};
+    private List<Color> diffcolor = new List<Color>(){new Color(0.5f,0.5f,0.5f,1.0f), new Color(120f/256f,60f/256f,15f/256f,1f), new Color(0,195/256f,14/256f,1.0f), new Color(0,1,1,1), Color.blue, new Color(214/256f, 214/256f, 0, 1f), new Color(1f,0.5f,0f,1f), Color.red, new Color(255/256f, 0, 191/256f, 1f), new Color(149/256f, 0f, 256/256f, 1f), Color.black};
 
     public void SetUP(int id)
     {
