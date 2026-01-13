@@ -13,6 +13,7 @@ public class InventCellModel : MonoBehaviour
 
     [SerializeField] Button _button;
     [SerializeField] InventCellView _inventCellView;
+    [SerializeField] InventBlackHoleID _inventBlackHoleID;
 
     // View側で購読するための公開プロパティ
     public ReadOnlyReactiveProperty<int> CountRp => _count;
@@ -44,6 +45,7 @@ public class InventCellModel : MonoBehaviour
         if(_inventCellView != null)
         {
             _inventCellView.SetUP(this);
+            _inventBlackHoleID.SetUP(this);
         }
     }
 

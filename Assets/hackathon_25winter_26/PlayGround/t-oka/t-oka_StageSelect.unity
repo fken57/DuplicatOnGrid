@@ -3167,7 +3167,7 @@ GameObject:
   - component: {fileID: 1724930934}
   - component: {fileID: 1724930936}
   m_Layer: 5
-  m_Name: OrehontouniSabotengaKowasugiru
+  m_Name: StageThumbnailBackGround
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
