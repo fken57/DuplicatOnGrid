@@ -47,7 +47,7 @@ public class InventBlackHoleID : MonoBehaviour
             }
             else
             {
-                BlackHoleID.text =  $"{-id}";   
+                BlackHoleID.text =  $"{-id}";//idを正にする。   
                 BlackHoleID.color = new Color(0.0f, 0.0f, 0.0f, 1.0f);//黒色に変更
             }
         }
