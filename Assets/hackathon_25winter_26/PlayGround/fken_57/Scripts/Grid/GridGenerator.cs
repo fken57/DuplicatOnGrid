@@ -24,13 +24,13 @@ public class CreateGridCells : MonoBehaviour
         if (DataHub.Instance == null) return;
 
         // 2. データの取得
-        GridRow[] rows = DataHub.Instance.ReturnGridString();
+        GridRow[] rows = DataHub.Instance.Grid;
         
         // 詳細データリストも取得しておく
-        var doorBtns = DataHub.Instance.GetDoorButtons();
-        var invBtns = DataHub.Instance.GetInventionButtons();
-        var doors = DataHub.Instance.GetDoors();
-        var warps = DataHub.Instance.GetWarpHoles();
+        var doorBtns = DataHub.Instance.DoorButtons;
+        var invBtns = DataHub.Instance.InventionButtons;
+        var doors = DataHub.Instance.Doors;
+        var warps = DataHub.Instance.WarpHoles;
 
         int height = rows.Length;
         int width = (height > 0) ? rows[0].columns.Length : 0;

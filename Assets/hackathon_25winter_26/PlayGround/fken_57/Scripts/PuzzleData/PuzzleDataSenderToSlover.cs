@@ -22,19 +22,19 @@ public class PuzzleDataSenderToSlover : MonoBehaviour
     {
         var DataHubInstance = DataHub.Instance;
         _sendGoalConditions = DataHubInstance.GetGoalConditions();
-        _sendBrackets = DataHubInstance.ReturnBrackets();
-        _sendOperationData = DataHubInstance.ReturnOperation();
+        _sendBrackets = DataHubInstance.Brackets;
+        _sendOperationData = DataHubInstance.Operations;
 
     // ★ここでデバッグ！
     Debug.Log($"[Debug] Goal: {_sendGoalConditions != null}, Brackets: {_sendBrackets.Count}, Ops: {_sendOperationData.Count}");
-        _sendGridRows = DataHubInstance.ReturnGridString();
-        _sendDoorButtonData = DataHubInstance.GetDoorButtons();
-        _sendInventionButtonData = DataHubInstance.GetInventionButtons();
-        _sendDoorData = DataHubInstance.GetDoors();
-        _sendWarpHoleData = DataHubInstance.GetWarpHoles();
+        _sendGridRows = DataHubInstance.Grid;
+        _sendDoorButtonData = DataHubInstance.DoorButtons;
+        _sendInventionButtonData = DataHubInstance.InventionButtons;
+        _sendDoorData = DataHubInstance.Doors;
+        _sendWarpHoleData = DataHubInstance.WarpHoles;
         _sendGoalConditions = DataHubInstance.GetGoalConditions();
-        _sendBrackets = DataHubInstance.ReturnBrackets();
-        _sendOperationData = DataHubInstance.ReturnOperation();
+        _sendBrackets = DataHubInstance.Brackets;
+        _sendOperationData = DataHubInstance.Operations;
 
         DataForSolverPacket solverData = new DataForSolverPacket();
         solverData.gridRows = _sendGridRows;

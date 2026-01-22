@@ -1,22 +1,11 @@
 using UnityEngine;
 using R3;
 
-public class GridCellModel : MonoBehaviour
+public class GridCellModel : BaseCellModel
 {
-    // データ変数
-    [SerializeField] private SerializableReactiveProperty<GridString> _gridString = new(GridString.None);
-    [SerializeField] private SerializableReactiveProperty<int> _id = new(-1);
-    [SerializeField] private SerializableReactiveProperty<long> _threshold = new(-1);
-    [SerializeField] private SerializableReactiveProperty<Conditions> _condition = new(default);
-
-    // 公開プロパティ (Viewが購読する)
-    public ReadOnlyReactiveProperty<GridString> GridStringRp => _gridString;
-    public ReadOnlyReactiveProperty<int> IdRp => _id;
-    public ReadOnlyReactiveProperty<long> ThresholdRp => _threshold;
-    public ReadOnlyReactiveProperty<Conditions> ConditionRp => _condition;
+    // Properties are inherited from BaseCellModel
 
     [SerializeField] GridCellView _gridCellView;
-
     [SerializeField] GridBlackHoleID _gridBlackHoleID;
 
     public int X { get; private set; }
@@ -39,31 +28,20 @@ public class GridCellModel : MonoBehaviour
     {
         X = x;
         Y = y;
-
-        // データを流し込む
-        _gridString.Value = key.Type;
-        _id.Value = key.Id;
-        _threshold.Value = key.Weight;
-        _condition.Value = key.Condition;
+        base.Setup(key);
     }
 
     // 後から型だけ変える場合（インベントリから置いたとき用）
-    public void SetAllData(GridString type, int id, long weight, Conditions condition)
-    {
-        _gridString.Value = type;
-        _id.Value = id;
-        _threshold.Value = weight;
-        _condition.Value = condition;
-    }
+    // BaseCellModelのSetAllDataを使用するため削除してもよいが、明示的に残すならそのままでもOK
+    // ここではBaseの実装と同じなので削除してBaseのものを使う形式でも良いが、
+    // 既存コードとの互換性を完全に保つため（もしあれば）、Baseに実装済みなので削除する。
     
-    public void SetGridString(GridString inputString)
+    public override void SetGridString(GridString inputString)
     {
-        _gridString.Value = inputString;
-        // 型だけ変えるときは他をリセット
+        base.SetGridString(inputString);
+        // 型だけ変えるときは他をリセット (Grid特有の挙動)
         _id.Value = -1;
         _threshold.Value = -1;
         _condition.Value = default;
     }
-
-    public GridString GetGridString() => _gridString.Value;
 }

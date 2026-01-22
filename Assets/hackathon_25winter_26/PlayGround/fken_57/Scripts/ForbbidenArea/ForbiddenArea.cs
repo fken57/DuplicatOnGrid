@@ -23,7 +23,7 @@ public class ForbiddenArea : MonoBehaviour
 
     public bool IsPutableOnEmptyCell(Vector2Int pos)
     {
-        var _gridData = DataHub.Instance.ReturnGridString();
+        var _gridData = DataHub.Instance.Grid;
         if(_runtimeGridString == GridString.BDD || _runtimeGridString == GridString.BDL || _runtimeGridString == GridString.BRD || _runtimeGridString == GridString.BUD)
         {
             var modifiedPos = new Vector2Int(pos.x, pos.y + 1);
