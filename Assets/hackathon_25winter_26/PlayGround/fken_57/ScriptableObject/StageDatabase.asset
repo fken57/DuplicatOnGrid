@@ -18,45 +18,45 @@ MonoBehaviour:
   stageTextAssets:
   - {fileID: 4900000, guid: 3609e1e55dccf2947aeb0249363e32ab, type: 3}
   - {fileID: 4900000, guid: e7aea9ca891de30448b575fc03bac1a1, type: 3}
+  - {fileID: 4900000, guid: b5074a0fe275efd4da664c685790f3ba, type: 3}
   - {fileID: 4900000, guid: 403a0ec8009f4f541bd2bb894e4c1313, type: 3}
+  - {fileID: 4900000, guid: 5ad67c7d1e4587f48979bf4754f4fb2c, type: 3}
   - {fileID: 4900000, guid: a5e556230eb497b4b9db5414ae20671c, type: 3}
   - {fileID: 4900000, guid: cbe2dd4deae401541b3fed2e0b3dea69, type: 3}
   - {fileID: 4900000, guid: 2410a16db029d4641b0814427d603193, type: 3}
-  - {fileID: 4900000, guid: 5ad67c7d1e4587f48979bf4754f4fb2c, type: 3}
-  - {fileID: 4900000, guid: b5074a0fe275efd4da664c685790f3ba, type: 3}
   - {fileID: 4900000, guid: 963b7fd361e41e74d8a3cff0a6227e85, type: 3}
+  - {fileID: 4900000, guid: 5109e3a51c5c20245adbe97387fe2dcc, type: 3}
+  - {fileID: 4900000, guid: aa4916f57c93a574dad82e0309b108a8, type: 3}
+  - {fileID: 4900000, guid: 4d6d4ecdef4a25b48a68e92d7f075b22, type: 3}
+  - {fileID: 4900000, guid: 293ba485738eb22489fb117f78d92f4a, type: 3}
+  - {fileID: 4900000, guid: 30f95c5e486008547b76deb339b332b9, type: 3}
+  - {fileID: 4900000, guid: 66a1817de9a27784eb550ae366a2e6b3, type: 3}
+  - {fileID: 4900000, guid: 5feab732748a05446b049e4a37cc033c, type: 3}
+  - {fileID: 4900000, guid: b987168b2c1d07b499d933f6f00ecf09, type: 3}
   - {fileID: 4900000, guid: c621b19db50f2a64492f5a5e649a007a, type: 3}
   - {fileID: 4900000, guid: 43683be116edc95498c0aed786deb987, type: 3}
+  - {fileID: 4900000, guid: 406c205b440fbb4499b8de18a16bb2de, type: 3}
   - {fileID: 4900000, guid: 7f8e5e228058fd34d9ca1560c7918a88, type: 3}
   - {fileID: 4900000, guid: 38adb969752da0049b3f9a3d89441a4c, type: 3}
   - {fileID: 4900000, guid: 36e05603981e0c148b7ce92f20abd1d7, type: 3}
-  - {fileID: 4900000, guid: 66a1817de9a27784eb550ae366a2e6b3, type: 3}
-  - {fileID: 4900000, guid: a6483a03c28ddad4da670a45184954a6, type: 3}
-  - {fileID: 4900000, guid: bc850e150b96c2448a1c290dde47f927, type: 3}
-  - {fileID: 4900000, guid: 65609b61bd9cc534689f4fa29fd584f4, type: 3}
   - {fileID: 4900000, guid: 893542e141df88647ae0c4c9024440c0, type: 3}
-  - {fileID: 4900000, guid: d81fa9bcf7110a24a8bfc434f1e232ff, type: 3}
-  - {fileID: 4900000, guid: aa4916f57c93a574dad82e0309b108a8, type: 3}
-  - {fileID: 4900000, guid: b987168b2c1d07b499d933f6f00ecf09, type: 3}
-  - {fileID: 4900000, guid: 30f95c5e486008547b76deb339b332b9, type: 3}
+  - {fileID: 4900000, guid: a6483a03c28ddad4da670a45184954a6, type: 3}
   - {fileID: 4900000, guid: d337c041b4c8d314fb13d2f3d4ffe309, type: 3}
-  - {fileID: 4900000, guid: 5feab732748a05446b049e4a37cc033c, type: 3}
-  - {fileID: 4900000, guid: 3c6cb715efeed7c4f8c4cabd95afa9e6, type: 3}
-  - {fileID: 4900000, guid: f35745e8402d2ff41a85be0579bf0767, type: 3}
-  - {fileID: 4900000, guid: a0ed294e00c48cc4d8b2d52a58949064, type: 3}
-  - {fileID: 4900000, guid: 48179c3f4ef543545ab06f22f0c1c6f1, type: 3}
-  - {fileID: 4900000, guid: 4ce11d21b984f05419038bb3e908c078, type: 3}
+  - {fileID: 4900000, guid: bc850e150b96c2448a1c290dde47f927, type: 3}
+  - {fileID: 4900000, guid: d81fa9bcf7110a24a8bfc434f1e232ff, type: 3}
+  - {fileID: 4900000, guid: 65609b61bd9cc534689f4fa29fd584f4, type: 3}
   - {fileID: 4900000, guid: f3e838861451656408f647a36d9fa16e, type: 3}
+  - {fileID: 4900000, guid: 3c6cb715efeed7c4f8c4cabd95afa9e6, type: 3}
   - {fileID: 4900000, guid: 9436ad03ba23efd48bd48ad5243cb821, type: 3}
+  - {fileID: 4900000, guid: f35745e8402d2ff41a85be0579bf0767, type: 3}
   - {fileID: 4900000, guid: 037323806de8d154fa5b908a34b6f105, type: 3}
-  - {fileID: 4900000, guid: 5b5fe446049939c4baf4b83c2441ba96, type: 3}
+  - {fileID: 4900000, guid: 48179c3f4ef543545ab06f22f0c1c6f1, type: 3}
+  - {fileID: 4900000, guid: a0ed294e00c48cc4d8b2d52a58949064, type: 3}
+  - {fileID: 4900000, guid: 4ce11d21b984f05419038bb3e908c078, type: 3}
   - {fileID: 4900000, guid: 4f988fe692812d545b3ffe32c95bc871, type: 3}
+  - {fileID: 4900000, guid: 5b5fe446049939c4baf4b83c2441ba96, type: 3}
   - {fileID: 4900000, guid: 8387b214e5468b14b8207033a5dcef2e, type: 3}
-  - {fileID: 4900000, guid: 5109e3a51c5c20245adbe97387fe2dcc, type: 3}
-  - {fileID: 4900000, guid: 406c205b440fbb4499b8de18a16bb2de, type: 3}
-  - {fileID: 4900000, guid: 293ba485738eb22489fb117f78d92f4a, type: 3}
-  - {fileID: 4900000, guid: 4d6d4ecdef4a25b48a68e92d7f075b22, type: 3}
-  _currentLevelIndex: 0
+  _currentLevelIndex: 39
   customstagedata: "Ternary\r\n\r\npow_2_51\r\n\r\nGGG B02 B02 B02 B02 B02 B02 B02
     B02\r\nB06 B06 B03 ... ### ### ... B03 ...\r\n... B02 B02 ... B02 B02 ... ###
     PPP\r\nB06 B06 B03 B06 B06 B03 ... ### ###\r\n... B02 B02 ... B02 B02 ... B02

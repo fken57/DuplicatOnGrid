@@ -1,4 +1,4 @@
-DoubleMaze
+Double Maze
 
 t_oka:1306
 

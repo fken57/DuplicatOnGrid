@@ -1,4 +1,4 @@
-ShortCut2
+ShortCut 2
 
 t_oka:594
 

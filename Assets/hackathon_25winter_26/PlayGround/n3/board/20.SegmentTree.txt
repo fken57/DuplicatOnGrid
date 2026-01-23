@@ -1,4 +1,4 @@
-SegmentTree
+Segment Tree
 
 t_oka:45
 
