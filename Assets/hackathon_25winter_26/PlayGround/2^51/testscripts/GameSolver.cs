@@ -814,12 +814,12 @@ public class GameSolver : MonoBehaviour
             duration *= 0.9f;
         }
 
-        var randomstring = new List<string>{"!","\"","#","$","%","&","'","*","x","y","^","\\","~"};
+        //var randomstring = new List<string>{"!","\"","#","$","%","&","'","*","x","y","^","\\","~"};
 
         bool infinity_generated = false;
 
         //∞っぽい演出を入れる
-        for (int q = 0; q < 10; q++){
+        for (int q = 0; q < 18; q++){
             temp.Item1.Clear();temp.Item2.Clear();//使用済みの配列は初期化
             bool all_finished = true;
             var tempchild = new List<TextMeshPro>();
@@ -851,12 +851,7 @@ public class GameSolver : MonoBehaviour
                 yield return new WaitForSeconds(duration);
                 if (j%5 != 0){continue;}
                 for (int k = 0; k < tempchild.Count(); k++){
-                    var tempstr = "";
-                    tempstr += randomstring[UnityEngine.Random.Range(0,13)];
-                    tempstr += randomstring[UnityEngine.Random.Range(0,13)];
-                    tempstr += randomstring[UnityEngine.Random.Range(0,13)];
-                    tempstr += randomstring[UnityEngine.Random.Range(0,13)];
-                    tempchild[k].text = tempstr;
+                    tempchild[k].text = UnityEngine.Random.Range(1000,9999).ToString();
                 }
             }
             duration *= 0.5f;

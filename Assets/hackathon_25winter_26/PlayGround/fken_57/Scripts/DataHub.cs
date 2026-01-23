@@ -19,6 +19,7 @@ public class DataHub : MonoBehaviour
     private List<OperationType> _runtimeOperationData;
     private List<Brackets> _runtimeBrackets;
     private AuthorIcon _runtimeAuthorIcon = AuthorIcon.None;
+    public int difficulty;
     [SerializeField] PuzzleDataSender _puzzleDataSender;
 
     private string _stageTitle;
@@ -28,6 +29,19 @@ public class DataHub : MonoBehaviour
 
     void Awake()
     {
+        string input;
+        if (_puzzleDataSender.customstage)
+        {
+            input = _puzzleDataSender.customstagedata;
+        }
+        else
+        {
+            input = _puzzleDataSender.stageTextAssets[_puzzleDataSender._currentLevelIndex].ToString();
+        }
+        Debug.Log(input);
+        if (input.IndexOf(":") == -1){difficulty = 1321;}
+        else{difficulty = int.Parse(input[(input.IndexOf(":")+1)..input.IndexOf("\n", input.IndexOf(":"))]);}
+
         if (Instance == null)
         {
             Instance = this;

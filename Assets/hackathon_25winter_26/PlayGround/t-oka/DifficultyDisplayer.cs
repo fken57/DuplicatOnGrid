@@ -9,6 +9,10 @@ public class DifficultyDisplayer : MonoBehaviour
 
 
     [SerializeField] public string difficulty;
+
+    public float offsetX = 1.4f;
+    public float offsetY = 0.7f;
+
     private GameObject DisplayWindow;
 
     private TextMeshProUGUI diff;
@@ -37,8 +41,8 @@ public class DifficultyDisplayer : MonoBehaviour
         var mousePos = Input.mousePosition;
         //スクリーン座標をワールド座標に変換
         var worldPos = Camera.main.ScreenToWorldPoint(new Vector3(mousePos.x, mousePos.y, 10f));
-        worldPos.x += 1.4f;
-        worldPos.y += 0.7f;
+        worldPos.x += offsetX;
+        worldPos.y += offsetY;
         //ワールド座標を自身の座標に設定
         DisplayWindow.transform.position = worldPos;
     }
