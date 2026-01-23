@@ -92,7 +92,7 @@ public class PuzzleDataSender : ScriptableObject
         return true;
     }
 
-    public bool TryGetStageHeader(int index, out string title, out int difficulty_atcoder)
+    public bool TryGetStageHeader(int index, out string title, out long difficulty_atcoder)
     {
         title = null;
         difficulty_atcoder = 1321;
@@ -126,7 +126,7 @@ public class PuzzleDataSender : ScriptableObject
 
             title = t.Trim();
             if (a.IndexOf(":") == -1){difficulty_atcoder = 1321;}
-            else{difficulty_atcoder = int.Parse(a.Substring(a.IndexOf(":")+1));}
+            else{difficulty_atcoder = long.Parse(a.Substring(a.IndexOf(":")+1));}
             return true;
         }
 

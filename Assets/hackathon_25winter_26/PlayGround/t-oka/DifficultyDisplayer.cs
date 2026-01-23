@@ -25,7 +25,7 @@ public class DifficultyDisplayer : MonoBehaviour
         diff = DisplayWindow.transform.GetChild(0).GetComponent<TextMeshProUGUI>();
     }
 
-    public void InitDisplayer(int difficulty_atcoder)
+    public void InitDisplayer(long difficulty_atcoder)
     {
         difficulty = difficulty_atcoder.ToString();
     }

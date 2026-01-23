@@ -4044,8 +4044,8 @@ GameObject:
   - component: {fileID: 872738778}
   - component: {fileID: 872738777}
   - component: {fileID: 872738776}
-  - component: {fileID: 872738775}
   - component: {fileID: 872738774}
+  - component: {fileID: 872738780}
   m_Layer: 5
   m_Name: NextStageButton
   m_TagString: Untagged
@@ -4170,20 +4170,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &872738775
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 872738772}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b1a2527e971151c49891da6d7e3a7de6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  clicksound: {fileID: 8300000, guid: 49c811c74bb96184c92bae905618a95b, type: 3}
-  nextscene: none
 --- !u!114 &872738776
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4255,9 +4241,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 872738775}
-        m_TargetAssemblyTypeName: buttonsound_judge, Assembly-CSharp
-        m_MethodName: click
+      - m_Target: {fileID: 872738780}
+        m_TargetAssemblyTypeName: NextStageButton, Assembly-CSharp
+        m_MethodName: NextStage
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -4305,6 +4291,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 872738772}
   m_CullTransparentMesh: 1
+--- !u!114 &872738780
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 872738772}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 197dafc221c4ca341bf818904d24e5d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  StageIdx: -1
+  PDS: {fileID: 11400000, guid: 9cb55e1628ceb8f4c8d994cabece6e37, type: 2}
+  clicksound: {fileID: 8300000, guid: 49c811c74bb96184c92bae905618a95b, type: 3}
+  MAX_STAGE: 38
 --- !u!1 &878235557
 GameObject:
   m_ObjectHideFlags: 0
@@ -7978,7 +7980,7 @@ MonoBehaviour:
   panSpeed: 0.3
   zoomSpeed: 12
   minZoom: 2
-  maxZoom: 50
+  maxZoom: 108
   cam: {fileID: 0}
   camerastop: 0
   cameratraQing: 0

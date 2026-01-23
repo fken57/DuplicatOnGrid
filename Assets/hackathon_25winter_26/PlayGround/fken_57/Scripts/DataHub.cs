@@ -19,7 +19,7 @@ public class DataHub : MonoBehaviour
     private List<OperationType> _runtimeOperationData;
     private List<Brackets> _runtimeBrackets;
     private AuthorIcon _runtimeAuthorIcon = AuthorIcon.None;
-    public int difficulty;
+    public long difficulty;//64bit整数
     [SerializeField] PuzzleDataSender _puzzleDataSender;
 
     private string _stageTitle;
@@ -40,7 +40,7 @@ public class DataHub : MonoBehaviour
         }
         Debug.Log(input);
         if (input.IndexOf(":") == -1){difficulty = 1321;}
-        else{difficulty = int.Parse(input[(input.IndexOf(":")+1)..input.IndexOf("\n", input.IndexOf(":"))]);}
+        else{difficulty = long.Parse(input[(input.IndexOf(":")+1)..input.IndexOf("\n", input.IndexOf(":"))]);}
 
         if (Instance == null)
         {

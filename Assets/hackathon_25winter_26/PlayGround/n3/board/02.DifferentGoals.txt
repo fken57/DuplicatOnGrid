@@ -1,6 +1,6 @@
-DifferentGoals
+Different Goals
 
-t_oka:3340
+t_oka:85
 
 ### ### ### ### ### ### ### ### ###
 ### ### ### ### ### ### ### ### ###
